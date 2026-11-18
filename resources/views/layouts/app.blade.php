@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{{ config('app.name', 'GPI LMS') }} - Government Polytechnic Institute, Gilgit</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Bootstrap 5 & Vite Scripts -->
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @else
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    @endif
+
+    <!-- GPI LMS Custom Theme Stylesheet -->
+    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}">
+</head>
+<body class="gpi-body d-flex flex-column min-vh-100">
+    <div id="app" class="d-flex flex-column flex-grow-1">
+        <!-- Branded Header / Navbar -->
+        <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-xs py-2 gpi-navbar sticky-top">
+            <div class="container-xl">
+                <!-- Brand Logo & Title -->
+                <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
+                    <img src="{{ asset('images/logo.png') }}" alt="GPI Logo" class="brand-logo rounded-circle shadow-sm" width="44" height="44">
+                    <div class="brand-text-wrapper ms-3 ps-3 border-start">
+                        <span class="d-block brand-title fw-bold text-navy lh-1">GPI LMS</span>
+                        <small class="d-block brand-subtitle text-muted mt-1">Government Polytechnic Institute, Gilgit</small>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <!-- Left Side Of Navbar -->
+                    <ul class="navbar-nav me-auto ms-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary fw-medium d-inline-flex align-items-center" href="{{ url('/') }}">
+                                <i class="bi bi-arrow-left me-1"></i> Back to Website
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Right Side Of Navbar -->
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
+                        <!-- Theme Toggle Button -->
+                        <li class="nav-item">
+                            <button type="button" class="btn btn-outline-light text-dark rounded-circle theme-toggle-btn d-flex align-items-center justify-content-center p-0" id="themeToggleBtn" title="Toggle theme" style="width: 38px; height: 38px;">
+                                <i class="bi bi-sun text-secondary fs-5" id="themeIcon"></i>
+                            </button>
+                        </li>
+
+                        <!-- Authentication Links -->
+                        @guest
+                            @if (Route::has('login'))
+                                <li class="nav-item">
+                                    <a class="btn btn-primary rounded-pill px-3 py-1-5 fw-semibold d-inline-flex align-items-center shadow-sm" href="{{ route('login') }}">
+                                        <i class="bi bi-box-arrow-in-right me-1"></i> {{ __('Login') }}
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (Route::has('register'))
+                                <li class="nav-item">
+                                    <a class="btn btn-outline-primary rounded-pill px-3 py-1-5 fw-semibold d-inline-flex align-items-center" href="{{ route('register') }}">
+                                        <i class="bi bi-person-plus me-1"></i> {{ __('Register') }}
+                                    </a>
+                                </li>
+                            @endif
+                        @else
+                            <li class="nav-item dropdown">
+                                <a id="navbarDropdown" class="btn btn-outline-secondary rounded-pill px-3 py-1-5 fw-semibold dropdown-toggle d-inline-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                    <i class="bi bi-person-circle me-2 text-primary"></i> {{ Auth::user()->name }}
+                                </a>
+
+                                <div class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-3 py-2" aria-labelledby="navbarDropdown">
+                                    <a class="dropdown-item py-2" href="{{ url('/home') }}">
+                                        <i class="bi bi-speedometer2 me-2 text-primary"></i> {{ __('Dashboard') }}
+                                    </a>
+                                    <hr class="dropdown-divider">
+                                    <a class="dropdown-item py-2 text-danger" href="{{ route('logout') }}"
+                                       onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();">
+                                        <i class="bi bi-box-arrow-right me-2"></i> {{ __('Logout') }}
+                                    </a>
+
+                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                        @csrf
+                                    </form>
+                                </div>
+                            </li>
+                        @endguest
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow-1">
+            @yield('content')
+        </main>
+
+        <!-- Bottom Copyright Bar -->
+        <footer class="bg-white border-top py-3 text-center text-muted small mt-auto">
+            <div class="container">
+                &copy; {{ date('Y') }} Government Polytechnic Institute, Gilgit. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Theme Toggle & Global Helpers -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeIcon');
+            const htmlElement = document.documentElement;
+
+            const savedTheme = localStorage.getItem('gpi-theme') || 'light';
+            setTheme(savedTheme);
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', function () {
+                    const currentTheme = htmlElement.getAttribute('data-bs-theme');
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    setTheme(newTheme);
+                });
+            }
+
+            function setTheme(theme) {
+                htmlElement.setAttribute('data-bs-theme', theme);
+                localStorage.setItem('gpi-theme', theme);
+
+                if (themeIcon) {
+                    if (theme === 'dark') {
+                        themeIcon.classList.remove('bi-sun', 'text-secondary');
+                        themeIcon.classList.add('bi-moon-stars-fill', 'text-warning');
+                    } else {
+                        themeIcon.classList.remove('bi-moon-stars-fill', 'text-warning');
+                        themeIcon.classList.add('bi-sun', 'text-secondary');
+                    }
+                }
+            }
+        });
+
+        // Toggle Password Visibility
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        }
+    </script>
+</body>
+</html>

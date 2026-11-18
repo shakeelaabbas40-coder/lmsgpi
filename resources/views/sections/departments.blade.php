@@ -21,12 +21,14 @@
                         </div>
                         <div class="dept-content flex-grow-1 pe-4">
                             <span class="badge bg-primary-subtle text-primary rounded-pill px-2-5 py-1 small fw-semibold mb-2">3-Year DAE</span>
-                            <h5 class="fw-bold text-navy dept-title mb-2">Computer Information Technology (CIT)</h5>
+                            <h5 class="fw-bold text-navy dept-title mb-2">
+                                <a href="{{ route('department.cit') }}" class="text-decoration-none text-navy hover-primary">Computer Information Technology (CIT)</a>
+                            </h5>
                             <p class="text-secondary small mb-3">Build your skills in software engineering, database management, and modern IT systems.</p>
                         </div>
                     </div>
                     <div class="dept-arrow-btn position-absolute bottom-0 end-0 m-3">
-                        <a href="{{ route('login') }}" class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center p-0 shadow-sm" style="width: 36px; height: 36px;" title="View CIT Details">
+                        <a href="{{ route('department.cit') }}" class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center p-0 shadow-sm" style="width: 36px; height: 36px;" title="View CIT Department Details">
                             <i class="bi bi-arrow-right fs-6"></i>
                         </a>
                     </div>

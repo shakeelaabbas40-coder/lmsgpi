@@ -416,6 +416,14 @@ body.gpi-body {
     color: #f1f5f9;
 }
 
+.hover-primary {
+    transition: color 0.2s ease;
+}
+
+.hover-primary:hover {
+    color: var(--gpi-primary) !important;
+}
+
 /* Custom Portal Tabs */
 .custom-portal-tabs .nav-link {
     color: #475569;

@@ -131,8 +131,8 @@
                         </a>
                         <ul class="dropdown-menu border-0 shadow-sm rounded-3 py-2">
                             <li><a class="dropdown-item py-2 active bg-primary text-white" href="{{ route('department.cit') }}"><i class="bi bi-laptop me-2"></i>Computer Information Tech (CIT)</a></li>
-                            <li><a class="dropdown-item py-2" href="{{ url('/') }}#departments"><i class="bi bi-lightning-charge me-2 text-primary"></i>Electrical Technology</a></li>
-                            <li><a class="dropdown-item py-2" href="{{ url('/') }}#departments"><i class="bi bi-buildings me-2 text-primary"></i>Civil Technology</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('department.electrical') }}"><i class="bi bi-lightning-charge me-2 text-warning"></i>Electrical Technology</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('department.civil') }}"><i class="bi bi-buildings me-2 text-success"></i>Civil Technology</a></li>
                         </ul>
                     </li>
                     <li class="nav-item">

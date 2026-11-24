@@ -43,13 +43,18 @@
                         </a>
                     </li>
                     <li>
-                        <a href="#departments" class="text-white-50 text-decoration-none d-inline-flex align-items-center">
-                            <i class="bi bi-grid-fill text-primary me-2"></i> Departments
+                        <a href="{{ route('department.cit') }}" class="text-white-50 text-decoration-none d-inline-flex align-items-center">
+                            <i class="bi bi-laptop text-primary me-2"></i> CIT Department
                         </a>
                     </li>
                     <li>
-                        <a href="#departments" class="text-white-50 text-decoration-none d-inline-flex align-items-center">
-                            <i class="bi bi-mortarboard-fill text-primary me-2"></i> Courses
+                        <a href="{{ route('department.electrical') }}" class="text-white-50 text-decoration-none d-inline-flex align-items-center">
+                            <i class="bi bi-lightning-charge text-warning me-2"></i> Electrical Dept
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('department.civil') }}" class="text-white-50 text-decoration-none d-inline-flex align-items-center">
+                            <i class="bi bi-buildings text-success me-2"></i> Civil Dept
                         </a>
                     </li>
                     <li>

@@ -23,6 +23,18 @@
                         <i class="bi bi-house-door-fill me-1-5"></i> Home
                     </a>
                 </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-mortarboard-fill me-1-5 text-primary"></i> Departments
+                    </a>
+                    <ul class="dropdown-menu border-0 shadow-sm rounded-3 py-2">
+                        <li><a class="dropdown-item py-2" href="{{ route('department.cit') }}"><i class="bi bi-laptop me-2 text-primary"></i>Computer Information Tech (CIT)</a></li>
+                        <li><a class="dropdown-item py-2" href="{{ route('department.electrical') }}"><i class="bi bi-lightning-charge me-2 text-warning"></i>Electrical Technology</a></li>
+                        <li><a class="dropdown-item py-2" href="{{ route('department.civil') }}"><i class="bi bi-buildings me-2 text-success"></i>Civil Technology</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item py-1 small text-muted" href="{{ url('/') }}#departments"><i class="bi bi-grid-fill me-2"></i>View All 3-Year DAE Programs</a></li>
+                    </ul>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="#departments">
                         <i class="bi bi-book-half me-1-5 text-primary"></i> Courses

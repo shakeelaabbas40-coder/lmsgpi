@@ -70,6 +70,9 @@
                                 <span class="badge bg-warning-subtle text-dark rounded-pill px-2-5 py-1 small fw-semibold">
                                     <i class="bi bi-cursor-fill me-1"></i> View 3 Classes
                                 </span>
+                                <a href="{{ route('department.electrical') }}" class="small fw-semibold text-warning text-decoration-none" onclick="event.stopPropagation();">
+                                    Details &rarr;
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -103,6 +106,9 @@
                                 <span class="badge bg-success-subtle text-success rounded-pill px-2-5 py-1 small fw-semibold">
                                     <i class="bi bi-cursor-fill me-1"></i> View 3 Classes
                                 </span>
+                                <a href="{{ route('department.civil') }}" class="small fw-semibold text-success text-decoration-none" onclick="event.stopPropagation();">
+                                    Details &rarr;
+                                </a>
                             </div>
                         </div>
                     </div>

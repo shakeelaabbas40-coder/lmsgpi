@@ -39,6 +39,9 @@
         {{-- Hero Section --}}
         @include('sections.hero')
 
+        {{-- Main Dashboard Service Cards (12 Cards Grid) --}}
+        @include('sections.services')
+
         {{-- Our Departments Section --}}
         @include('sections.departments')
 
@@ -54,6 +57,9 @@
 
     {{-- Footer Section --}}
     @include('sections.footer')
+
+    {{-- Interactive Modals (Timetable, Date Sheet, Events, Support, Video, Notices, FAQs) --}}
+    @include('sections.modals')
 
     <!-- Theme Toggle & Smooth Scroll Script -->
     <script>

@@ -167,55 +167,94 @@
         </div>
     </nav>
 
-    <!-- Electrical Hero Section -->
+    <!-- Electrical Hero Section matching New Graphic -->
     <section class="dept-hero-section py-5">
         <div class="container-xl py-lg-4">
             <div class="row align-items-center g-5">
-                <!-- Left Details -->
+                <!-- Left Details matching Image -->
                 <div class="col-lg-6">
-                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1-5 fw-semibold mb-3">
-                        <i class="bi bi-lightning-charge-fill me-1"></i> 3-Year DAE Program
-                    </span>
+                    <div class="d-flex align-items-center gap-2 mb-3 text-secondary small fw-semibold">
+                        <span class="hero-tagline-dash bg-primary" style="width: 28px; height: 2px;"></span>
+                        <span>Learn &bull; Innovate &bull; Excel</span>
+                    </div>
 
                     <h1 class="display-4 fw-bolder text-navy mb-3 lh-sm" style="letter-spacing: -1px;">
                         Electrical<br>
-                        <span class="text-warning text-darken">Technology (ET)</span>
+                        <span class="text-primary d-inline-flex align-items-center">
+                            Technology <i class="bi bi-lightning-charge-fill ms-2 fs-2 text-primary"></i>
+                        </span><br>
+                        <span class="fs-2 text-dark fw-bold">Department</span>
                     </h1>
 
-                    <p class="lead text-secondary mb-4" style="max-width: 500px; font-size: 1.1rem; line-height: 1.6;">
-                        Master power generation, transmission networks, circuit electronics, and modern industrial automation systems.
+                    <p class="lead text-secondary mb-4" style="max-width: 520px; font-size: 1.15rem; line-height: 1.6;">
+                        Powering Knowledge, Building a Brighter Future.
                     </p>
 
                     <div class="d-flex flex-wrap align-items-center gap-3">
-                        <a href="{{ route('register') }}?dept=2" class="btn btn-warning btn-lg rounded-pill px-4 py-2-5 fw-bold text-dark shadow-sm d-inline-flex align-items-center">
-                            <i class="bi bi-mortarboard-fill me-2"></i> Enrol in Electrical <i class="bi bi-arrow-right ms-2"></i>
+                        <a href="#courses" class="btn btn-primary btn-lg rounded-pill px-4 py-2-5 fw-semibold shadow-sm d-inline-flex align-items-center">
+                            <i class="bi bi-mortarboard-fill me-2"></i> Explore Courses <i class="bi bi-arrow-right ms-2"></i>
                         </a>
 
-                        <a href="#about" class="btn btn-outline-warning text-dark bg-white btn-lg rounded-pill px-4 py-2-5 fw-semibold shadow-sm d-inline-flex align-items-center">
-                            <i class="bi bi-book-half me-2"></i> View Syllabus
+                        <a href="#about" class="btn btn-outline-primary bg-white btn-lg rounded-pill px-4 py-2-5 fw-semibold shadow-sm d-inline-flex align-items-center text-primary">
+                            <i class="bi bi-book-half me-2"></i> Learn More
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Visual with Floating Pills -->
+                <!-- Right Visual: New Electrical Engineering Graphic -->
                 <div class="col-lg-6">
-                    <div class="dept-visual-box position-relative">
-                        <img src="{{ asset('images/gpi-campus-panorama.jpg') }}" alt="Electrical Engineering Lab" class="img-fluid w-100 object-fit-cover rounded-4" style="min-height: 280px; max-height: 380px;">
+                    <div class="dept-visual-box position-relative overflow-hidden rounded-4 shadow-sm border border-primary-subtle">
+                        <img src="{{ asset('images/electrical-hero-visual.png') }}" alt="Electrical Technology Department - GPI Gilgit" class="img-fluid w-100 object-fit-cover rounded-4">
+                    </div>
+                </div>
+            </div>
 
-                        <div class="floating-pill floating-pill-warning" style="top: 15%; left: 10%;">
-                            <i class="bi bi-lightning-fill me-1"></i> Power Generation
+            <!-- 4 Modern Features Strip matching Image -->
+            <div class="row g-3 mt-4 pt-3">
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs d-flex flex-row align-items-center gap-3 transition-hover">
+                        <div class="bg-primary-subtle text-primary rounded-3 p-2 fs-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                            <i class="bi bi-cpu-fill"></i>
                         </div>
-
-                        <div class="floating-pill" style="top: 40%; left: 5%;">
-                            <i class="bi bi-cpu me-1"></i> Industrial PLC
+                        <div>
+                            <h6 class="fw-bold text-navy mb-0 small">Explore Subjects</h6>
+                            <small class="text-secondary" style="font-size: 0.74rem;">Learn Core Electrical Concepts</small>
                         </div>
+                    </div>
+                </div>
 
-                        <div class="floating-pill" style="top: 25%; right: 5%;">
-                            <i class="bi bi-gear-wide-connected me-1"></i> AC/DC Machines
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs d-flex flex-row align-items-center gap-3 transition-hover">
+                        <div class="bg-primary-subtle text-primary rounded-3 p-2 fs-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                            <i class="bi bi-lightning-charge-fill"></i>
                         </div>
+                        <div>
+                            <h6 class="fw-bold text-navy mb-0 small">Smart Learning</h6>
+                            <small class="text-secondary" style="font-size: 0.74rem;">Anywhere, Anytime</small>
+                        </div>
+                    </div>
+                </div>
 
-                        <div class="floating-pill" style="bottom: 20%; right: 5%;">
-                            <i class="bi bi-shield-check me-1"></i> Switchgear & Grid
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs d-flex flex-row align-items-center gap-3 transition-hover">
+                        <div class="bg-primary-subtle text-primary rounded-3 p-2 fs-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold text-navy mb-0 small">Supportive Community</h6>
+                            <small class="text-secondary" style="font-size: 0.74rem;">Together We Grow</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs d-flex flex-row align-items-center gap-3 transition-hover">
+                        <div class="bg-primary-subtle text-primary rounded-3 p-2 fs-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold text-navy mb-0 small">Academic Excellence</h6>
+                            <small class="text-secondary" style="font-size: 0.74rem;">Our Commitment</small>
                         </div>
                     </div>
                 </div>

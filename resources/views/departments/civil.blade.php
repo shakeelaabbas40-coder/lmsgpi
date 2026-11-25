@@ -200,7 +200,7 @@
                 <!-- Right Visual with Floating Pills -->
                 <div class="col-lg-6">
                     <div class="dept-visual-box-ct position-relative">
-                        <img src="{{ asset('images/hero-campus.png') }}" alt="Civil Engineering Construction & Survey" class="img-fluid w-100 object-fit-cover rounded-4" style="min-height: 280px; max-height: 380px;">
+                        <img src="{{ asset('images/civil-hero-visual.png') }}" alt="Civil Engineering Construction & Survey" class="img-fluid w-100 object-fit-cover rounded-4 shadow" style="min-height: 280px; max-height: 420px;">
 
                         <div class="floating-pill floating-pill-success" style="top: 15%; left: 10%;">
                             <i class="bi bi-compass me-1"></i> Total Station Survey

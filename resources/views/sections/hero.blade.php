@@ -1,5 +1,5 @@
 <section class="hero-section position-relative overflow-hidden">
-    <!-- Hero Main Canvas with Panorama Background -->
+    <!-- Hero Main Canvas with Panorama Background (Original GPI Campus & Gilgit Mountains) -->
     <div class="hero-banner-wrap position-relative">
         <div class="container-xl position-relative z-2 py-5 py-lg-5">
             <div class="row align-items-center" style="min-height: 480px;">
@@ -14,7 +14,7 @@
                     <!-- Main Heading -->
                     <h1 class="hero-main-title fw-bolder text-navy mb-2 lh-sm">
                         Welcome to<br>
-                        <span class="text-primary-navy">GPI LMS</span>
+                        <span class="text-primary">GPI LMS</span>
                     </h1>
 
                     <!-- Institute Subtitle -->
@@ -41,9 +41,10 @@
                             @endauth
                         @endif
 
-                        <a href="#about" class="btn btn-outline-primary bg-white btn-lg rounded-pill px-4 py-2-5 fw-semibold shadow-sm d-inline-flex align-items-center text-primary">
-                            <i class="bi bi-book-half me-2"></i> Learn More
-                        </a>
+                        <!-- Watch Video Button -->
+                        <button type="button" class="btn btn-outline-primary bg-white btn-lg rounded-pill px-4 py-2-5 fw-semibold shadow-sm d-inline-flex align-items-center text-primary" data-bs-toggle="modal" data-bs-target="#videoModal">
+                            <i class="bi bi-play-circle-fill fs-5 text-primary me-2"></i> Watch Video
+                        </button>
                     </div>
                 </div>
             </div>

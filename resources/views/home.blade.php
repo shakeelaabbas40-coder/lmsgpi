@@ -53,6 +53,11 @@
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4 py-2 fw-semibold" id="student-assignments-tab" data-bs-toggle="pill" data-bs-target="#student-assignments" type="button" role="tab">
+                        <i class="bi bi-clipboard-check-fill me-1-5"></i> Assignments (3)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
                     <button class="nav-link rounded-pill px-4 py-2 fw-semibold" id="student-attendance-tab" data-bs-toggle="pill" data-bs-target="#student-attendance" type="button" role="tab">
                         <i class="bi bi-calendar-check-fill me-1-5"></i> Attendance Report
                     </button>
@@ -211,6 +216,103 @@
                                     </div>
                                 </div>
                             @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: ASSIGNMENTS (Task Submissions, Deadlines & Grades) -->
+                <div class="tab-pane fade" id="student-assignments" role="tabpanel">
+                    <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-1">Academic Assignments &amp; Project Tasks</h5>
+                                <p class="text-secondary small mb-0">DAE Session 2024-2026 &bull; Department of Information Technology</p>
+                            </div>
+                            <button class="btn btn-primary rounded-pill px-3 py-2 btn-sm fw-semibold shadow-xs" onclick="alert('Assignment Submission Portal: Choose your assignment row below to upload your file.')">
+                                <i class="bi bi-cloud-arrow-up-fill me-1"></i> Submit New Assignment
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Assignment Title</th>
+                                        <th>Supervisor / Faculty</th>
+                                        <th>Due Date</th>
+                                        <th class="text-center">Marks</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-314</span></td>
+                                        <td>
+                                            <strong class="text-navy d-block">Web Application Prototype (LMS)</strong>
+                                            <small class="text-muted">Develop responsive Blade templates &amp; student portal modules</small>
+                                        </td>
+                                        <td>Ms. Chand Safi</td>
+                                        <td class="text-danger fw-semibold"><i class="bi bi-clock me-1"></i> 30 Nov, 2026</td>
+                                        <td class="text-center fw-bold text-success">24 / 25</td>
+                                        <td class="text-center"><span class="badge bg-success rounded-pill px-3 py-1">Submitted &amp; Graded</span></td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="alert('Grade: A+ (24/25) | Feedback: Excellent implementation of Student Portal & modern clean UI!')">
+                                                <i class="bi bi-check2-circle me-1"></i> View Feedback
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-324</span></td>
+                                        <td>
+                                            <strong class="text-navy d-block">Database Normalization &amp; ERD</strong>
+                                            <small class="text-muted">Submit 3NF schema design &amp; student table migration</small>
+                                        </td>
+                                        <td>Hasan Dar</td>
+                                        <td class="text-warning-emphasis fw-semibold"><i class="bi bi-clock me-1"></i> 05 Dec, 2026</td>
+                                        <td class="text-center text-muted">-- / 20</td>
+                                        <td class="text-center"><span class="badge bg-warning text-dark rounded-pill px-3 py-1">Pending Submission</span></td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-primary rounded-pill px-3" onclick="alert('Upload Solution: Attach your .sql or .pdf file for Database Normalization.')">
+                                                <i class="bi bi-upload me-1"></i> Upload File
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-334</span></td>
+                                        <td>
+                                            <strong class="text-navy d-block">Cisco Packet Tracer Subnetting</strong>
+                                            <small class="text-muted">Configure RIPv2 &amp; OSPF across 4 campus subnets</small>
+                                        </td>
+                                        <td>Hardware Lab Engr.</td>
+                                        <td class="text-secondary fw-semibold"><i class="bi bi-clock me-1"></i> 12 Dec, 2026</td>
+                                        <td class="text-center text-muted">-- / 15</td>
+                                        <td class="text-center"><span class="badge bg-info-subtle text-info rounded-pill px-3 py-1">In Progress</span></td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="alert('Network Packet Tracer template downloaded.')">
+                                                <i class="bi bi-download me-1"></i> Download .pkt
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">Gen-311</span></td>
+                                        <td>
+                                            <strong class="text-navy d-block">Technical Report on IT Infrastructure</strong>
+                                            <small class="text-muted">Formal executive summary &amp; lab report presentation</small>
+                                        </td>
+                                        <td>General Dept</td>
+                                        <td class="text-muted"><i class="bi bi-calendar-check me-1"></i> 15 Nov, 2026</td>
+                                        <td class="text-center fw-bold text-success">18 / 20</td>
+                                        <td class="text-center"><span class="badge bg-secondary rounded-pill px-3 py-1">Completed</span></td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="alert('Report verified and archived by department head.')">
+                                                <i class="bi bi-file-earmark-check me-1"></i> Archived
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -698,4 +800,31 @@
 
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Automatic Tab Switcher via URL query (?tab=assignments, ?tab=attendance, etc.)
+        const urlParams = new URLSearchParams(window.location.search);
+        const tab = urlParams.get('tab');
+        if (tab) {
+            const tabMap = {
+                'courses': 'student-courses-tab',
+                'subjects': 'student-courses-tab',
+                'assignments': 'student-assignments-tab',
+                'assignment': 'student-assignments-tab',
+                'attendance': 'student-attendance-tab',
+                'results': 'student-results-tab',
+                'result': 'student-results-tab',
+                'notices': 'student-notices-tab'
+            };
+            if (tabMap[tab]) {
+                const targetBtn = document.getElementById(tabMap[tab]);
+                if (targetBtn) {
+                    targetBtn.click();
+                    targetBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+    });
+</script>
 @endsection

@@ -5,100 +5,34 @@
 
 <!-- 1. Timetable Modal -->
 <div class="modal fade" id="timetableModal" tabindex="-1" aria-labelledby="timetableModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content rounded-4 border-0 shadow-lg">
-            <div class="modal-header border-0 bg-primary text-white p-4">
+            <div class="modal-header border-0 bg-primary text-white p-3 p-md-4">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="bg-white bg-opacity-20 rounded-circle p-2 fs-4 d-flex align-items-center justify-content-center" style="width: 46px; height: 46px;">
-                        <i class="bi bi-clock-history"></i>
+                    <div class="bg-white bg-opacity-20 rounded-circle p-2 fs-4 d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                        <i class="bi bi-calendar3-week"></i>
                     </div>
                     <div>
-                        <h5 class="modal-title fw-bold mb-0" id="timetableModalLabel">Weekly Academic Timetable</h5>
-                        <small class="text-white-50">DAE Session 2024-2026 &bull; Government Polytechnic Institute, Gilgit</small>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <h5 class="modal-title fw-bold mb-0 text-white" id="timetableModalLabel">Class-Wise Weekly Timetable</h5>
+                            <span class="badge bg-white text-primary rounded-pill px-2.5 py-1 small fw-bold">Official 2026</span>
+                        </div>
+                        <small class="text-white-50">Government Polytechnic Institute, Gilgit &bull; DAE Computer, Electrical &amp; Civil Technologies</small>
                     </div>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body p-4">
-                <ul class="nav nav-pills mb-3 gap-2" id="ttTabs" role="tablist">
-                    <li class="nav-item">
-                        <button class="nav-link active rounded-pill px-3 py-1-5 fw-semibold" id="tt-cit-tab" data-bs-toggle="pill" data-bs-target="#tt-cit" type="button">CIT Department</button>
-                    </li>
-                    <li class="nav-item">
-                        <button class="nav-link rounded-pill px-3 py-1-5 fw-semibold" id="tt-et-tab" data-bs-toggle="pill" data-bs-target="#tt-et" type="button">Electrical Dept</button>
-                    </li>
-                    <li class="nav-item">
-                        <button class="nav-link rounded-pill px-3 py-1-5 fw-semibold" id="tt-ct-tab" data-bs-toggle="pill" data-bs-target="#tt-ct" type="button">Civil Dept</button>
-                    </li>
-                </ul>
-                <div class="tab-content" id="ttTabsContent">
-                    <div class="tab-pane fade show active" id="tt-cit">
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-hover align-middle small mb-0">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>Day</th>
-                                        <th>08:30 - 09:45 AM</th>
-                                        <th>09:45 - 11:00 AM</th>
-                                        <th>11:15 - 12:30 PM</th>
-                                        <th>12:30 - 01:45 PM</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="fw-bold text-navy">Monday</td>
-                                        <td><strong>CIT-314:</strong> Web Dev<br><small class="text-muted">Lab 1 (Ms. Chand Safi)</small></td>
-                                        <td><strong>CIT-324:</strong> DBMS<br><small class="text-muted">Room 4 (Hasan Dar)</small></td>
-                                        <td><strong>CIT-334:</strong> Networks<br><small class="text-muted">Hardware Lab</small></td>
-                                        <td><strong>CIT-344:</strong> FYP Project Lab<br><small class="text-muted">Software Center</small></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-navy">Tuesday</td>
-                                        <td><strong>CIT-324:</strong> SQL Lab<br><small class="text-muted">Computer Lab 2</small></td>
-                                        <td><strong>CIT-314:</strong> PHP &amp; Laravel<br><small class="text-muted">Room 4</small></td>
-                                        <td><strong>Gen-311:</strong> Management<br><small class="text-muted">Room 2</small></td>
-                                        <td><strong>CIT-334:</strong> Routing Practical<br><small class="text-muted">Cisco Lab</small></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-navy">Wednesday</td>
-                                        <td><strong>CIT-334:</strong> Cyber Security<br><small class="text-muted">Room 4</small></td>
-                                        <td><strong>CIT-314:</strong> Web Lab<br><small class="text-muted">Lab 1</small></td>
-                                        <td><strong>CIT-344:</strong> Project Review<br><small class="text-muted">Seminar Hall</small></td>
-                                        <td><strong>Lib:</strong> Library Study<br><small class="text-muted">Digital Library</small></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-navy">Thursday</td>
-                                        <td><strong>CIT-314:</strong> REST APIs<br><small class="text-muted">Lab 1</small></td>
-                                        <td><strong>CIT-324:</strong> Database Tuning<br><small class="text-muted">Room 4</small></td>
-                                        <td><strong>CIT-334:</strong> Network Security<br><small class="text-muted">Room 4</small></td>
-                                        <td><strong>Sports:</strong> Physical Training<br><small class="text-muted">Grounds</small></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-navy">Friday</td>
-                                        <td colspan="2"><strong>CIT-344:</strong> Capstone Prototype Lab (08:30 - 11:30 AM)<br><small class="text-muted">Supervisors: Ms. Chand Safi &amp; Hasan Dar</small></td>
-                                        <td colspan="2"><strong>Juma Prayer Break &amp; Technical Seminar</strong></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="tab-pane fade" id="tt-et">
-                        <div class="alert alert-warning-subtle text-dark border small p-3 rounded-3 mb-0">
-                            <strong><i class="bi bi-lightning-charge-fill text-warning me-1"></i> Electrical Technology Timetable:</strong>
-                            Daily power lab practicals, AC Machines (08:30 AM), Switchgear Testing (10:00 AM) and Industrial PLC Automation (11:30 AM) in Electrical Workshop Hall 1.
-                        </div>
-                    </div>
-                    <div class="tab-pane fade" id="tt-ct">
-                        <div class="alert alert-success-subtle text-dark border small p-3 rounded-3 mb-0">
-                            <strong><i class="bi bi-buildings-fill text-success me-1"></i> Civil Technology Timetable:</strong>
-                            Field Survey Total Station (08:30 AM Outdoor Campus), Concrete Compression Lab (10:30 AM), CAD Structural Drafting (12:00 PM).
-                        </div>
-                    </div>
-                </div>
+            <div class="modal-body p-3 p-md-4 bg-light-subtle">
+                @include('sections.timetable-content')
             </div>
-            <div class="modal-footer border-0 bg-light p-3">
-                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary rounded-pill px-4" onclick="window.print()"><i class="bi bi-printer me-1"></i> Print Timetable</button>
+            <div class="modal-footer border-0 bg-white p-3 d-flex justify-content-between align-items-center">
+                <small class="text-secondary d-none d-md-inline"><i class="bi bi-info-circle me-1"></i> Timings: 09:20 AM - 01:30 PM &bull; Friday Half Day (4th &amp; 5th Period)</small>
+                <div class="d-flex gap-2 ms-auto">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4" onclick="window.print()">
+                        <i class="bi bi-printer me-1"></i> Print Timetable
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -457,6 +391,357 @@
             </div>
             <div class="modal-footer border-0 bg-light p-3">
                 <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================
+     8. Student Portal Interactive Hub Modal (#studentPortalModal)
+     Houses Courses, Assignments, Attendance & Results together
+     ======================================================== -->
+<div class="modal fade" id="studentPortalModal" tabindex="-1" aria-labelledby="studentPortalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <!-- Modal Header -->
+            <div class="modal-header border-0 bg-navy text-white p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="{{ asset('images/logo.png') }}" alt="GPI Emblem" class="rounded-circle bg-white p-1 shadow-sm" width="50" height="50">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-primary rounded-pill px-2-5 py-0-5 small fw-semibold">Student Portal</span>
+                            <span class="badge bg-white bg-opacity-10 text-white-50 rounded-pill px-2 py-0-5 small">All Academic Modules</span>
+                        </div>
+                        <h4 class="modal-title fw-bold mb-0 text-white" id="studentPortalModalLabel">Student Academic Center</h4>
+                        <small class="text-white-50">Government Polytechnic Institute, Gilgit &bull; DAE Program</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Sub-Navigation Pills (Courses, Assignments, Attendance, Results) -->
+            <div class="bg-light border-bottom px-4 pt-3 pb-2">
+                <ul class="nav nav-pills custom-portal-tabs gap-2 flex-nowrap overflow-x-auto pb-1" id="spModalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active rounded-pill px-3 py-1-5 fw-semibold small" id="sp-courses-tab" data-bs-toggle="pill" data-bs-target="#sp-courses" type="button" role="tab">
+                            <i class="bi bi-book-half me-1"></i> Courses &amp; Subjects
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill px-3 py-1-5 fw-semibold small" id="sp-assignments-tab" data-bs-toggle="pill" data-bs-target="#sp-assignments" type="button" role="tab">
+                            <i class="bi bi-clipboard-check-fill me-1"></i> Assignments (3)
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill px-3 py-1-5 fw-semibold small" id="sp-attendance-tab" data-bs-toggle="pill" data-bs-target="#sp-attendance" type="button" role="tab">
+                            <i class="bi bi-calendar-check-fill me-1"></i> Attendance Log
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill px-3 py-1-5 fw-semibold small" id="sp-results-tab" data-bs-toggle="pill" data-bs-target="#sp-results" type="button" role="tab">
+                            <i class="bi bi-award-fill me-1"></i> Examination Results
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Modal Body Tab Content -->
+            <div class="modal-body p-4 bg-light-subtle">
+                <div class="tab-content" id="spModalTabsContent">
+
+                    <!-- TAB 1: COURSES & SUBJECTS -->
+                    <div class="tab-pane fade show active" id="sp-courses" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Enrolled DAE Courses &amp; Curriculum</h5>
+                                <small class="text-secondary">Official 3-Year Technical Board Syllabus &bull; CIT, Electrical &amp; Civil</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill px-3 py-1-5">Active Semester 2026</span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-primary text-white fw-bold px-2-5 py-1 rounded-pill">CIT-314</span>
+                                        <small class="text-muted fw-semibold">4 Cr. Hrs &bull; Th: 100 | Pr: 50</small>
+                                    </div>
+                                    <h6 class="fw-bold text-navy mb-1">Web Development (PHP &amp; Laravel)</h6>
+                                    <p class="text-secondary small mb-3">Full-stack web architecture, Blade templating, REST APIs, and database migrations.</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-fill text-primary"></i> Ms. Chand Safi</span>
+                                        <span class="text-success"><i class="bi bi-check-circle-fill"></i> Lab 1 Center</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-primary text-white fw-bold px-2-5 py-1 rounded-pill">CIT-324</span>
+                                        <small class="text-muted fw-semibold">4 Cr. Hrs &bull; Th: 100 | Pr: 50</small>
+                                    </div>
+                                    <h6 class="fw-bold text-navy mb-1">Relational Database Management (RDBMS)</h6>
+                                    <p class="text-secondary small mb-3">Advanced SQL queries, 3NF normalization, ACID properties, and relational schema modeling.</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-fill text-primary"></i> Hasan Dar</span>
+                                        <span class="text-success"><i class="bi bi-check-circle-fill"></i> Database Lab</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-primary text-white fw-bold px-2-5 py-1 rounded-pill">CIT-334</span>
+                                        <small class="text-muted fw-semibold">4 Cr. Hrs &bull; Th: 100 | Pr: 50</small>
+                                    </div>
+                                    <h6 class="fw-bold text-navy mb-1">Data Communication &amp; Computer Networks</h6>
+                                    <p class="text-secondary small mb-3">OSI Model, IPv4/IPv6 subnetting, switch configurations, and Cisco Packet Tracer routing.</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-fill text-primary"></i> Engr. Network Lab</span>
+                                        <span class="text-success"><i class="bi bi-check-circle-fill"></i> Cisco Lab</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-secondary text-white fw-bold px-2-5 py-1 rounded-pill">Gen-311</span>
+                                        <small class="text-muted fw-semibold">1 Cr. Hr &bull; Th: 50</small>
+                                    </div>
+                                    <h6 class="fw-bold text-navy mb-1">Industrial Management &amp; Human Relations</h6>
+                                    <p class="text-secondary small mb-3">Workplace safety standards, team leadership, ethics, and industrial project documentation.</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-fill text-primary"></i> General Dept</span>
+                                        <span class="text-success"><i class="bi bi-check-circle-fill"></i> Room 2</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: ASSIGNMENTS -->
+                    <div class="tab-pane fade" id="sp-assignments" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Active Course Assignments &amp; Projects</h5>
+                                <small class="text-secondary">Submit solutions, view supervisor feedback, and check deadlines</small>
+                            </div>
+                            <span class="badge bg-warning-subtle text-dark border rounded-pill px-3 py-1-5">1 Pending &bull; 2 Graded</span>
+                        </div>
+
+                        <div class="table-responsive bg-white rounded-4 border shadow-2xs">
+                            <table class="table table-hover align-middle mb-0 small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Assignment Title</th>
+                                        <th>Instructor</th>
+                                        <th>Deadline</th>
+                                        <th class="text-center">Score</th>
+                                        <th class="text-center">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-314</span></td>
+                                        <td>
+                                            <strong class="text-navy">LMS Student Portal Prototype</strong>
+                                            <div class="text-muted">Responsive Blade implementation &amp; navigation</div>
+                                        </td>
+                                        <td>Ms. Chand Safi</td>
+                                        <td class="text-danger fw-semibold">30 Nov, 2026</td>
+                                        <td class="text-center fw-bold text-success">24 / 25</td>
+                                        <td class="text-center"><span class="badge bg-success rounded-pill px-2-5 py-1">Graded (A+)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-324</span></td>
+                                        <td>
+                                            <strong class="text-navy">3NF Relational Database Schema</strong>
+                                            <div class="text-muted">Entity relationship diagram &amp; table DDL</div>
+                                        </td>
+                                        <td>Hasan Dar</td>
+                                        <td class="text-warning-emphasis fw-semibold">05 Dec, 2026</td>
+                                        <td class="text-center text-muted">-- / 20</td>
+                                        <td class="text-center"><span class="badge bg-warning text-dark rounded-pill px-2-5 py-1">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-334</span></td>
+                                        <td>
+                                            <strong class="text-navy">Cisco Subnetting &amp; RIP Setup</strong>
+                                            <div class="text-muted">Packet Tracer configuration across 4 routers</div>
+                                        </td>
+                                        <td>Hardware Engr.</td>
+                                        <td class="text-secondary fw-semibold">12 Dec, 2026</td>
+                                        <td class="text-center text-muted">-- / 15</td>
+                                        <td class="text-center"><span class="badge bg-info-subtle text-info rounded-pill px-2-5 py-1">In Progress</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: ATTENDANCE -->
+                    <div class="tab-pane fade" id="sp-attendance" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Daily Class Attendance Records</h5>
+                                <small class="text-secondary">Mandatory minimum 75% attendance criteria for Board Examinations</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill px-3 py-1-5">92% Overall Attendance</span>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-4">
+                                <div class="card border rounded-3 p-3 bg-white text-center">
+                                    <h4 class="fw-bold text-success mb-0">46</h4>
+                                    <small class="text-secondary">Present Days</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="card border rounded-3 p-3 bg-white text-center">
+                                    <h4 class="fw-bold text-warning mb-0">3</h4>
+                                    <small class="text-secondary">Authorized Leaves</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="card border rounded-3 p-3 bg-white text-center">
+                                    <h4 class="fw-bold text-danger mb-0">1</h4>
+                                    <small class="text-secondary">Absences</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive bg-white rounded-4 border shadow-2xs">
+                            <table class="table table-hover align-middle mb-0 small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Subject</th>
+                                        <th>Period / Lab</th>
+                                        <th>Instructor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-semibold text-navy">24 Nov, 2026</td>
+                                        <td>Web Development (CIT-314)</td>
+                                        <td>08:30 - 09:45 AM</td>
+                                        <td>Ms. Chand Safi</td>
+                                        <td><span class="badge bg-success rounded-pill px-3 py-1">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold text-navy">24 Nov, 2026</td>
+                                        <td>Database Systems (CIT-324)</td>
+                                        <td>09:45 - 11:00 AM</td>
+                                        <td>Hasan Dar</td>
+                                        <td><span class="badge bg-success rounded-pill px-3 py-1">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold text-navy">23 Nov, 2026</td>
+                                        <td>Computer Networks (CIT-334)</td>
+                                        <td>11:15 - 12:30 PM</td>
+                                        <td>Hardware Engr.</td>
+                                        <td><span class="badge bg-success rounded-pill px-3 py-1">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold text-navy">22 Nov, 2026</td>
+                                        <td>Industrial Management (Gen-311)</td>
+                                        <td>12:30 - 01:45 PM</td>
+                                        <td>General Dept</td>
+                                        <td><span class="badge bg-warning text-dark rounded-pill px-3 py-1">Leave</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: RESULTS -->
+                    <div class="tab-pane fade" id="sp-results" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Mid-Term Examination &amp; Term Results</h5>
+                                <small class="text-secondary">Government Polytechnic Institute, Gilgit &bull; DAE Official Record</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill px-3 py-1-5">Term Grade: A+</span>
+                        </div>
+
+                        <div class="table-responsive bg-white rounded-4 border shadow-2xs mb-3">
+                            <table class="table table-bordered align-middle mb-0 small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Course Code</th>
+                                        <th>Subject Title</th>
+                                        <th class="text-center">Total Marks</th>
+                                        <th class="text-center">Obtained Marks</th>
+                                        <th class="text-center">Percentage</th>
+                                        <th class="text-center">Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-314</span></td>
+                                        <td class="fw-semibold text-navy">Web Development</td>
+                                        <td class="text-center">100</td>
+                                        <td class="text-center fw-bold text-primary">88</td>
+                                        <td class="text-center">88.0%</td>
+                                        <td class="text-center"><span class="badge bg-success rounded-pill px-2-5">A+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-324</span></td>
+                                        <td class="fw-semibold text-navy">Database Management Systems</td>
+                                        <td class="text-center">100</td>
+                                        <td class="text-center fw-bold text-primary">85</td>
+                                        <td class="text-center">85.0%</td>
+                                        <td class="text-center"><span class="badge bg-success rounded-pill px-2-5">A</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-334</span></td>
+                                        <td class="fw-semibold text-navy">Computer Networks</td>
+                                        <td class="text-center">100</td>
+                                        <td class="text-center fw-bold text-primary">82</td>
+                                        <td class="text-center">82.0%</td>
+                                        <td class="text-center"><span class="badge bg-success rounded-pill px-2-5">A</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-secondary-subtle text-secondary fw-bold">Gen-311</span></td>
+                                        <td class="fw-semibold text-navy">Industrial Management</td>
+                                        <td class="text-center">50</td>
+                                        <td class="text-center fw-bold text-primary">42</td>
+                                        <td class="text-center">84.0%</td>
+                                        <td class="text-center"><span class="badge bg-success rounded-pill px-2-5">A</span></td>
+                                    </tr>
+                                    <tr class="table-light fw-bold">
+                                        <td colspan="2" class="text-end text-navy">Aggregate:</td>
+                                        <td class="text-center">350</td>
+                                        <td class="text-center text-primary">297</td>
+                                        <td class="text-center">84.9%</td>
+                                        <td class="text-center"><span class="badge bg-primary rounded-pill px-3">Pass (A+)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Modal Footer with Fast Login Actions -->
+            <div class="modal-footer border-top bg-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="text-muted small">
+                    <i class="bi bi-info-circle-fill text-primary me-1"></i> Log in to download assignments, upload solutions, or view full transcripts.
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="{{ route('quick.login.student') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Log In as Shakeela (Roll No 03)
+                    </a>
+                    <a href="{{ route('login') }}" class="btn btn-outline-secondary rounded-pill px-3 py-2 fw-semibold">
+                        Standard Sign In
+                    </a>
+                </div>
             </div>
         </div>
     </div>

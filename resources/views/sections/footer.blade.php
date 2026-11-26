@@ -62,7 +62,7 @@
                 <h5 class="fw-bold text-white mb-3 footer-col-title pb-2 border-bottom border-primary border-2 d-inline-block">Useful Links</h5>
                 <ul class="list-unstyled d-flex flex-column gap-2 mb-0 footer-links">
                     <li>
-                        <a href="#about" class="text-white-50 text-decoration-none d-inline-flex align-items-center transition-link">
+                        <a href="{{ route('about') }}" class="text-white-50 text-decoration-none d-inline-flex align-items-center transition-link">
                             <i class="bi bi-chevron-right text-primary me-2 small"></i> About Us
                         </a>
                     </li>

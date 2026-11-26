@@ -17,16 +17,19 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database with GPI Gilgit data.
+     * Seed the application's database with complete GPI Gilgit data.
+     * All 3 Technologies (CIT, Electrical, Civil) & 3 Classes (1st, 2nd, 3rd Year).
      */
     public function run(): void
     {
-        // 1. Departments (Computer Information Technology, Electrical Technology, Civil Technology)
+        // =========================================================
+        // 1. DEPARTMENTS (3 Technologies: CIT, Electrical, Civil)
+        // =========================================================
         $citDept = Department::updateOrCreate(
             ['code' => 'CIT'],
             [
                 'name' => 'Computer Information Technology (CIT)',
-                'description' => 'Software engineering, database architecture, web development, and digital computing.',
+                'description' => 'Software engineering, database architecture, web development, networking, and digital computing.',
                 'duration_years' => 3,
             ]
         );
@@ -35,7 +38,7 @@ class DatabaseSeeder extends Seeder
             ['code' => 'ET'],
             [
                 'name' => 'Electrical Technology',
-                'description' => 'Power generation, electrical circuits, electronics, and industrial automation.',
+                'description' => 'Power systems, electrical circuits, electronics, PLC automation, and power transmission.',
                 'duration_years' => 3,
             ]
         );
@@ -44,12 +47,14 @@ class DatabaseSeeder extends Seeder
             ['code' => 'CT'],
             [
                 'name' => 'Civil Technology',
-                'description' => 'Surveying, concrete design, structural engineering, and construction management.',
+                'description' => 'Surveying, concrete design, structural analysis, construction management, and highway engineering.',
                 'duration_years' => 3,
             ]
         );
 
-        // 2. Administrator User
+        // =========================================================
+        // 2. ADMINISTRATOR USER (Principal / Admin)
+        // =========================================================
         $admin = User::updateOrCreate(
             ['email' => 'admin@gpi.edu.pk'],
             [
@@ -61,7 +66,10 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 3. Teachers (Ms. Chand Safi & Hasan Dar from proposal)
+        // =========================================================
+        // 3. FACULTY & TEACHERS (Across All 3 Technologies)
+        // =========================================================
+        // CIT Teachers (Ms. Chand Safi & Hasan Dar)
         $teacherUser1 = User::updateOrCreate(
             ['email' => 'chand.safi@gpi.edu.pk'],
             [
@@ -72,7 +80,6 @@ class DatabaseSeeder extends Seeder
                 'status' => 'active',
             ]
         );
-
         $teacher1 = Teacher::updateOrCreate(
             ['user_id' => $teacherUser1->id],
             [
@@ -93,7 +100,6 @@ class DatabaseSeeder extends Seeder
                 'status' => 'active',
             ]
         );
-
         $teacher2 = Teacher::updateOrCreate(
             ['user_id' => $teacherUser2->id],
             [
@@ -104,7 +110,51 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 4. Parent User
+        // Electrical Teacher (Engr. Tariq Mehmood)
+        $teacherUser3 = User::updateOrCreate(
+            ['email' => 'tariq.et@gpi.edu.pk'],
+            [
+                'name' => 'Engr. Tariq Mehmood',
+                'password' => Hash::make('password'),
+                'role' => 'teacher',
+                'phone' => '0345-9871122',
+                'status' => 'active',
+            ]
+        );
+        $teacher3 = Teacher::updateOrCreate(
+            ['user_id' => $teacherUser3->id],
+            [
+                'department_id' => $etDept->id,
+                'employee_id' => 'GPI-ET-201',
+                'designation' => 'Senior Instructor / Head of Electrical',
+                'qualification' => 'B.Sc Electrical Engineering',
+            ]
+        );
+
+        // Civil Teacher (Engr. Ali Raza)
+        $teacherUser4 = User::updateOrCreate(
+            ['email' => 'ali.ct@gpi.edu.pk'],
+            [
+                'name' => 'Engr. Ali Raza',
+                'password' => Hash::make('password'),
+                'role' => 'teacher',
+                'phone' => '0344-5544332',
+                'status' => 'active',
+            ]
+        );
+        $teacher4 = Teacher::updateOrCreate(
+            ['user_id' => $teacherUser4->id],
+            [
+                'department_id' => $ctDept->id,
+                'employee_id' => 'GPI-CT-301',
+                'designation' => 'Instructor / Head of Civil',
+                'qualification' => 'B.Sc Civil Engineering',
+            ]
+        );
+
+        // =========================================================
+        // 4. PARENT USER
+        // =========================================================
         $parentUser = User::updateOrCreate(
             ['email' => 'parent@gpi.edu.pk'],
             [
@@ -116,7 +166,9 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 5. Student User (Shakeela from proposal)
+        // =========================================================
+        // 5. STUDENTS (Primary Demo: Shakeela - Roll No 03, CIT 3rd Year)
+        // =========================================================
         $studentUser = User::updateOrCreate(
             ['email' => 'shakeela@gpi.edu.pk'],
             [
@@ -127,7 +179,6 @@ class DatabaseSeeder extends Seeder
                 'status' => 'active',
             ]
         );
-
         $student = Student::updateOrCreate(
             ['user_id' => $studentUser->id],
             [
@@ -140,8 +191,108 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 6. Subjects for CIT 3rd Year
-        $sub1 = Subject::updateOrCreate(
+        // Additional Demo Students for Electrical & Civil
+        $studentUserET = User::updateOrCreate(
+            ['email' => 'bilal.et@gpi.edu.pk'],
+            [
+                'name' => 'Bilal Ahmed',
+                'password' => Hash::make('password'),
+                'role' => 'student',
+                'phone' => '0342-1122334',
+                'status' => 'active',
+            ]
+        );
+        Student::updateOrCreate(
+            ['user_id' => $studentUserET->id],
+            [
+                'department_id' => $etDept->id,
+                'roll_number' => '12',
+                'registration_number' => 'GPI-ET-2024-012',
+                'year' => '3rd Year',
+                'session' => '2024-2026',
+            ]
+        );
+
+        $studentUserCT = User::updateOrCreate(
+            ['email' => 'zain.ct@gpi.edu.pk'],
+            [
+                'name' => 'Zain Ali',
+                'password' => Hash::make('password'),
+                'role' => 'student',
+                'phone' => '0341-9988776',
+                'status' => 'active',
+            ]
+        );
+        Student::updateOrCreate(
+            ['user_id' => $studentUserCT->id],
+            [
+                'department_id' => $ctDept->id,
+                'roll_number' => '07',
+                'registration_number' => 'GPI-CT-2024-007',
+                'year' => '2nd Year',
+                'session' => '2024-2026',
+            ]
+        );
+
+        // =========================================================
+        // 6. SUBJECTS (CIT, Electrical, Civil across 3 Years)
+        // =========================================================
+        
+        // --- A. CIT Subjects ---
+        // CIT 1st Year
+        Subject::updateOrCreate(
+            ['code' => 'CIT-113'],
+            [
+                'department_id' => $citDept->id,
+                'name' => 'Introduction to Computer Programming & C++',
+                'year' => '1st Year',
+                'credit_hours' => 3,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Fundamental programming concepts, loops, arrays, algorithms, and logic building.',
+            ]
+        );
+        Subject::updateOrCreate(
+            ['code' => 'CIT-123'],
+            [
+                'department_id' => $citDept->id,
+                'name' => 'Computer Application Software',
+                'year' => '1st Year',
+                'credit_hours' => 3,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Office automation, presentation software, spreadsheet calculation, and basic OS commands.',
+            ]
+        );
+
+        // CIT 2nd Year
+        Subject::updateOrCreate(
+            ['code' => 'CIT-214'],
+            [
+                'department_id' => $citDept->id,
+                'name' => 'Object Oriented Programming (Java/OOP)',
+                'year' => '2nd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Classes, inheritance, polymorphism, encapsulation, and event-driven interfaces.',
+            ]
+        );
+        Subject::updateOrCreate(
+            ['code' => 'CIT-223'],
+            [
+                'department_id' => $citDept->id,
+                'name' => 'Data Structures & Algorithms',
+                'year' => '2nd Year',
+                'credit_hours' => 3,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Stacks, queues, linked lists, trees, graphs, and sorting performance analysis.',
+            ]
+        );
+
+        // CIT 3rd Year (Shakeela's Enrolled Subjects)
+        $subCit314 = Subject::updateOrCreate(
             ['code' => 'CIT-314'],
             [
                 'department_id' => $citDept->id,
@@ -153,34 +304,31 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Modern backend MVC engineering, database routing, Blade templates, and REST APIs.',
             ]
         );
-
-        $sub2 = Subject::updateOrCreate(
+        $subCit324 = Subject::updateOrCreate(
             ['code' => 'CIT-324'],
             [
                 'department_id' => $citDept->id,
-                'name' => 'Database Management Systems',
+                'name' => 'Database Management Systems (RDBMS)',
                 'year' => '3rd Year',
                 'credit_hours' => 4,
                 'theory_marks' => 50,
                 'practical_marks' => 50,
-                'description' => 'Relational database design, SQL querying, indexing, and normalization.',
+                'description' => 'Relational database design, SQL querying, indexing, and 3NF normalization.',
             ]
         );
-
-        $sub3 = Subject::updateOrCreate(
+        $subCit334 = Subject::updateOrCreate(
             ['code' => 'CIT-334'],
             [
                 'department_id' => $citDept->id,
-                'name' => 'Network Administration & Security',
+                'name' => 'Network Administration & Cisco Routing',
                 'year' => '3rd Year',
-                'credit_hours' => 3,
+                'credit_hours' => 4,
                 'theory_marks' => 50,
                 'practical_marks' => 50,
                 'description' => 'Routing protocols, network infrastructure, IP subnetting, and server configuration.',
             ]
         );
-
-        $sub4 = Subject::updateOrCreate(
+        $subCit344 = Subject::updateOrCreate(
             ['code' => 'CIT-344'],
             [
                 'department_id' => $citDept->id,
@@ -193,12 +341,123 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Assign Teachers to Subjects
-        $teacher1->subjects()->syncWithoutDetaching([$sub1->id, $sub4->id]);
-        $teacher2->subjects()->syncWithoutDetaching([$sub2->id, $sub3->id]);
+        // Assign CIT Teachers
+        $teacher1->subjects()->syncWithoutDetaching([$subCit314->id, $subCit344->id]);
+        $teacher2->subjects()->syncWithoutDetaching([$subCit324->id, $subCit334->id]);
 
-        // 7. Attendance Records for Shakeela
+        // --- B. Electrical Technology Subjects ---
+        // Electrical 1st Year
+        Subject::updateOrCreate(
+            ['code' => 'ET-115'],
+            [
+                'department_id' => $etDept->id,
+                'name' => 'Principles of Electrical Engineering',
+                'year' => '1st Year',
+                'credit_hours' => 5,
+                'theory_marks' => 100,
+                'practical_marks' => 50,
+                'description' => 'DC circuits, Ohm\'s and Kirchhoff\'s laws, magnetic fields, and fundamental electrical measuring instruments.',
+            ]
+        );
+        // Electrical 2nd Year
+        Subject::updateOrCreate(
+            ['code' => 'ET-213'],
+            [
+                'department_id' => $etDept->id,
+                'name' => 'AC Machines & Power Transformers',
+                'year' => '2nd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Single phase and polyphase transformers, alternators, induction motors, and windings.',
+            ]
+        );
+        // Electrical 3rd Year
+        $subEt316 = Subject::updateOrCreate(
+            ['code' => 'ET-316'],
+            [
+                'department_id' => $etDept->id,
+                'name' => 'Power Plant, Transmission & Distribution',
+                'year' => '3rd Year',
+                'credit_hours' => 5,
+                'theory_marks' => 100,
+                'practical_marks' => 50,
+                'description' => 'Hydroelectric power generation, grid substations, high voltage transmission lines, and protective relays.',
+            ]
+        );
+        $subEt324 = Subject::updateOrCreate(
+            ['code' => 'ET-324'],
+            [
+                'department_id' => $etDept->id,
+                'name' => 'Industrial Automation & PLC Programming',
+                'year' => '3rd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Programmable Logic Controllers (PLCs), ladder diagrams, SCADA sensors, and industrial motor drives.',
+            ]
+        );
+        $teacher3->subjects()->syncWithoutDetaching([$subEt316->id, $subEt324->id]);
+
+        // --- C. Civil Technology Subjects ---
+        // Civil 1st Year
+        Subject::updateOrCreate(
+            ['code' => 'CT-114'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Basic Land Surveying & Leveling',
+                'year' => '1st Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Chain surveying, compass surveying, dumpy level operations, and contour mapping.',
+            ]
+        );
+        // Civil 2nd Year
+        Subject::updateOrCreate(
+            ['code' => 'CT-213'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Concrete Technology & Construction Materials',
+                'year' => '2nd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Aggregates, cement testing, slump test, compressive strength, and mix design standards.',
+            ]
+        );
+        // Civil 3rd Year
+        $subCt314 = Subject::updateOrCreate(
+            ['code' => 'CT-314'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Advanced Surveying & Total Station / GPS',
+                'year' => '3rd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Total Station, electronic distance measurement (EDM), GPS triangulation, and geographic surveying.',
+            ]
+        );
+        $subCt324 = Subject::updateOrCreate(
+            ['code' => 'CT-324'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Highway, Roads & Bridge Engineering',
+                'year' => '3rd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Geometric highway design, pavement materials, drainage structures, and mountain road construction in GB.',
+            ]
+        );
+        $teacher4->subjects()->syncWithoutDetaching([$subCt314->id, $subCt324->id]);
+
+        // =========================================================
+        // 7. ATTENDANCE RECORDS (For Shakeela - CIT 3rd Year)
+        // =========================================================
         $dates = [
+            now()->subDays(12)->toDateString(),
             now()->subDays(10)->toDateString(),
             now()->subDays(8)->toDateString(),
             now()->subDays(6)->toDateString(),
@@ -211,7 +470,7 @@ class DatabaseSeeder extends Seeder
             Attendance::updateOrCreate(
                 [
                     'student_id' => $student->id,
-                    'subject_id' => $sub1->id,
+                    'subject_id' => $subCit314->id,
                     'date' => $date,
                 ],
                 [
@@ -224,7 +483,7 @@ class DatabaseSeeder extends Seeder
             Attendance::updateOrCreate(
                 [
                     'student_id' => $student->id,
-                    'subject_id' => $sub2->id,
+                    'subject_id' => $subCit324->id,
                     'date' => $date,
                 ],
                 [
@@ -235,7 +494,9 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 8. Exam & Results
+        // =========================================================
+        // 8. EXAMINATION & RESULTS (Mid-Term 2026 for Shakeela)
+        // =========================================================
         $exam = Exam::updateOrCreate(
             ['title' => 'DAE Mid Term Examination 2026'],
             [
@@ -251,13 +512,13 @@ class DatabaseSeeder extends Seeder
             [
                 'exam_id' => $exam->id,
                 'student_id' => $student->id,
-                'subject_id' => $sub1->id,
+                'subject_id' => $subCit314->id,
             ],
             [
                 'total_marks' => 100,
-                'obtained_marks' => 88.5,
+                'obtained_marks' => 88.0,
                 'grade' => 'A+',
-                'remarks' => 'Excellent practical and theory performance',
+                'remarks' => 'Outstanding implementation of web project & Blade layouts',
             ]
         );
 
@@ -265,13 +526,13 @@ class DatabaseSeeder extends Seeder
             [
                 'exam_id' => $exam->id,
                 'student_id' => $student->id,
-                'subject_id' => $sub2->id,
+                'subject_id' => $subCit324->id,
             ],
             [
                 'total_marks' => 100,
-                'obtained_marks' => 84.0,
+                'obtained_marks' => 85.0,
                 'grade' => 'A',
-                'remarks' => 'Strong SQL understanding',
+                'remarks' => 'Solid understanding of relational schema & normalization',
             ]
         );
 
@@ -279,13 +540,13 @@ class DatabaseSeeder extends Seeder
             [
                 'exam_id' => $exam->id,
                 'student_id' => $student->id,
-                'subject_id' => $sub3->id,
+                'subject_id' => $subCit334->id,
             ],
             [
                 'total_marks' => 100,
-                'obtained_marks' => 81.5,
+                'obtained_marks' => 82.0,
                 'grade' => 'A',
-                'remarks' => 'Good networking lab tasks',
+                'remarks' => 'Good networking lab configurations and subnetting',
             ]
         );
 
@@ -293,22 +554,24 @@ class DatabaseSeeder extends Seeder
             [
                 'exam_id' => $exam->id,
                 'student_id' => $student->id,
-                'subject_id' => $sub4->id,
+                'subject_id' => $subCit344->id,
             ],
             [
                 'total_marks' => 150,
                 'obtained_marks' => 142.0,
                 'grade' => 'A+',
-                'remarks' => 'Proposal approved and initial working prototype demonstrated',
+                'remarks' => 'Proposal approved and initial working prototype demonstrated successfully',
             ]
         );
 
-        // 9. College Notices
+        // =========================================================
+        // 9. COLLEGE NOTICES & CIRCULARS
+        // =========================================================
         Notice::updateOrCreate(
             ['title' => 'Welcome to the New Academic Session 2024-2026'],
             [
                 'user_id' => $admin->id,
-                'content' => 'Classes for DAE 3rd Year Computer Information Technology (CIT), Electrical Technology, and Civil Technology are in full session. Students are instructed to maintain at least 75% attendance.',
+                'content' => 'Classes for DAE 1st, 2nd & 3rd Year across Computer Information Technology (CIT), Electrical Technology, and Civil Technology are in full session. Students are instructed to maintain at least 75% attendance.',
                 'target_audience' => 'all',
                 'published_date' => now()->subDays(15)->toDateString(),
                 'is_pinned' => true,

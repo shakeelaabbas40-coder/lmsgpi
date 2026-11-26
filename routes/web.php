@@ -22,6 +22,21 @@ Route::get('/department/civil', function () {
     return view('departments.civil', compact('department'));
 })->name('department.civil');
 
+// Dedicated About Page
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
+
 Auth::routes();
+
+// Quick Direct Demo Student Login (for evaluation & instant portal access)
+Route::get('/quick-login/student', function () {
+    $studentUser = App\Models\User::where('role', 'student')->first();
+    if ($studentUser) {
+        Auth::login($studentUser);
+    }
+    $tab = request('tab');
+    return redirect($tab ? '/home?tab=' . $tab : '/home');
+})->name('quick.login.student');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

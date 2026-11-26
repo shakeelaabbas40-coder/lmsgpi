@@ -1,4 +1,4 @@
-<section id="why-choose" class="py-5 bg-white position-relative overflow-hidden">
+<section id="about" class="py-5 bg-white position-relative overflow-hidden">
     <div class="container-xl py-3">
         <div class="row align-items-center g-4 g-lg-5">
             <!-- Left Column: Books with Graduation Cap & Mug -->
@@ -31,8 +31,8 @@
                     </li>
                 </ul>
 
-                <a href="#about" class="btn btn-primary rounded-pill px-4 py-2-5 fw-semibold d-inline-flex align-items-center shadow-sm">
-                    Learn More <i class="bi bi-arrow-right ms-2"></i>
+                <a href="{{ route('about') }}" class="btn btn-primary rounded-pill px-4 py-2-5 fw-semibold d-inline-flex align-items-center shadow-sm">
+                    Learn More About Institute <i class="bi bi-arrow-right ms-2"></i>
                 </a>
             </div>
 

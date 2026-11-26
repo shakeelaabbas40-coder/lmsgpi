@@ -19,7 +19,7 @@
             <!-- Center Menu Links -->
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-lg-2">
                 <li class="nav-item">
-                    <a class="nav-link nav-pill-active px-3 py-1-5 text-white fw-semibold d-inline-flex align-items-center" href="{{ Auth::check() ? route('home') : url('/') }}">
+                    <a class="nav-link {{ request()->is('/') ? 'nav-pill-active text-white' : 'text-dark' }} px-3 py-1-5 fw-semibold d-inline-flex align-items-center" href="{{ url('/') }}">
                         <i class="bi bi-house-door-fill me-1-5"></i> Home
                     </a>
                 </li>
@@ -36,22 +36,22 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="#departments">
+                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="{{ url('/') }}#departments">
                         <i class="bi bi-book-half me-1-5 text-primary"></i> Courses
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="#features">
+                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="{{ url('/') }}#features">
                         <i class="bi bi-bell-fill me-1-5 text-primary"></i> Notices
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="#about">
-                        <i class="bi bi-person-fill me-1-5 text-primary"></i> About
+                    <a class="nav-link {{ request()->routeIs('about') ? 'nav-pill-active text-white' : 'text-dark' }} fw-medium px-2-5 d-inline-flex align-items-center" href="{{ route('about') }}">
+                        <i class="bi bi-info-circle-fill me-1-5 {{ request()->routeIs('about') ? '' : 'text-primary' }}"></i> About
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="#contact">
+                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="{{ url('/') }}#contact">
                         <i class="bi bi-envelope-fill me-1-5 text-primary"></i> Contact
                     </a>
                 </li>

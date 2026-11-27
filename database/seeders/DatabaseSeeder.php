@@ -321,9 +321,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $teacherUserManzar = User::updateOrCreate(
-            ['email' => 'manzar@gpi.edu.pk'],
+            ['email' => 'manzar.ct@gpi.edu.pk'],
             [
-                'name' => 'Sir Manzar',
+                'name' => 'Manzar Hussain Changezi',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-2233440',
@@ -333,10 +333,10 @@ class DatabaseSeeder extends Seeder
         $teacherManzar = Teacher::updateOrCreate(
             ['user_id' => $teacherUserManzar->id],
             [
-                'department_id' => $etDept->id,
-                'employee_id' => 'GPI-ET-204',
-                'designation' => 'Instructor (Power Transmission)',
-                'qualification' => 'B.Sc Electrical Engineering',
+                'department_id' => $ctDept->id,
+                'employee_id' => 'GPI-CT-106',
+                'designation' => 'Instructor in Civil Engineering Technology',
+                'qualification' => 'B.Tech Civil Engineering Technology',
             ]
         );
 
@@ -813,12 +813,36 @@ class DatabaseSeeder extends Seeder
             ['code' => 'CT-324'],
             [
                 'department_id' => $ctDept->id,
-                'name' => 'Highway, Roads & Bridge Engineering',
+                'name' => 'Hydraulics and Irrigation',
                 'year' => '3rd Year',
                 'credit_hours' => 4,
                 'theory_marks' => 50,
                 'practical_marks' => 50,
-                'description' => 'Geometric highway design, pavement materials, drainage structures, and mountain road construction in GB.',
+                'description' => 'Hydraulics and irrigation engineering, open channel flow, fluid mechanics, and irrigation systems.',
+            ]
+        );
+        $subCt393 = Subject::updateOrCreate(
+            ['code' => 'CT-393'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Soil Mechanics and Foundation Engineering',
+                'year' => '3rd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Soil classification, shear strength, bearing capacity, and foundation engineering design.',
+            ]
+        );
+        $subCt212 = Subject::updateOrCreate(
+            ['code' => 'CT-212'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Health Safety & Environment',
+                'year' => '2nd Year',
+                'credit_hours' => 2,
+                'theory_marks' => 50,
+                'practical_marks' => 0,
+                'description' => 'Industrial occupational safety, hazard identification, PPE, and environmental regulations.',
             ]
         );
         $subCt124 = Subject::updateOrCreate(
@@ -858,6 +882,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
         $teacherMujahid->subjects()->syncWithoutDetaching([$subCt124->id, $subCt204->id, $subCt333->id]);
+        $teacherManzar->subjects()->syncWithoutDetaching([$subCt324->id, $subCt393->id, $subCt212->id]);
         $teacher4->subjects()->syncWithoutDetaching([$subCt314->id, $subCt324->id]);
 
         // =========================================================

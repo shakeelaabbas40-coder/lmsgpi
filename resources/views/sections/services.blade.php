@@ -46,17 +46,19 @@
 
             <!-- Card 2: Teacher Login -->
             <div class="col">
-                <a href="{{ route('login') }}" class="card service-card h-100 shadow-xs">
+                <a href="{{ Auth::check() && Auth::user()->isTeacher() ? route('home') : '#teacher-portal' }}" 
+                   class="card service-card h-100 shadow-xs" 
+                   @if(!Auth::check() || !Auth::user()->isTeacher()) data-bs-toggle="modal" data-bs-target="#teacherPortalModal" @endif>
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div class="service-icon-box">
                             <i class="bi bi-person-workspace fs-4"></i>
                         </div>
-                        <span class="badge bg-success-subtle text-success rounded-pill px-2-5 py-1 small fw-semibold">Faculty</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-2-5 py-1 small fw-semibold">Faculty Portal</span>
                     </div>
                     <h5 class="fw-bold text-navy mb-1">Teacher Login</h5>
-                    <p class="text-secondary small mb-3">Manage your classes and tasks.</p>
+                    <p class="text-secondary small mb-3">Faculty Profiles, Attendance &amp; Classes.</p>
                     <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">Open Portal</span>
+                        <span class="small fw-semibold text-primary">Open Teacher Hub</span>
                         <div class="service-arrow-btn">
                             <i class="bi bi-arrow-right"></i>
                         </div>

@@ -67,6 +67,11 @@
                         </a>
                     </li>
                     <li>
+                        <a href="{{ route('faculty') }}" class="text-white-50 text-decoration-none d-inline-flex align-items-center transition-link">
+                            <i class="bi bi-chevron-right text-primary me-2 small"></i> Faculty Profiles
+                        </a>
+                    </li>
+                    <li>
                         <a href="#" class="text-white-50 text-decoration-none d-inline-flex align-items-center transition-link" data-bs-toggle="modal" data-bs-target="#supportModal">
                             <i class="bi bi-chevron-right text-primary me-2 small"></i> Contact
                         </a>

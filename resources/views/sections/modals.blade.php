@@ -746,3 +746,421 @@
         </div>
     </div>
 </div>
+
+<!-- ========================================================
+     9. Teacher Portal Interactive Hub Modal (#teacherPortalModal)
+     Faculty Profiles, Teaching Timetables, Attendance & Classes
+     ======================================================== -->
+<div class="modal fade" id="teacherPortalModal" tabindex="-1" aria-labelledby="teacherPortalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <!-- Modal Header -->
+            <div class="modal-header border-0 bg-navy text-white p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="{{ asset('images/logo.png') }}" alt="GPI Emblem" class="rounded-circle bg-white p-1 shadow-sm" width="50" height="50">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-warning text-dark rounded-pill px-2-5 py-0-5 small fw-semibold">Faculty Portal</span>
+                            <span class="badge bg-white bg-opacity-10 text-white-50 rounded-pill px-2 py-0-5 small">All Academic Departments</span>
+                        </div>
+                        <h4 class="modal-title fw-bold mb-0 text-white" id="teacherPortalModalLabel">Teacher &amp; Faculty Academic Center</h4>
+                        <small class="text-white-50">Government Polytechnic Institute, Gilgit &bull; Teaching &amp; Mentorship Hub</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Sub-Navigation Pills -->
+            <div class="bg-light border-bottom px-4 pt-3 pb-2">
+                <ul class="nav nav-pills custom-portal-tabs gap-2 flex-nowrap overflow-x-auto pb-1" id="tpModalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active rounded-pill px-3 py-1-5 fw-semibold small" id="tp-faculty-tab" data-bs-toggle="pill" data-bs-target="#tp-faculty" type="button" role="tab">
+                            <i class="bi bi-people-fill me-1"></i> Teacher Profiles (22)
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill px-3 py-1-5 fw-semibold small" id="tp-classes-tab" data-bs-toggle="pill" data-bs-target="#tp-classes" type="button" role="tab">
+                            <i class="bi bi-journal-bookmark-fill me-1"></i> Assigned Courses
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill px-3 py-1-5 fw-semibold small" id="tp-attendance-tab" data-bs-toggle="pill" data-bs-target="#tp-attendance" type="button" role="tab">
+                            <i class="bi bi-calendar-check me-1"></i> Mark Attendance
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill px-3 py-1-5 fw-semibold small" id="tp-tasks-tab" data-bs-toggle="pill" data-bs-target="#tp-tasks" type="button" role="tab">
+                            <i class="bi bi-clipboard2-check me-1"></i> Assignments &amp; Grading
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Modal Body Tab Content -->
+            <div class="modal-body p-4 bg-light-subtle">
+                <div class="tab-content" id="tpModalTabsContent">
+
+                    <!-- TAB 1: TEACHER PROFILES DIRECTORY PREVIEW -->
+                    <div class="tab-pane fade show active" id="tp-faculty" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Academic Faculty &amp; Teacher Profiles</h5>
+                                <small class="text-secondary">Certified instructors from CIT, Electrical, Civil &amp; Applied Sciences</small>
+                            </div>
+                            <a href="{{ route('faculty') }}" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
+                                View Full Directory <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Teacher 1: Ms. Chand Safi -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
+                                            CS
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-primary-subtle text-primary small">CIT Dept</span>
+                                            <h6 class="fw-bold text-navy mb-0">Ms. Chand Safi</h6>
+                                            <small class="text-muted">MS Computer Science</small>
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary small mb-2">Senior Instructor &bull; Project Supervisor (CIT-344, CIT-314)</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-badge text-primary"></i> GPI-CIT-101</span>
+                                        <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 2: Hasan Dar -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
+                                            HD
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-primary-subtle text-primary small">CIT Dept</span>
+                                            <h6 class="fw-bold text-navy mb-0">Hasan Dar</h6>
+                                            <small class="text-muted">BS Information Tech</small>
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary small mb-2">Instructor &bull; Co-Supervisor (CIT-324 DBMS &amp; SQL Lab)</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-badge text-primary"></i> GPI-CIT-102</span>
+                                        <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 3: Maam Tasnia -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
+                                            MT
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-primary-subtle text-primary small">CIT Dept</span>
+                                            <h6 class="fw-bold text-navy mb-0">Maam Tasnia</h6>
+                                            <small class="text-muted">BS Computer Science</small>
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary small mb-2">Instructor &bull; Comp-122 Apps &amp; CIT-212 Programming</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-badge text-primary"></i> GPI-CIT-103</span>
+                                        <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 4: Engr. Tariq Mehmood -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
+                                            TM
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-warning-subtle text-dark small">Electrical Dept</span>
+                                            <h6 class="fw-bold text-navy mb-0">Engr. Tariq Mehmood</h6>
+                                            <small class="text-muted">B.Sc Electrical Engg</small>
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary small mb-2">Senior Instructor / HOD Electrical (ET-316, ET-324 PLC)</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-badge text-warning"></i> GPI-ET-201</span>
+                                        <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 5: Sir Qurban -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
+                                            SQ
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-warning-subtle text-dark small">Electrical Dept</span>
+                                            <h6 class="fw-bold text-navy mb-0">Sir Qurban</h6>
+                                            <small class="text-muted">B.Sc Electrical Engg</small>
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary small mb-2">Senior Instructor (ET-115, ET-242, ET-364 Electronics)</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-badge text-warning"></i> GPI-ET-202</span>
+                                        <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 6: Engr. Ali Raza -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
+                                            AR
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-success-subtle text-success small">Civil Dept</span>
+                                            <h6 class="fw-bold text-navy mb-0">Engr. Ali Raza</h6>
+                                            <small class="text-muted">B.Sc Civil Engg</small>
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary small mb-2">Senior Instructor / HOD Civil (CT-315, CT-324 Structures)</p>
+                                    <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
+                                        <span><i class="bi bi-person-badge text-success"></i> GPI-CT-301</span>
+                                        <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a href="{{ route('faculty') }}" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
+                                <i class="bi bi-grid-fill me-1"></i> View All 22 Faculty Profiles in Directory
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: ASSIGNED COURSES & SYLLABUS -->
+                    <div class="tab-pane fade" id="tp-classes" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-navy mb-0">Diploma Courses &amp; Teaching Modules</h5>
+                            <span class="badge bg-primary rounded-pill px-3 py-1">Active Term 2026</span>
+                        </div>
+                        <div class="table-responsive bg-white rounded-4 border shadow-2xs">
+                            <table class="table table-hover align-middle mb-0 small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Course Code</th>
+                                        <th>Subject Name</th>
+                                        <th>Department &amp; Year</th>
+                                        <th>Instructor</th>
+                                        <th>Weekly Periods</th>
+                                        <th>Room / Lab</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge bg-primary text-white fw-bold">CIT-314</span></td>
+                                        <td class="fw-semibold text-navy">Web Development with PHP &amp; Laravel</td>
+                                        <td>CIT &bull; 3rd Year</td>
+                                        <td>Ms. Chand Safi &bull; Miss Batool</td>
+                                        <td>5 Periods / Week</td>
+                                        <td>Software Center &bull; Lab 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary text-white fw-bold">CIT-324</span></td>
+                                        <td class="fw-semibold text-navy">Relational Database Management Systems</td>
+                                        <td>CIT &bull; 3rd Year</td>
+                                        <td>Hasan Dar &bull; Sir Hassaan</td>
+                                        <td>5 Periods / Week</td>
+                                        <td>Database Lab &bull; Room 4</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary text-white fw-bold">CIT-334</span></td>
+                                        <td class="fw-semibold text-navy">Data Communication &amp; Computer Networks</td>
+                                        <td>CIT &bull; 3rd Year</td>
+                                        <td>Mam Arifa</td>
+                                        <td>5 Periods / Week</td>
+                                        <td>Cisco Networking Lab</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-warning text-dark fw-bold">ET-115</span></td>
+                                        <td class="fw-semibold text-navy">Principles of Electrical Engineering</td>
+                                        <td>Electrical &bull; 1st Year</td>
+                                        <td>Sir Qurban</td>
+                                        <td>6 Periods / Week</td>
+                                        <td>Electrical Workshop Hall 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-success text-white fw-bold">Civil-104</span></td>
+                                        <td class="fw-semibold text-navy">Civil Drafting &amp; Engineering Materials</td>
+                                        <td>Civil &bull; 1st Year</td>
+                                        <td>Sir Jamil</td>
+                                        <td>6 Periods / Week</td>
+                                        <td>Drafting Hall &bull; Concrete Lab</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: ATTENDANCE MANAGEMENT -->
+                    <div class="tab-pane fade" id="tp-attendance" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Class Attendance Register</h5>
+                                <small class="text-secondary">Mark daily student attendance for your assigned class</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill px-3 py-1">Class: CIT 3rd Year</span>
+                        </div>
+
+                        <div class="card border rounded-4 p-3 bg-white mb-3 shadow-2xs">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="fw-bold text-navy">Subject: CIT-314 Web Development</span>
+                                    <span class="badge bg-light text-dark border">Date: {{ date('M d, Y') }}</span>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-success rounded-pill" onclick="document.querySelectorAll('.att-radio-p').forEach(r => r.checked = true);">
+                                        <i class="bi bi-check-all"></i> Mark All Present
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive bg-white rounded-4 border shadow-2xs">
+                            <table class="table table-hover align-middle mb-0 small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Student Name</th>
+                                        <th>Registration</th>
+                                        <th>Status</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold text-primary">03</td>
+                                        <td class="fw-semibold text-navy">Shakeela</td>
+                                        <td>GPI-CIT-2024-003</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <input type="radio" class="btn-check att-radio-p" name="att_03" id="att_03_p" checked>
+                                                <label class="btn btn-outline-success" for="att_03_p">Present</label>
+                                                <input type="radio" class="btn-check" name="att_03" id="att_03_a">
+                                                <label class="btn btn-outline-danger" for="att_03_a">Absent</label>
+                                                <input type="radio" class="btn-check" name="att_03" id="att_03_l">
+                                                <label class="btn btn-outline-warning" for="att_03_l">Leave</label>
+                                            </div>
+                                        </td>
+                                        <td><input type="text" class="form-control form-control-sm" placeholder="Regular attendance" value="Regular"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold text-primary">05</td>
+                                        <td class="fw-semibold text-navy">Ali Ahmed</td>
+                                        <td>GPI-ET-2024-005</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <input type="radio" class="btn-check att-radio-p" name="att_05" id="att_05_p" checked>
+                                                <label class="btn btn-outline-success" for="att_05_p">Present</label>
+                                                <input type="radio" class="btn-check" name="att_05" id="att_05_a">
+                                                <label class="btn btn-outline-danger" for="att_05_a">Absent</label>
+                                                <input type="radio" class="btn-check" name="att_05" id="att_05_l">
+                                                <label class="btn btn-outline-warning" for="att_05_l">Leave</label>
+                                            </div>
+                                        </td>
+                                        <td><input type="text" class="form-control form-control-sm" placeholder="Regular attendance" value="Regular"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold text-primary">07</td>
+                                        <td class="fw-semibold text-navy">Fatima Zahra</td>
+                                        <td>GPI-CT-2024-007</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <input type="radio" class="btn-check att-radio-p" name="att_07" id="att_07_p" checked>
+                                                <label class="btn btn-outline-success" for="att_07_p">Present</label>
+                                                <input type="radio" class="btn-check" name="att_07" id="att_07_a">
+                                                <label class="btn btn-outline-danger" for="att_07_a">Absent</label>
+                                                <input type="radio" class="btn-check" name="att_07" id="att_07_l">
+                                                <label class="btn btn-outline-warning" for="att_07_l">Leave</label>
+                                            </div>
+                                        </td>
+                                        <td><input type="text" class="form-control form-control-sm" placeholder="Regular attendance" value="Lab Practical"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: ASSIGNMENTS & TASKS -->
+                    <div class="tab-pane fade" id="tp-tasks" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-navy mb-0">Manage Course Assignments</h5>
+                            <button class="btn btn-sm btn-primary rounded-pill px-3" onclick="alert('Creating new assignment modal...')">
+                                <i class="bi bi-plus-circle me-1"></i> Create New Assignment
+                            </button>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card p-3 rounded-4 border bg-white shadow-2xs h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-primary text-white">CIT-314</span>
+                                        <span class="badge bg-success-subtle text-success">Active Submissions</span>
+                                    </div>
+                                    <h6 class="fw-bold text-navy mb-1">Laravel REST APIs &amp; Blade Architecture</h6>
+                                    <small class="text-muted d-block mb-2">Due Date: Dec 05, 2026 &bull; Total Submissions: 28/30</small>
+                                    <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center small">
+                                        <span class="text-primary fw-semibold">Pending Review: 3</span>
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="alert('Opening submission review...')">Grade Submissions</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card p-3 rounded-4 border bg-white shadow-2xs h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-primary text-white">CIT-324</span>
+                                        <span class="badge bg-success-subtle text-success">Active Submissions</span>
+                                    </div>
+                                    <h6 class="fw-bold text-navy mb-1">Database 3NF Normalization &amp; Queries</h6>
+                                    <small class="text-muted d-block mb-2">Due Date: Dec 08, 2026 &bull; Total Submissions: 25/30</small>
+                                    <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center small">
+                                        <span class="text-primary fw-semibold">Pending Review: 5</span>
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="alert('Opening submission review...')">Grade Submissions</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Modal Footer with Fast Login Actions -->
+            <div class="modal-footer border-top bg-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="text-muted small">
+                    <i class="bi bi-person-workspace text-primary me-1"></i> Faculty members can manage attendance, update syllabus, and grade assignments.
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="{{ route('quick.login.teacher') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-semibold text-dark shadow-sm d-inline-flex align-items-center">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Log In as Ms. Chand Safi (Teacher)
+                    </a>
+                    <a href="{{ route('faculty') }}" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold">
+                        View All Faculty
+                    </a>
+                    <a href="{{ route('login') }}" class="btn btn-outline-secondary rounded-pill px-3 py-2 fw-semibold">
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

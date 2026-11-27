@@ -46,6 +46,11 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('faculty') ? 'nav-pill-active text-white' : 'text-dark' }} fw-medium px-2-5 d-inline-flex align-items-center" href="{{ route('faculty') }}">
+                        <i class="bi bi-people-fill me-1-5 {{ request()->routeIs('faculty') ? '' : 'text-primary' }}"></i> Faculty
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('about') ? 'nav-pill-active text-white' : 'text-dark' }} fw-medium px-2-5 d-inline-flex align-items-center" href="{{ route('about') }}">
                         <i class="bi bi-info-circle-fill me-1-5 {{ request()->routeIs('about') ? '' : 'text-primary' }}"></i> About
                     </a>

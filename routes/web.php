@@ -27,6 +27,15 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
+// Dedicated Faculty & Teachers Directory
+Route::get('/faculty', function () {
+    return view('faculty.index');
+})->name('faculty');
+
+Route::get('/teachers', function () {
+    return redirect()->route('faculty');
+})->name('teachers');
+
 Auth::routes();
 
 // Quick Direct Demo Student Login (for evaluation & instant portal access)
@@ -38,5 +47,14 @@ Route::get('/quick-login/student', function () {
     $tab = request('tab');
     return redirect($tab ? '/home?tab=' . $tab : '/home');
 })->name('quick.login.student');
+
+// Quick Direct Demo Teacher Login
+Route::get('/quick-login/teacher', function () {
+    $teacherUser = App\Models\User::where('role', 'teacher')->first();
+    if ($teacherUser) {
+        Auth::login($teacherUser);
+    }
+    return redirect('/home');
+})->name('quick.login.teacher');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

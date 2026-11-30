@@ -127,6 +127,15 @@
             color: #ffffff !important;
         }
 
+        .filter-btn[data-filter="leadership"].active {
+            background-color: #0b1a30 !important;
+            border-color: #0b1a30 !important;
+            color: #ffffff !important;
+        }
+        .filter-btn[data-filter="leadership"].active i {
+            color: #f59e0b !important;
+        }
+
         .filter-btn[data-filter="cit"].active {
             background-color: #0284c7 !important;
             border-color: #0284c7 !important;
@@ -215,6 +224,9 @@
                             <button class="btn btn-sm rounded-pill px-3 py-1-5 fw-semibold filter-btn active" data-filter="all">
                                 <i class="bi bi-grid-fill me-1 text-primary"></i> All Faculty (23)
                             </button>
+                            <button class="btn btn-sm rounded-pill px-3 py-1-5 fw-semibold filter-btn" data-filter="leadership">
+                                <i class="bi bi-star-fill me-1 text-warning"></i> Leadership
+                            </button>
                             <button class="btn btn-sm rounded-pill px-3 py-1-5 fw-semibold filter-btn" data-filter="cit">
                                 <i class="bi bi-laptop me-1 text-info"></i> Computer (CIT)
                             </button>
@@ -249,6 +261,77 @@
         <section class="py-5 bg-light-subtle">
             <div class="container-xl">
                 <div class="row g-4" id="facultyGrid">
+
+                    {{-- ----------------------------------------------------
+                         EXECUTIVE LEADERSHIP & PRINCIPAL
+                         ---------------------------------------------------- --}}
+                    <!-- Principal: Engr. Syed Shabiaull Hassan -->
+                    <div class="col-12 faculty-item" data-dept="leadership" data-name="Engr. Syed Shabiaull Hassan Principal Head of Institute" data-subject="Institutional Leadership Governance Quality DAE Academic Head">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative" style="background: linear-gradient(135deg, #0b1a30 0%, #172554 100%);">
+                            <div class="card-body p-4 p-md-5 text-white position-relative">
+                                <div class="row align-items-center g-4">
+                                    <div class="col-md-auto text-center text-md-start">
+                                        <div class="position-relative d-inline-block">
+                                            <div class="rounded-4 p-1 bg-white bg-opacity-20 shadow-lg border border-2 border-warning overflow-hidden" style="width: 140px; height: 140px;">
+                                                <img src="{{ asset('images/faculty/principal.jpg') }}?v=2" alt="Engr. Syed Shabiaull Hassan" class="w-100 h-100 object-fit-cover rounded-3" style="object-position: center top;">
+                                            </div>
+                                            <span class="badge bg-warning text-dark position-absolute bottom-0 start-50 translate-middle-x rounded-pill px-2.5 py-1 small fw-bold shadow-sm text-nowrap">
+                                                <i class="bi bi-star-fill me-1"></i> Principal
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md">
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                            <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-1 small fw-semibold">
+                                                <i class="bi bi-shield-check text-warning me-1"></i> Head of Institute
+                                            </span>
+                                            <span class="badge bg-warning-subtle text-warning border border-warning rounded-pill px-3 py-1 small fw-bold">Executive Leadership</span>
+                                            <span class="badge bg-white bg-opacity-10 text-white-50 rounded-pill px-2.5 py-1 small">GPI-PRIN-001</span>
+                                        </div>
+                                        <h3 class="fw-extrabold text-white mb-1">Engr. Syed Shabiaull Hassan</h3>
+                                        <p class="text-white-50 mb-3 fs-6">
+                                            Principal &bull; Government Polytechnic Institute, Gilgit (Directorate of Technical Education, GB)
+                                        </p>
+                                        <div class="row g-2 text-white-50 small mb-3">
+                                            <div class="col-sm-6">
+                                                <i class="bi bi-geo-alt text-warning me-1"></i> <strong>Office:</strong> Principal Secretariat, Administration Block
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <i class="bi bi-envelope text-warning me-1"></i> <strong>Email:</strong> principal@gpi.edu.pk
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <i class="bi bi-mortarboard text-warning me-1"></i> <strong>Qualification:</strong> Engineering &amp; Institutional Management
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <i class="bi bi-clock-history text-warning me-1"></i> <strong>Office Hours:</strong> Mon – Fri (08:30 AM – 02:30 PM)
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-wrap align-items-center gap-2">
+                                            <button type="button" 
+                                                    class="btn btn-warning rounded-pill px-4 py-2 fw-bold text-dark shadow-sm view-profile-btn"
+                                                    data-name="Engr. Syed Shabiaull Hassan"
+                                                    data-dept="Executive Leadership"
+                                                    data-role="Principal / Head of Institute"
+                                                    data-qual="Engineering &amp; Institutional Management"
+                                                    data-emp="GPI-PRIN-001"
+                                                    data-email="principal@gpi.edu.pk"
+                                                    data-office="Principal Secretariat, Administration Block, GPI Gilgit"
+                                                    data-subjects="Institutional Governance, Technical Education Quality, Academic Planning, Industry Linkages"
+                                                    data-schedule="Monday to Friday: 08:30 AM – 02:30 PM (Office / Administrative Hours)"
+                                                    data-photo="{{ asset('images/faculty/principal.jpg') }}?v=2"
+                                                    data-initials="SH"
+                                                    data-color="avatar-cit">
+                                                <i class="bi bi-person-lines-fill me-1"></i> View Principal Profile
+                                            </button>
+                                            <a href="{{ route('about') }}" class="btn btn-outline-light rounded-pill px-3 py-2 fw-semibold small">
+                                                <i class="bi bi-chat-quote-fill me-1"></i> Read Principal's Message
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
                     {{-- ----------------------------------------------------
                          A. COMPUTER (CIT) DEPARTMENT TEACHERS
@@ -621,51 +704,6 @@
                         </div>
                     </div>
 
-                    <!-- 10. Sir Khawaja -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="et" data-name="Sir Khawaja" data-subject="ET-322 ET-335 Civil-243 Civil-332 Telecom Transmission">
-                        <div class="faculty-card p-4 shadow-xs">
-                            <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-et">
-                                    SK
-                                </div>
-                                <div>
-                                    <span class="badge bg-warning text-dark rounded-pill px-2.5 py-0.5 small fw-semibold">Electrical &amp; Civil</span>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Sir Khawaja</h5>
-                                    <small class="text-secondary d-block">Instructor (Telecom &amp; Structures)</small>
-                                </div>
-                            </div>
-                            <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-warning me-1"></i> <strong>Qualification:</strong> B.Sc Telecommunication Engg</div>
-                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-warning me-1"></i> <strong>Employee ID:</strong> GPI-ET-206</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-warning me-1"></i> <strong>Office:</strong> Telecom Workshop</div>
-                            </div>
-                            <div class="mb-3">
-                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
-                                <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">ET-322 / ET-335</span>
-                                    <span class="badge-subject">Civil-243 / Civil-332 / Civil-343</span>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                                <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
-                                <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Sir Khawaja"
-                                        data-dept="Electrical &amp; Civil Technologies"
-                                        data-role="Instructor in Telecommunication &amp; Interdisciplinary Engineering"
-                                        data-qual="B.Sc Telecommunication Engineering"
-                                        data-emp="GPI-ET-206"
-                                        data-email="khawaja@gpi.edu.pk"
-                                        data-office="Telecom Center, Room 5"
-                                        data-subjects="ET-322 (Telecom), ET-335 (Transmission Lines), Civil-243, Civil-332, Civil-343"
-                                        data-schedule="Electrical-3rd: Mon-Sat (Per 2, 5) &bull; Civil-2nd: Mon-Sat (Per 3) &bull; Civil-3rd: Mon-Sat (Per 3, 4)"
-                                        data-initials="SK"
-                                        data-color="avatar-et">
-                                    View Profile <i class="bi bi-arrow-right ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- 16. Sir Adnan -->
                     <div class="col-md-6 col-lg-4 faculty-item" data-dept="et" data-name="Sir Adnan" data-subject="Comp-122 Computer Applications Electrical Civil">
                         <div class="faculty-card p-4 shadow-xs">
@@ -716,44 +754,48 @@
                          C. CIVIL TECHNOLOGY (CT) DEPARTMENT TEACHERS
                          ---------------------------------------------------- --}}
 
-                    <!-- 17. Engr. Ali Raza -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="ct" data-name="Engr. Ali Raza" data-subject="CT-315 CT-324 Concrete Design Structural Analysis">
+                    <!-- 18. Jamil Hussain -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="ct" data-name="Jamil Hussain Sir Jamil" data-subject="CT-103 CT-131 CT-273 CT-203 CT-292 Civil Engineering Drawing Wood work shop Advance Construction Technique Public Health Engineering AutoCAD">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-ct">
-                                    AR
+                                <div class="teacher-avatar-box avatar-ct overflow-hidden p-0 border border-2 border-success shadow-sm">
+                                    <img src="{{ asset('images/faculty/jamil_avatar.jpg') }}?v=1" alt="Jamil Hussain" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small fw-semibold">Civil Dept</span>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Engr. Ali Raza</h5>
-                                    <small class="text-secondary d-block">Senior Instructor / HOD Civil</small>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Jamil Hussain</h5>
+                                    <small class="text-secondary d-block">Instructor in Civil Engineering Technology</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-success me-1"></i> <strong>Qualification:</strong> B.Sc Civil Engineering</div>
-                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-success me-1"></i> <strong>Employee ID:</strong> GPI-CT-301</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-success me-1"></i> <strong>Office:</strong> HOD Civil Office</div>
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-success me-1"></i> <strong>Qualification:</strong> B.Tech Civil Engineering Technology</div>
+                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-success me-1"></i> <strong>Employee ID:</strong> GPI-CT-106</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-success me-1"></i> <strong>Office:</strong> Civil Engineering Technology Lab</div>
                             </div>
                             <div class="mb-3">
                                 <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">CT-315: Concrete Design</span>
-                                    <span class="badge-subject">CT-324: Structural Analysis</span>
+                                    <span class="badge-subject">CT-103: Eng. Drawing 1</span>
+                                    <span class="badge-subject">CT-131: Wood Workshop</span>
+                                    <span class="badge-subject">CT-273: Adv. Construction</span>
+                                    <span class="badge-subject">CT-203: Public Health</span>
+                                    <span class="badge-subject">CT-292: AutoCAD</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Engr. Ali Raza"
-                                        data-dept="Civil Technology (CT)"
-                                        data-role="Senior Instructor / Head of Civil Department"
-                                        data-qual="B.Sc Civil Engineering (UET Lahore)"
-                                        data-emp="GPI-CT-301"
-                                        data-email="ali.ct@gpi.edu.pk"
-                                        data-office="Civil Department Block, 1st Floor"
-                                        data-subjects="CT-315 (Reinforced Concrete Design &amp; Drawing), CT-324 (Structural Analysis &amp; Mechanics)"
-                                        data-schedule="Civil-3rd Year: Structural CAD Lab &amp; Site Supervisions"
-                                        data-initials="AR"
+                                        data-name="Jamil Hussain"
+                                        data-dept="Civil Engineering Technology (CT)"
+                                        data-role="Instructor in Civil Engineering Technology"
+                                        data-qual="B.Tech Civil Engineering Technology"
+                                        data-emp="GPI-CT-106"
+                                        data-email="jamil.ct@gpi.edu.pk"
+                                        data-office="Civil Engineering Technology Lab"
+                                        data-subjects="CT-103 (Civil Engineering Drawing 1), CT-131 (Wood Work Shop), CT-273 (Advance Construction Technique), CT-203 (Public Health Engineering), CT-292 (Engineering Drawing and AutoCAD)"
+                                        data-schedule="Civil-1st &amp; 2nd Year: Drawing Hall, Wood Work Shop &amp; Construction Lab"
+                                        data-initials="JH"
+                                        data-photo="{{ asset('images/faculty/jamil.jpg') }}?v=1"
                                         data-color="avatar-ct">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -761,89 +803,46 @@
                         </div>
                     </div>
 
-                    <!-- 18. Sir Jamil -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="ct" data-name="Sir Jamil" data-subject="Civil-104 Civil-214 Civil-314 Civil-354 Survey Concrete">
+                    <!-- 19. Tahir Abbas (Sir Tahir) -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="ct" data-name="Tahir Abbas Sir Tahir" data-subject="CT-263 CT-313 CT-374 Engineer mechanic Advance Quantity Surveyor Concrete technology and RCC Design">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-ct">
-                                    SJ
+                                <div class="teacher-avatar-box avatar-ct overflow-hidden p-0 border border-2 border-success shadow-sm">
+                                    <img src="{{ asset('images/faculty/tahir_avatar.jpg') }}?v=1" alt="Tahir Abbas" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small fw-semibold">Civil Dept</span>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Sir Jamil</h5>
-                                    <small class="text-secondary d-block">Senior Instructor (Concrete &amp; Survey)</small>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Tahir Abbas</h5>
+                                    <small class="text-secondary d-block">Instructor Civil Engineering Technology</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-success me-1"></i> <strong>Qualification:</strong> B.Sc Civil Engineering</div>
-                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-success me-1"></i> <strong>Employee ID:</strong> GPI-CT-302</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-success me-1"></i> <strong>Office:</strong> Concrete Testing Laboratory</div>
-                            </div>
-                            <div class="mb-3">
-                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
-                                <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">Civil-104 / Civil-214</span>
-                                    <span class="badge-subject">Civil-314 / Civil-354</span>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                                <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
-                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Sir Jamil"
-                                        data-dept="Civil Technology (CT)"
-                                        data-role="Senior Instructor in Civil Structures &amp; Advanced Surveying"
-                                        data-qual="B.Sc Civil Engineering"
-                                        data-emp="GPI-CT-302"
-                                        data-email="jamil@gpi.edu.pk"
-                                        data-office="Concrete Compression Lab &amp; Survey Store"
-                                        data-subjects="Civil-104 (Civil Drafting &amp; Materials), Civil-214 (Advanced Surveying), Civil-314 (Concrete Technology), Civil-354 (Civil Capstone Project)"
-                                        data-schedule="Civil-1st: Mon-Sat (Per 1) &bull; Civil-2nd: Mon-Sat (Per 1) &bull; Civil-3rd: Mon-Sat (Per 1, 5)"
-                                        data-initials="SJ"
-                                        data-color="avatar-ct">
-                                    View Profile <i class="bi bi-arrow-right ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 19. Sir Tahir -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="ct" data-name="Sir Tahir" data-subject="Civil-113 Civil-223 Civil-232 Civil-323 Public Health Highway">
-                        <div class="faculty-card p-4 shadow-xs">
-                            <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-ct">
-                                    ST
-                                </div>
-                                <div>
-                                    <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small fw-semibold">Civil Dept</span>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Sir Tahir</h5>
-                                    <small class="text-secondary d-block">Instructor (Surveying &amp; Highway)</small>
-                                </div>
-                            </div>
-                            <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-success me-1"></i> <strong>Qualification:</strong> B.Tech Civil Technology</div>
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-success me-1"></i> <strong>Qualification:</strong> B.Tech Civil Engineering Technology</div>
                                 <div class="text-muted mb-1"><i class="bi bi-person-badge text-success me-1"></i> <strong>Employee ID:</strong> GPI-CT-303</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-success me-1"></i> <strong>Office:</strong> Soil &amp; Materials Lab</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-success me-1"></i> <strong>Office:</strong> Civil Engineering Technology Lab</div>
                             </div>
                             <div class="mb-3">
                                 <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">Civil-113 / Civil-223</span>
-                                    <span class="badge-subject">Civil-232 / Civil-323</span>
+                                    <span class="badge-subject">CT-263: Engineering Mechanics</span>
+                                    <span class="badge-subject">CT-313: Adv Quantity Surveyor</span>
+                                    <span class="badge-subject">CT-374: Concrete Tech &amp; RCC</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Sir Tahir"
+                                        data-name="Tahir Abbas (Sir Tahir)"
                                         data-dept="Civil Technology (CT)"
-                                        data-role="Instructor in Land Surveying &amp; Transportation Engineering"
-                                        data-qual="B.Tech Civil Technology"
+                                        data-role="Instructor Civil Engineering Technology"
+                                        data-qual="B.Tech Civil Engineering Technology"
                                         data-emp="GPI-CT-303"
                                         data-email="tahir@gpi.edu.pk"
-                                        data-office="Soil Mechanics &amp; Total Station Center"
-                                        data-subjects="Civil-113 (Basic Surveying), Civil-223 (Public Health), Civil-232 (Quantity Surveying), Civil-323 (Highway Engineering)"
-                                        data-schedule="Civil-1st: Mon-Sat (Per 2) &bull; Civil-2nd: Mon-Sat (Per 2, 5) &bull; Civil-3rd: Mon-Sat (Per 2)"
-                                        data-initials="ST"
+                                        data-office="Civil Engineering Technology Lab"
+                                        data-subjects="CT-263 (Engineering Mechanics), CT-313 (Advance Quantity Surveyor), CT-374 (Concrete Technology &amp; RCC Design)"
+                                        data-schedule="Monday to Saturday &bull; Session 2024–2026 (Civil Engineering Lab &amp; Lectures)"
+                                        data-photo="{{ asset('images/faculty/tahir.jpg') }}?v=1"
+                                        data-initials="TA"
                                         data-color="avatar-ct">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -913,7 +912,7 @@
                             </div>
                             <div class="mb-3 small">
                                 <div class="text-muted mb-1"><i class="bi bi-mortarboard text-success me-1"></i> <strong>Qualification:</strong> B.Tech Civil Engineering Technology</div>
-                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-success me-1"></i> <strong>Employee ID:</strong> GPI-CT-106</div>
+                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-success me-1"></i> <strong>Employee ID:</strong> GPI-CT-107</div>
                                 <div class="text-muted"><i class="bi bi-geo-alt text-success me-1"></i> <strong>Office:</strong> Civil Engineering Technology Lab</div>
                             </div>
                             <div class="mb-3">
@@ -931,13 +930,60 @@
                                         data-dept="Civil Engineering Technology (CT)"
                                         data-role="Instructor in Civil Engineering Technology"
                                         data-qual="B.Tech Civil Engineering Technology"
-                                        data-emp="GPI-CT-106"
+                                        data-emp="GPI-CT-107"
                                         data-email="manzar.ct@gpi.edu.pk"
                                         data-office="Civil Engineering Technology Lab"
                                         data-subjects="CT-324 (Hydraulics and Irrigation), CT-393 (Soil Mechanics and Foundation Engineering), CT-212 (Health Safety Environment)"
                                         data-schedule="Civil-2nd: Mon-Sat (Health Safety) &bull; Civil-3rd: Mon-Sat (Hydraulics &amp; Soil Mechanics)"
                                         data-initials="MC"
                                         data-photo="{{ asset('images/faculty/manzar.jpg') }}?v=1"
+                                        data-color="avatar-ct">
+                                    View Profile <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 21. Khawaja Muhammad Aman -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="ct" data-name="Khawaja Muhammad Aman Sir Khawaja" data-subject="Civil-153 Civil-283 Civil-304 Civil Engineering Materials Building Construction Quantity Survey Construction Project Planning Management">
+                        <div class="faculty-card p-4 shadow-xs">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="teacher-avatar-box avatar-ct overflow-hidden p-0 border border-2 border-success shadow-sm">
+                                    <img src="{{ asset('images/faculty/khawaja_avatar.jpg') }}?v=1" alt="Khawaja Muhammad Aman" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
+                                </div>
+                                <div>
+                                    <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small fw-semibold">Civil Dept</span>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Khawaja Muhammad Aman</h5>
+                                    <small class="text-secondary d-block">Instructor in Civil Technology</small>
+                                </div>
+                            </div>
+                            <div class="mb-3 small">
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-success me-1"></i> <strong>Qualification:</strong> B.Sc Civil Engineering Technology</div>
+                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-success me-1"></i> <strong>Employee ID:</strong> GPI-CT-108</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-success me-1"></i> <strong>Office:</strong> Civil Engineering Technology Lab</div>
+                            </div>
+                            <div class="mb-3">
+                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="badge-subject">Civil-153: Materials &amp; Construction</span>
+                                    <span class="badge-subject">Civil-283: Quantity Survey</span>
+                                    <span class="badge-subject">Civil-304: Planning &amp; Mgmt</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
+                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold view-profile-btn"
+                                        data-name="Khawaja Muhammad Aman"
+                                        data-dept="Civil Engineering Technology (CT)"
+                                        data-role="Instructor in Civil Engineering Materials &amp; Planning"
+                                        data-qual="B.Sc Civil Engineering Technology"
+                                        data-emp="GPI-CT-108"
+                                        data-email="khawaja.ct@gpi.edu.pk"
+                                        data-office="Civil Engineering Technology Lab"
+                                        data-subjects="Civil-153 (Civil Engineering Materials and Building Construction), Civil-283 (Quantity Survey), Civil-304 (Construction Project Planning and Management)"
+                                        data-schedule="Civil-1st: Materials &bull; Civil-2nd: Quantity Survey &bull; Civil-3rd: Project Planning"
+                                        data-initials="KA"
+                                        data-photo="{{ asset('images/faculty/khawaja.jpg') }}?v=1"
                                         data-color="avatar-ct">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>

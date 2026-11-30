@@ -918,22 +918,22 @@
                                 </div>
                             </div>
 
-                            <!-- Teacher 6: Engr. Ali Raza -->
+                            <!-- Teacher 6: Tahir Abbas (Civil Dept) -->
                             <div class="col-md-6 col-lg-4">
                                 <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
-                                        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
-                                            AR
+                                        <div class="rounded-circle overflow-hidden border border-2 border-success" style="width: 48px; height: 48px;">
+                                            <img src="{{ asset('images/faculty/tahir_avatar.jpg') }}?v=1" alt="Tahir Abbas" class="w-100 h-100 object-fit-cover">
                                         </div>
                                         <div>
                                             <span class="badge bg-success-subtle text-success small">Civil Dept</span>
-                                            <h6 class="fw-bold text-navy mb-0">Engr. Ali Raza</h6>
-                                            <small class="text-muted">B.Sc Civil Engg</small>
+                                            <h6 class="fw-bold text-navy mb-0">Tahir Abbas</h6>
+                                            <small class="text-muted">Instructor Civil Engg</small>
                                         </div>
                                     </div>
-                                    <p class="text-secondary small mb-2">Senior Instructor / HOD Civil (CT-315, CT-324 Structures)</p>
+                                    <p class="text-secondary small mb-2">Instructor Civil Technology (CT-263, CT-313, CT-374)</p>
                                     <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
-                                        <span><i class="bi bi-person-badge text-success"></i> GPI-CT-301</span>
+                                        <span><i class="bi bi-person-badge text-success"></i> GPI-CT-303</span>
                                         <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
                                     </div>
                                 </div>

@@ -12,14 +12,14 @@
             <!-- Principal Avatar & Name -->
             <div class="d-flex align-items-center gap-3 flex-shrink-0">
                 <div class="rounded-circle p-1 bg-white shadow-sm border border-2 border-primary overflow-hidden flex-shrink-0" style="width: 64px; height: 64px;">
-                    <img src="{{ asset('images/principal.jpg') }}" alt="Principal GPI Gilgit" class="w-100 h-100 object-fit-cover rounded-circle">
+                    <img src="{{ asset('images/principal.jpg') }}?v=2" alt="Engr. Syed Shabiaull Hassan - Principal GPI Gilgit" class="w-100 h-100 object-fit-cover rounded-circle" style="object-position: center top;">
                 </div>
                 <div>
                     <div class="d-flex align-items-center gap-2">
-                        <h6 class="fw-bold text-navy mb-0">Principal, GPI Gilgit</h6>
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0-5 small fw-semibold">Leadership</span>
+                        <h6 class="fw-bold text-navy mb-0">Engr. Syed Shabiaull Hassan</h6>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0-5 small fw-semibold">Principal</span>
                     </div>
-                    <small class="text-secondary">Government Polytechnic Institute</small>
+                    <small class="text-secondary">Principal &bull; Government Polytechnic Institute Gilgit</small>
                 </div>
             </div>
 

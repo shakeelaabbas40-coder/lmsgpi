@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
         );
 
         // =========================================================
-        // 2. ADMINISTRATOR USER (Principal / Admin)
+        // 2. ADMINISTRATOR & PRINCIPAL USERS
         // =========================================================
         $admin = User::updateOrCreate(
             ['email' => 'admin@gpi.edu.pk'],
@@ -72,6 +72,27 @@ class DatabaseSeeder extends Seeder
                 'role' => 'admin',
                 'phone' => '05811-922317',
                 'status' => 'active',
+            ]
+        );
+
+        $principalUser = User::updateOrCreate(
+            ['email' => 'principal@gpi.edu.pk'],
+            [
+                'name' => 'Engr. Syed Shabiaull Hassan',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+                'phone' => '05811-922317',
+                'status' => 'active',
+            ]
+        );
+
+        $principalTeacher = Teacher::updateOrCreate(
+            ['user_id' => $principalUser->id],
+            [
+                'department_id' => $ctDept->id,
+                'employee_id' => 'GPI-PRIN-001',
+                'designation' => 'Principal / Head of Institute',
+                'qualification' => 'Engineering & Institutional Management',
             ]
         );
 
@@ -202,7 +223,7 @@ class DatabaseSeeder extends Seeder
         $teacherUserInzimam = User::updateOrCreate(
             ['email' => 'inzimam@gpi.edu.pk'],
             [
-                'name' => 'Sir Inzimam',
+                'name' => 'Sir Inzamam',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-6677885',
@@ -214,8 +235,8 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $citDept->id,
                 'employee_id' => 'GPI-CIT-107',
-                'designation' => 'Instructor in Software Engineering',
-                'qualification' => 'BS Software Engineering',
+                'designation' => 'Instructor in CIT',
+                'qualification' => 'BS Information Technology',
             ]
         );
 
@@ -334,7 +355,7 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $teacherUserManzar->id],
             [
                 'department_id' => $ctDept->id,
-                'employee_id' => 'GPI-CT-106',
+                'employee_id' => 'GPI-CT-107',
                 'designation' => 'Instructor in Civil Engineering Technology',
                 'qualification' => 'B.Tech Civil Engineering Technology',
             ]
@@ -361,9 +382,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $teacherUserKhawaja = User::updateOrCreate(
-            ['email' => 'khawaja@gpi.edu.pk'],
+            ['email' => 'khawaja.ct@gpi.edu.pk'],
             [
-                'name' => 'Sir Khawaja',
+                'name' => 'Khawaja Muhammad Aman',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-4455662',
@@ -373,38 +394,18 @@ class DatabaseSeeder extends Seeder
         $teacherKhawaja = Teacher::updateOrCreate(
             ['user_id' => $teacherUserKhawaja->id],
             [
-                'department_id' => $etDept->id,
-                'employee_id' => 'GPI-ET-206',
-                'designation' => 'Instructor (Telecommunication & Surveying)',
-                'qualification' => 'B.Sc Telecommunication Engineering',
-            ]
-        );
-
-        // Civil Teachers
-        $teacherUser4 = User::updateOrCreate(
-            ['email' => 'ali.ct@gpi.edu.pk'],
-            [
-                'name' => 'Engr. Ali Raza',
-                'password' => Hash::make('password'),
-                'role' => 'teacher',
-                'phone' => '0344-5544332',
-                'status' => 'active',
-            ]
-        );
-        $teacher4 = Teacher::updateOrCreate(
-            ['user_id' => $teacherUser4->id],
-            [
                 'department_id' => $ctDept->id,
-                'employee_id' => 'GPI-CT-301',
-                'designation' => 'Senior Instructor / Head of Civil',
-                'qualification' => 'B.Sc Civil Engineering',
+                'employee_id' => 'GPI-CT-108',
+                'designation' => 'Instructor in Civil Technology',
+                'qualification' => 'B.Sc Civil Engineering Technology',
             ]
         );
 
+        // Civil Teachers (5 Faculty Members)
         $teacherUserJamil = User::updateOrCreate(
-            ['email' => 'jamil@gpi.edu.pk'],
+            ['email' => 'jamil.ct@gpi.edu.pk'],
             [
-                'name' => 'Sir Jamil',
+                'name' => 'Jamil Hussain',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0344-6655443',
@@ -415,16 +416,16 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $teacherUserJamil->id],
             [
                 'department_id' => $ctDept->id,
-                'employee_id' => 'GPI-CT-302',
-                'designation' => 'Senior Instructor (Concrete & Structures)',
-                'qualification' => 'B.Sc Civil Engineering',
+                'employee_id' => 'GPI-CT-106',
+                'designation' => 'Instructor in Civil Engineering Technology',
+                'qualification' => 'B.Tech Civil Engineering Technology',
             ]
         );
 
         $teacherUserTahir = User::updateOrCreate(
             ['email' => 'tahir@gpi.edu.pk'],
             [
-                'name' => 'Sir Tahir',
+                'name' => 'Tahir Abbas',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0344-7766554',
@@ -436,8 +437,8 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $ctDept->id,
                 'employee_id' => 'GPI-CT-303',
-                'designation' => 'Instructor (Land Surveying & Soil)',
-                'qualification' => 'B.Tech Civil Technology',
+                'designation' => 'Instructor Civil Engineering Technology',
+                'qualification' => 'B.Tech Civil Engineering Technology',
             ]
         );
 
@@ -881,9 +882,143 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Transportation engineering, highway alignments, pavement structures and traffic management.',
             ]
         );
+        $subCt103 = Subject::updateOrCreate(
+            ['code' => 'CT-103'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Civil Engineering Drawing 1',
+                'year' => '1st Year',
+                'credit_hours' => 3,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Civil engineering drawing 1, drafting conventions, scales, plans and architectural symbols.',
+            ]
+        );
+        $subCt131 = Subject::updateOrCreate(
+            ['code' => 'CT-131'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Wood Work Shop',
+                'year' => '1st Year',
+                'credit_hours' => 2,
+                'theory_marks' => 0,
+                'practical_marks' => 50,
+                'description' => 'Wood working tools, timber joints, carpentry practice and construction shop safety.',
+            ]
+        );
+        $subCt273 = Subject::updateOrCreate(
+            ['code' => 'CT-273'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Advance Construction Technique',
+                'year' => '2nd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Advanced construction methods, formwork, scaffolding, precast concrete, and high-rise techniques.',
+            ]
+        );
+        $subCt203 = Subject::updateOrCreate(
+            ['code' => 'CT-203'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Public Health Engineering',
+                'year' => '2nd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Water supply systems, sanitary drainage, sewerage, wastewater treatment, and pipe networks.',
+            ]
+        );
+        $subCt292 = Subject::updateOrCreate(
+            ['code' => 'CT-292'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Engineering Drawing and AutoCAD',
+                'year' => '2nd Year',
+                'credit_hours' => 3,
+                'theory_marks' => 0,
+                'practical_marks' => 100,
+                'description' => 'Computer-aided drafting (CAD), 2D/3D building plans, sections, elevations and structural modeling.',
+            ]
+        );
+        $subCivil153 = Subject::updateOrCreate(
+            ['code' => 'Civil-153'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Civil Engineering Materials and Building Construction',
+                'year' => '1st Year',
+                'credit_hours' => 3,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Civil engineering materials, bricks, stones, cement, mortar, timber, and building construction techniques.',
+            ]
+        );
+        $subCivil283 = Subject::updateOrCreate(
+            ['code' => 'Civil-283'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Quantity Survey',
+                'year' => '2nd Year',
+                'credit_hours' => 3,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Quantity survey, cost estimation, bills of quantities (BOQ), rate analysis and measurements.',
+            ]
+        );
+        $subCivil304 = Subject::updateOrCreate(
+            ['code' => 'Civil-304'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Construction Project Planning and Management',
+                'year' => '3rd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Construction planning, CPM/PERT network scheduling, contract administration, and project quality control.',
+            ]
+        );
+        $subCt263 = Subject::updateOrCreate(
+            ['code' => 'CT-263'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Engineering Mechanics',
+                'year' => '2nd Year',
+                'credit_hours' => 3,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Engineering mechanics, statics, dynamics, force systems, moments, equilibrium, friction, and centroid analysis.',
+            ]
+        );
+        $subCt313 = Subject::updateOrCreate(
+            ['code' => 'CT-313'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Advance Quantity Surveyor',
+                'year' => '3rd Year',
+                'credit_hours' => 3,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Advanced quantity surveying, rate analysis, bill of quantities (BOQ), material estimation, and cost accounting.',
+            ]
+        );
+        $subCt374 = Subject::updateOrCreate(
+            ['code' => 'CT-374'],
+            [
+                'department_id' => $ctDept->id,
+                'name' => 'Concrete Technology and RCC Design',
+                'year' => '3rd Year',
+                'credit_hours' => 4,
+                'theory_marks' => 50,
+                'practical_marks' => 50,
+                'description' => 'Concrete technology, mix design, reinforced cement concrete (RCC) structural design, beams, slabs, and columns.',
+            ]
+        );
+        $teacherTahir->subjects()->syncWithoutDetaching([$subCt263->id, $subCt313->id, $subCt374->id]);
         $teacherMujahid->subjects()->syncWithoutDetaching([$subCt124->id, $subCt204->id, $subCt333->id]);
         $teacherManzar->subjects()->syncWithoutDetaching([$subCt324->id, $subCt393->id, $subCt212->id]);
-        $teacher4->subjects()->syncWithoutDetaching([$subCt314->id, $subCt324->id]);
+        $teacherJamil->subjects()->syncWithoutDetaching([$subCt103->id, $subCt131->id, $subCt273->id, $subCt203->id, $subCt292->id]);
+        $teacherKhawaja->subjects()->syncWithoutDetaching([$subCivil153->id, $subCivil283->id, $subCivil304->id]);
 
         // =========================================================
         // 7. ATTENDANCE RECORDS (For Shakeela - CIT 3rd Year)

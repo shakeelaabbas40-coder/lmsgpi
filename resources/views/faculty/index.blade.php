@@ -472,43 +472,46 @@
                         </div>
                     </div>
 
-                    <!-- 4. Sir Inzimam -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="cit" data-name="Sir Inzimam" data-subject="CIT-225 Data Structures OOP Programming">
+                    <!-- 4. Sir Inzamam -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="cit" data-name="Sir Inzamam Sir Inzimam Inzamam" data-subject="CIT-141 CIT-203 CIT-283 CIT-313 Computer Applications Data Structures Network Web Development">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-cit">
-                                    SI
+                                <div class="teacher-avatar-box avatar-cit overflow-hidden p-0 border border-2 border-primary shadow-sm">
+                                    <img src="{{ asset('images/faculty/inzamam_avatar.jpg') }}?v=1" alt="Sir Inzamam" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <span class="badge bg-primary text-white rounded-pill px-2.5 py-0.5 small fw-semibold">CIT Dept</span>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Sir Inzimam</h5>
-                                    <small class="text-secondary d-block">Instructor in Software Engg</small>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Sir Inzamam</h5>
+                                    <small class="text-secondary d-block">Instructor in CIT</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-primary me-1"></i> <strong>Qualification:</strong> BS Software Engineering</div>
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-primary me-1"></i> <strong>Qualification:</strong> BS Information Technology</div>
                                 <div class="text-muted mb-1"><i class="bi bi-person-badge text-primary me-1"></i> <strong>Employee ID:</strong> GPI-CIT-107</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-primary me-1"></i> <strong>Office:</strong> Software Lab 2</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-primary me-1"></i> <strong>Office:</strong> CIT Computer Lab &amp; Faculty Room</div>
                             </div>
                             <div class="mb-3">
                                 <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">CIT-225: Data Structures</span>
-                                    <span class="badge-subject">OOP Java &amp; Algorithms</span>
+                                    <span class="badge-subject">CIT-141: Computer Apps</span>
+                                    <span class="badge-subject">CIT-203: Data Structures</span>
+                                    <span class="badge-subject">CIT-283: Network &amp; DB</span>
+                                    <span class="badge-subject">CIT-313: Web Dev</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Sir Inzimam"
+                                        data-name="Sir Inzamam"
                                         data-dept="Computer Information Technology (CIT)"
-                                        data-role="Instructor in Software Engineering"
-                                        data-qual="BS Software Engineering"
+                                        data-role="Instructor in CIT"
+                                        data-qual="BS Information Technology"
                                         data-emp="GPI-CIT-107"
-                                        data-email="inzimam@gpi.edu.pk"
-                                        data-office="Software Lab 2, 1st Floor"
-                                        data-subjects="CIT-225 (Data Structures &amp; Object Oriented Programming - 2nd Year)"
-                                        data-schedule="Computer-2nd: Mon-Sat (Period 4, 12:00 - 12:45 PM)"
+                                        data-email="inzamam@gpi.edu.pk"
+                                        data-office="CIT Computer Lab &amp; Faculty Room, Academic Block"
+                                        data-subjects="CIT-141 (Computer Applications), CIT-203 (Data Structures), CIT-283 (Network &amp; DB Apps), CIT-313 (Web Development)"
+                                        data-schedule="CIT-1st Year: CIT-141 &bull; CIT-2nd Year: CIT-203 &amp; CIT-283 &bull; CIT-3rd Year: CIT-313"
+                                        data-photo="{{ asset('images/faculty/inzamam.jpg') }}?v=1"
                                         data-initials="SI"
                                         data-color="avatar-cit">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Computer Information Technology (CIT) - Government Polytechnic Institute, Gilgit">
 
-    <title>Computer Information Technology (CIT) - GPI Gilgit</title>
+    <title>Computer Information Technology (CIT)</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">

@@ -12,7 +12,7 @@
             <div class="col-lg-5">
                 <h3 class="fw-bold text-navy mb-4 section-subheading">Why Choose GPI LMS?</h3>
                 
-                <ul class="list-unstyled mb-4 d-flex flex-col gap-3">
+                <ul class="list-unstyled mb-4 d-flex flex-column gap-3">
                     <li class="d-flex align-items-center gap-3">
                         <i class="bi bi-check-circle-fill text-primary fs-5 flex-shrink-0"></i>
                         <span class="text-secondary fw-medium">Centralized platform for students and teachers</span>
@@ -45,7 +45,7 @@
                             <i class="bi bi-people-fill"></i>
                         </div>
                         <div>
-                            <h3 class="fw-bold text-navy mb-0 lh-1">3+</h3>
+                            <h3 class="fw-bold text-navy mb-0 lh-1">3</h3>
                             <span class="text-secondary small fw-medium">Departments</span>
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                             <i class="bi bi-mortarboard-fill"></i>
                         </div>
                         <div>
-                            <h3 class="fw-bold text-navy mb-0 lh-1">1000+</h3>
+                            <h3 class="fw-bold text-navy mb-0 lh-1">500+</h3>
                             <span class="text-secondary small fw-medium">Students</span>
                         </div>
                     </div>
@@ -67,7 +67,7 @@
                             <i class="bi bi-trophy-fill"></i>
                         </div>
                         <div>
-                            <h3 class="fw-bold text-navy mb-0 lh-1">100+</h3>
+                            <h3 class="fw-bold text-navy mb-0 lh-1">23</h3>
                             <span class="text-secondary small fw-medium">Faculty Members</span>
                         </div>
                     </div>

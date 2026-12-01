@@ -265,8 +265,8 @@
                     {{-- ----------------------------------------------------
                          EXECUTIVE LEADERSHIP & PRINCIPAL
                          ---------------------------------------------------- --}}
-                    <!-- Principal: Engr. Syed Shabiaull Hassan -->
-                    <div class="col-12 faculty-item" data-dept="leadership" data-name="Engr. Syed Shabiaull Hassan Principal Head of Institute" data-subject="Institutional Leadership Governance Quality DAE Academic Head">
+                    <!-- Principal: Engr. Syed Shabi ull Hassan -->
+                    <div class="col-12 faculty-item" data-dept="leadership" data-name="Engr. Syed shabi ull Hassan Principal Head of Institute" data-subject="Institutional Leadership Governance Quality DAE Academic Head">
                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative" style="background: linear-gradient(135deg, #0b1a30 0%, #172554 100%);">
                             <div class="card-body p-4 p-md-5 text-white position-relative">
                                 <div class="row align-items-center g-4">
@@ -952,7 +952,7 @@
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-ct overflow-hidden p-0 border border-2 border-success shadow-sm">
-                                    <img src="{{ asset('images/faculty/khawaja_avatar.jpg') }}?v=1" alt="Khawaja Muhammad Aman" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
+                                    <img src="{{ asset('images/faculty/khawaja_avatar.jpg') }}?v=2" alt="Khawaja Muhammad Aman" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small fw-semibold">Civil Dept</span>
@@ -986,7 +986,7 @@
                                         data-subjects="Civil-153 (Civil Engineering Materials and Building Construction), Civil-283 (Quantity Survey), Civil-304 (Construction Project Planning and Management)"
                                         data-schedule="Civil-1st: Materials &bull; Civil-2nd: Quantity Survey &bull; Civil-3rd: Project Planning"
                                         data-initials="KA"
-                                        data-photo="{{ asset('images/faculty/khawaja.jpg') }}?v=1"
+                                        data-photo="{{ asset('images/faculty/khawaja.jpg') }}?v=2"
                                         data-color="avatar-ct">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>

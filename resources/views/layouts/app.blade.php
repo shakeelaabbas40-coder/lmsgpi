@@ -78,7 +78,7 @@
                                 </li>
                             @endif
 
-                            @if (Route::has('register'))
+                                @if (Route::has('register'))
                                 <li class="nav-item">
                                     <a class="btn btn-outline-primary rounded-pill px-3 py-1-5 fw-semibold d-inline-flex align-items-center" href="{{ route('register') }}">
                                         <i class="bi bi-person-plus me-1"></i> {{ __('Register') }}

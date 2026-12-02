@@ -245,31 +245,131 @@
     </div>
 </div>
 
-<!-- 5. Watch Video Modal -->
+<!-- 5. Watch & Upload LMS Video Modal -->
+@php
+    $campusVideo = \App\Http\Controllers\CampusVideoController::currentVideo();
+@endphp
 <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow-lg bg-navy text-white overflow-hidden">
-            <div class="modal-header border-0 p-3 pb-0">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <div class="modal-header border-0 bg-navy text-white p-3 px-4">
                 <h6 class="modal-title fw-bold text-white" id="videoModalLabel">
-                    <i class="bi bi-play-circle-fill text-primary me-2"></i> Campus Video Tour &bull; GPI Gilgit
+                    <i class="bi bi-play-circle-fill text-primary me-2"></i> {{ $campusVideo['title'] ?? 'GPI LMS Campus Video' }}
                 </h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body p-4 text-center">
-                <div class="position-relative rounded-4 overflow-hidden shadow-sm mb-3 bg-black" style="min-height: 340px; display: flex; align-items: center; justify-content: center; background: url('{{ asset('images/gpi-campus-panorama.jpg') }}') center/cover no-repeat;">
-                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-black bg-opacity-50"></div>
-                    <div class="position-relative z-1 text-center p-4">
-                        <div class="bg-primary text-white rounded-circle p-4 fs-1 d-inline-flex align-items-center justify-content-center shadow-lg mb-3" style="width: 80px; height: 80px; cursor: pointer;" onclick="alert('Playing campus documentary video...')">
-                            <i class="bi bi-play-fill"></i>
-                        </div>
-                        <h4 class="fw-bold text-white mb-1">Government Polytechnic Institute, Gilgit</h4>
-                        <p class="text-white-50 small mb-0">Empowering Gilgit-Baltistan with Technical Skills, Modern Computer Labs, and Industry Certifications.</p>
+            <div class="modal-body p-4 bg-light-subtle">
+                @if(session('video_success'))
+                    <div class="alert alert-success alert-dismissible fade show rounded-3 border-0 shadow-2xs mb-3 small" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i> {{ session('video_success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
+                @endif
+
+                @if($errors->has('video_file'))
+                    <div class="alert alert-danger rounded-3 border-0 shadow-2xs mb-3 small" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ $errors->first('video_file') }}
+                    </div>
+                @endif
+
+                @if($campusVideo)
+                    <!-- Uploaded Video Player -->
+                    <div class="rounded-4 overflow-hidden shadow-sm mb-3 bg-black">
+                        <video id="lmsCampusVideoPlayer" controls playsinline preload="metadata" class="w-100 d-block" style="max-height: 380px;">
+                            <source src="{{ asset($campusVideo['path']) }}?v={{ filemtime(public_path($campusVideo['path'])) }}">
+                            Your browser does not support HTML5 video playback.
+                        </video>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <div class="text-start">
+                            <h6 class="fw-bold text-navy mb-0">{{ $campusVideo['title'] }}</h6>
+                            <small class="text-muted">{{ $campusVideo['description'] ?? 'Official GPI Gilgit LMS Video' }}</small>
+                        </div>
+                        <form action="{{ route('campus.video.destroy') }}" method="POST" onsubmit="return confirm('Remove current LMS video?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
+                                <i class="bi bi-trash me-1"></i> Remove Video
+                            </button>
+                        </form>
+                    </div>
+                @else
+                    <!-- Empty State Preview when no video uploaded yet -->
+                    <div id="videoEmptyPreview" class="position-relative rounded-4 overflow-hidden shadow-sm mb-3 bg-dark text-white text-center" style="min-height: 220px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0b1a30 0%, #172554 100%);">
+                        <div class="p-4">
+                            <div class="bg-primary text-white rounded-circle p-3 fs-2 d-inline-flex align-items-center justify-content-center shadow mb-2" style="width: 64px; height: 64px;">
+                                <i class="bi bi-cloud-arrow-up-fill"></i>
+                            </div>
+                            <h5 class="fw-bold text-white mb-1">Upload Your GPI LMS Video</h5>
+                            <p class="text-white-50 small mb-0">Select an MP4 / WebM / MOV video file below to showcase on your LMS.</p>
+                        </div>
+                    </div>
+                    <video id="videoDraftPreview" controls class="w-100 rounded-4 bg-black mb-3 d-none" style="max-height: 340px;"></video>
+                @endif
+
+                <!-- Upload / Replace Video File Form -->
+                <div class="card border rounded-4 p-3 bg-white shadow-2xs text-start">
+                    <h6 class="fw-bold text-navy mb-2">
+                        <i class="bi bi-upload text-primary me-2"></i>{{ $campusVideo ? 'Change / Upload New Video File' : 'Select Video File to Upload' }}
+                    </h6>
+                    <form action="{{ route('campus.video.upload') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="mb-2">
+                            <label for="campusVideoFileInput" class="form-label small fw-semibold text-navy mb-1">Choose Video File (MP4, WebM, MOV &bull; Max 40MB) <span class="text-danger">*</span></label>
+                            <input type="file" name="video_file" id="campusVideoFileInput" class="form-control" accept="video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogg,.mov,.m4v" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <input type="text" name="title" class="form-control form-control-sm" value="{{ $campusVideo['title'] ?? 'GPI Gilgit LMS Overview' }}" placeholder="Video Title">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="description" class="form-control form-control-sm" value="{{ $campusVideo['description'] ?? '' }}" placeholder="Short description (optional)">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                                <i class="bi bi-cloud-upload me-1"></i> Upload &amp; Save Video
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const videoModalEl = document.getElementById('videoModal');
+    const fileInput = document.getElementById('campusVideoFileInput');
+    const draftPreview = document.getElementById('videoDraftPreview');
+    const emptyPreview = document.getElementById('videoEmptyPreview');
+
+    if (fileInput && draftPreview) {
+        fileInput.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (file) {
+                draftPreview.src = URL.createObjectURL(file);
+                draftPreview.classList.remove('d-none');
+                if (emptyPreview) emptyPreview.classList.add('d-none');
+            }
+        });
+    }
+
+    if (videoModalEl) {
+        videoModalEl.addEventListener('hidden.bs.modal', function () {
+            const player = document.getElementById('lmsCampusVideoPlayer');
+            if (player) player.pause();
+            if (draftPreview) draftPreview.pause();
+        });
+
+        @if(session('open_video_modal') || $errors->has('video_file'))
+            new bootstrap.Modal(videoModalEl).show();
+        @endif
+    }
+});
+</script>
 
 <!-- 6. Notices Modal -->
 <div class="modal fade" id="noticesModal" tabindex="-1" aria-labelledby="noticesModalLabel" aria-hidden="true">

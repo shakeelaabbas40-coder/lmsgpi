@@ -41,8 +41,8 @@
                             @endauth
                         @endif
 
-                        <!-- Watch Video Button -->
-                        <button type="button" class="btn btn-outline-primary bg-white btn-lg rounded-pill px-4 py-2-5 fw-semibold shadow-sm d-inline-flex align-items-center text-primary" data-bs-toggle="modal" data-bs-target="#videoModal">
+                        <!-- Watch / Upload Video Button -->
+                        <button type="button" class="btn btn-outline-primary bg-white btn-lg rounded-pill px-4 py-2-5 fw-bold shadow-sm d-inline-flex align-items-center" style="color: #0d6efd;" data-bs-toggle="modal" data-bs-target="#videoModal">
                             <i class="bi bi-play-circle-fill fs-5 text-primary me-2"></i> Watch Video
                         </button>
                     </div>

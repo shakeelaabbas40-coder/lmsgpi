@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DepartmentManagementController;
+use App\Http\Controllers\CampusVideoController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FacultyCertificationController;
 use App\Http\Controllers\HomeController;
@@ -10,6 +11,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Campus / LMS Hero Video Upload & Management
+Route::post('/campus-video', [CampusVideoController::class, 'upload'])->name('campus.video.upload');
+Route::delete('/campus-video', [CampusVideoController::class, 'destroy'])->name('campus.video.destroy');
 
 // =========================================================
 // DEPARTMENT NAVIGATION FLOW:

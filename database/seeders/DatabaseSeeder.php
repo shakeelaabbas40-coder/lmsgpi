@@ -10,6 +10,7 @@ use App\Models\Notice;
 use App\Models\Student;
 use App\Models\Subject;
 use App\Models\Teacher;
+use App\Models\TeacherCertification;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -89,7 +90,7 @@ class DatabaseSeeder extends Seeder
         $principalTeacher = Teacher::updateOrCreate(
             ['user_id' => $principalUser->id],
             [
-                'department_id' => $ctDept->id,
+                'department_id' => null,
                 'employee_id' => 'GPI-PRIN-001',
                 'designation' => 'Principal / Head of Institute',
                 'qualification' => 'Engineering & Institutional Management',
@@ -97,16 +98,16 @@ class DatabaseSeeder extends Seeder
         );
 
         // =========================================================
-        // 3. FACULTY & TEACHERS (Across All 3 Technologies)
+        // 3. FACULTY & TEACHERS (Department-Separated Rosters)
         // =========================================================
-        // CIT Teachers
+        // CIT Teachers (ONLY 4: Chand Safi, Batool Zahra, Tasnia, Inzamam)
         $teacherUser1 = User::updateOrCreate(
             ['email' => 'chand.safi@gpi.edu.pk'],
             [
-                'name' => 'Ms. Chand Safi',
+                'name' => 'Chand Safi',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
-                'phone' => '0345-1234567',
+                'phone' => '+92 335 0058063',
                 'status' => 'active',
             ]
         );
@@ -115,35 +116,37 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $citDept->id,
                 'employee_id' => 'GPI-CIT-101',
-                'designation' => 'Senior Instructor / Project Supervisor',
-                'qualification' => 'MS Computer Science',
+                'designation' => 'HOD CIT • AI/ML Engineer',
+                'qualification' => 'MS Computer Science (KIU, 2022–2026) • BS-Hons Telecommunication & Networking (COMSATS, 2005–2009)',
+                'specialization' => 'AI & Data Science',
+                'experience' => '15 years of experience in teaching & training (Data Mining Principles at KIU; AI & Data Science at NUST)',
+                'office' => 'HOD Office, Software Center & Lab 1',
+                'bio' => 'Dedicated to leveraging expertise in machine learning, data analysis, and deep learning to drive academic innovation and excellence across CIT.',
+                'skills' => 'Python, SQL, Web Development, Tableau, Pandas, Power BI, Transformers, TabNet, CNNs, YOLOv5, YOLOv8, RNN, LSTM, ANN, Google Colab, Jupyter Notebook, Roboflow, VS Code',
+                'projects' => '1. Road Detection in Gilgit-Baltistan Using YOLOv5 & YOLOv8 | 2. Expression Classification from Facial Images (CNN) | 3. Landslide Susceptibility Mapping Using Deep Learning (Hunza) | 4. NLP Chatbot for Doctor Appointments (RAG)',
+                'linkedin_url' => 'https://www.linkedin.com/in/chand-safi',
+                'github_url' => 'https://github.com/chandsafi',
+                'photo_path' => 'images/faculty/chand_avatar.jpg',
             ]
         );
 
-        $teacherUser2 = User::updateOrCreate(
-            ['email' => 'hasan.dar@gpi.edu.pk'],
-            [
-                'name' => 'Hasan Dar',
-                'password' => Hash::make('password'),
-                'role' => 'teacher',
-                'phone' => '0346-7654321',
-                'status' => 'active',
-            ]
-        );
-        $teacher2 = Teacher::updateOrCreate(
-            ['user_id' => $teacherUser2->id],
-            [
-                'department_id' => $citDept->id,
-                'employee_id' => 'GPI-CIT-102',
-                'designation' => 'Instructor / Co-Supervisor',
-                'qualification' => 'BS Information Technology',
-            ]
-        );
+        foreach ([
+            ['title' => 'AI and Machine Learning Boot Camp', 'issuing_organization' => 'KIUIPD', 'issue_year' => '2024'],
+            ['title' => 'Data Science and AI', 'issuing_organization' => 'NUST', 'issue_year' => '2024'],
+            ['title' => 'Google Data Analytics', 'issuing_organization' => 'Coursera', 'issue_year' => '2024'],
+            ['title' => 'Deep Learning and AI', 'issuing_organization' => 'Coursera', 'issue_year' => '2024'],
+            ['title' => 'Foundations of Project Management', 'issuing_organization' => 'Coursera', 'issue_year' => '2024'],
+        ] as $certItem) {
+            TeacherCertification::updateOrCreate(
+                ['teacher_id' => $teacher1->id, 'title' => $certItem['title']],
+                ['issuing_organization' => $certItem['issuing_organization'], 'issue_year' => $certItem['issue_year']]
+            );
+        }
 
         $teacherUserTasnia = User::updateOrCreate(
             ['email' => 'tasnia@gpi.edu.pk'],
             [
-                'name' => 'Maam Tasnia',
+                'name' => 'Tasnia',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-2233441',
@@ -157,33 +160,14 @@ class DatabaseSeeder extends Seeder
                 'employee_id' => 'GPI-CIT-103',
                 'designation' => 'Instructor in Computer Science',
                 'qualification' => 'BS Information Technology',
-            ]
-        );
-
-        $teacherUserKhurram = User::updateOrCreate(
-            ['email' => 'khurram@gpi.edu.pk'],
-            [
-                'name' => 'Sir Khurram',
-                'password' => Hash::make('password'),
-                'role' => 'teacher',
-                'phone' => '0345-3344552',
-                'status' => 'active',
-            ]
-        );
-        $teacherKhurram = Teacher::updateOrCreate(
-            ['user_id' => $teacherUserKhurram->id],
-            [
-                'department_id' => $genDept->id,
-                'employee_id' => 'GPI-GEN-405',
-                'designation' => 'Senior Instructor (General & Management)',
-                'qualification' => 'MBA / M.Sc Management',
+                'photo_path' => 'images/faculty/tasnia_avatar.jpg',
             ]
         );
 
         $teacherUserBatool = User::updateOrCreate(
             ['email' => 'batool@gpi.edu.pk'],
             [
-                'name' => 'Miss Batool',
+                'name' => 'Batool Zahra',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-4455663',
@@ -193,37 +177,17 @@ class DatabaseSeeder extends Seeder
         $teacherBatool = Teacher::updateOrCreate(
             ['user_id' => $teacherUserBatool->id],
             [
-                'department_id' => $genDept->id,
-                'employee_id' => 'GPI-GEN-406',
+                'department_id' => $citDept->id,
+                'employee_id' => 'GPI-CIT-104',
                 'designation' => 'Instructor in Computing & Physics',
                 'qualification' => 'M.Sc Applied Physics / BS CS',
-            ]
-        );
-
-        $teacherUserArifa = User::updateOrCreate(
-            ['email' => 'arifa@gpi.edu.pk'],
-            [
-                'name' => 'Mam Arifa',
-                'password' => Hash::make('password'),
-                'role' => 'teacher',
-                'phone' => '0345-5566774',
-                'status' => 'active',
-            ]
-        );
-        $teacherArifa = Teacher::updateOrCreate(
-            ['user_id' => $teacherUserArifa->id],
-            [
-                'department_id' => $genDept->id,
-                'employee_id' => 'GPI-GEN-407',
-                'designation' => 'Instructor in Computer Networks',
-                'qualification' => 'MS Information Security',
             ]
         );
 
         $teacherUserInzimam = User::updateOrCreate(
             ['email' => 'inzimam@gpi.edu.pk'],
             [
-                'name' => 'Sir Inzamam',
+                'name' => 'Inzamam',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-6677885',
@@ -237,62 +201,23 @@ class DatabaseSeeder extends Seeder
                 'employee_id' => 'GPI-CIT-107',
                 'designation' => 'Instructor in CIT',
                 'qualification' => 'BS Information Technology',
+                'photo_path' => 'images/faculty/inzamam_avatar.jpg',
             ]
         );
 
-        $teacherUserHassaan = User::updateOrCreate(
-            ['email' => 'hassaan@gpi.edu.pk'],
+        // Electrical Technology Teachers (ONLY 5: Hassan Dar, Adnan, Hadi, Iqbal, Saqlain)
+        $teacherUser2 = User::updateOrCreate(
+            ['email' => 'hasan.dar@gpi.edu.pk'],
             [
-                'name' => 'Sir Hassaan',
+                'name' => 'Hassan Dar',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
-                'phone' => '0345-7788996',
+                'phone' => '0346-7654321',
                 'status' => 'active',
             ]
         );
-        $teacherHassaan = Teacher::updateOrCreate(
-            ['user_id' => $teacherUserHassaan->id],
-            [
-                'department_id' => $citDept->id,
-                'employee_id' => 'GPI-CIT-108',
-                'designation' => 'Instructor in Database Systems',
-                'qualification' => 'MS Database & Information Systems',
-            ]
-        );
-
-        $teacherUserRiaz = User::updateOrCreate(
-            ['email' => 'riaz@gpi.edu.pk'],
-            [
-                'name' => 'Sir Riaz',
-                'password' => Hash::make('password'),
-                'role' => 'teacher',
-                'phone' => '0345-8899007',
-                'status' => 'active',
-            ]
-        );
-        $teacherRiaz = Teacher::updateOrCreate(
-            ['user_id' => $teacherUserRiaz->id],
-            [
-                'department_id' => $genDept->id,
-                'employee_id' => 'GPI-GEN-408',
-                'designation' => 'Instructor in Computer Hardware & Graphics',
-                'qualification' => 'BS Computer Engineering',
-            ]
-        );
-
-        // Electrical Teachers
-        $teacherUser3 = User::updateOrCreate(
-            ['email' => 'tariq.et@gpi.edu.pk'],
-            [
-                'name' => 'Engr. Tariq Mehmood',
-                'password' => Hash::make('password'),
-                'role' => 'teacher',
-                'phone' => '0345-9871122',
-                'status' => 'active',
-            ]
-        );
-        $teacher3 = Teacher::updateOrCreate(
-            ['user_id' => $teacherUser3->id],
+        $teacher2 = Teacher::updateOrCreate(
+            ['user_id' => $teacherUser2->id],
             [
                 'department_id' => $etDept->id,
                 'employee_id' => 'GPI-ET-201',
@@ -301,30 +226,30 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $teacherUserQurban = User::updateOrCreate(
-            ['email' => 'qurban@gpi.edu.pk'],
+        $teacherUserAdnan = User::updateOrCreate(
+            ['email' => 'adnan@gpi.edu.pk'],
             [
-                'name' => 'Sir Qurban',
+                'name' => 'Adnan',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
-                'phone' => '0345-9900118',
+                'phone' => '0345-5544332',
                 'status' => 'active',
             ]
         );
-        $teacherQurban = Teacher::updateOrCreate(
-            ['user_id' => $teacherUserQurban->id],
+        $teacherAdnan = Teacher::updateOrCreate(
+            ['user_id' => $teacherUserAdnan->id],
             [
                 'department_id' => $etDept->id,
                 'employee_id' => 'GPI-ET-202',
-                'designation' => 'Senior Instructor (Power Machines)',
-                'qualification' => 'B.Sc Electrical Engineering',
+                'designation' => 'Instructor (Electrical Power & Lab)',
+                'qualification' => 'B.Tech Electrical Engineering',
             ]
         );
 
         $teacherUserHadi = User::updateOrCreate(
             ['email' => 'hadi@gpi.edu.pk'],
             [
-                'name' => 'Sir Hadi',
+                'name' => 'Hadi',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-1122339',
@@ -417,7 +342,8 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $ctDept->id,
                 'employee_id' => 'GPI-CT-106',
-                'designation' => 'Instructor in Civil Engineering Technology',
+                'designation' => 'HOD Civil • Senior Instructor in Civil Engineering Technology',
+                'office' => 'HOD Civil Office & Engineering Lab',
                 'qualification' => 'B.Tech Civil Engineering Technology',
             ]
         );
@@ -442,11 +368,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // General Sciences Teachers
+        // Remaining Electrical Teachers (Iqbal & Saqlain)
         $teacherUserIqbal = User::updateOrCreate(
             ['email' => 'iqbal@gpi.edu.pk'],
             [
-                'name' => 'Sir Iqbal',
+                'name' => 'Iqbal',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0344-8877665',
@@ -456,17 +382,58 @@ class DatabaseSeeder extends Seeder
         $teacherIqbal = Teacher::updateOrCreate(
             ['user_id' => $teacherUserIqbal->id],
             [
+                'department_id' => $etDept->id,
+                'employee_id' => 'GPI-ET-204',
+                'designation' => 'Senior Instructor (Electrical Engineering)',
+                'qualification' => 'B.Sc Electrical Engineering',
+            ]
+        );
+
+        $teacherUserSaqlain = User::updateOrCreate(
+            ['email' => 'saqlain@gpi.edu.pk'],
+            [
+                'name' => 'Saqlain',
+                'password' => Hash::make('password'),
+                'role' => 'teacher',
+                'phone' => '0344-2233445',
+                'status' => 'active',
+            ]
+        );
+        $teacherSaqlain = Teacher::updateOrCreate(
+            ['user_id' => $teacherUserSaqlain->id],
+            [
+                'department_id' => $etDept->id,
+                'employee_id' => 'GPI-ET-205',
+                'designation' => 'Instructor (Electrical & Physics Lab)',
+                'qualification' => 'M.Sc Applied Physics',
+            ]
+        );
+
+        // General Faculty Teachers (ONLY 6: Qurban, Zamir, Khurram, Arifa Riaz, Khanum, Sulain)
+        $teacherUserQurban = User::updateOrCreate(
+            ['email' => 'qurban@gpi.edu.pk'],
+            [
+                'name' => 'Qurban',
+                'password' => Hash::make('password'),
+                'role' => 'teacher',
+                'phone' => '0345-9900118',
+                'status' => 'active',
+            ]
+        );
+        $teacherQurban = Teacher::updateOrCreate(
+            ['user_id' => $teacherUserQurban->id],
+            [
                 'department_id' => $genDept->id,
                 'employee_id' => 'GPI-GEN-401',
-                'designation' => 'Senior Instructor (Applied Mathematics)',
-                'qualification' => 'M.Phil Applied Mathematics',
+                'designation' => 'Senior Instructor (General Sciences)',
+                'qualification' => 'M.Sc Applied Sciences',
             ]
         );
 
         $teacherUserZamir = User::updateOrCreate(
             ['email' => 'zamir@gpi.edu.pk'],
             [
-                'name' => 'Sir Zameer',
+                'name' => 'Zamir Hussain',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0344-9988776',
@@ -478,15 +445,79 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $genDept->id,
                 'employee_id' => 'GPI-GEN-402',
-                'designation' => 'Instructor (Applied Chemistry)',
-                'qualification' => 'M.Sc Chemistry',
+                'designation' => 'Instructor (Applied Mathematics & Applied Chemistry)',
+                'qualification' => 'BS Mathematics + B.Ed',
+                'specialization' => 'Mathematics',
+                'experience' => 'Teaching Experience at Jinnah Academy Bargo Bala (Aug 2022 – Nov 2024) & GPI Gilgit',
+                'office' => 'Science & Mathematics Block',
+                'bio' => 'Dedicated instructor in Applied Mathematics and Applied Chemistry holding a BS in Mathematics and B.Ed, with certifications in Microsoft Azure AI Fundamentals and NAVTTC.',
+                'skills' => 'Applied Mathematics, Calculus, Applied Chemistry, Analytical Problem Solving, Microsoft Azure AI Fundamentals',
+                'subjects_text' => 'MATH-233 (Applied Mathematics), CH-132 (Applied Chemistry), CH-112 (Applied Chemistry)',
+                'schedule_text' => '1st Year CIT, ET & CT (CH-132 / CH-112) • 2nd Year (MATH-233)',
+                'photo_path' => 'images/faculty/zamir_avatar.jpg',
+            ]
+        );
+
+        foreach ([
+            ['title' => 'Microsoft Certified: Azure AI Fundamentals', 'issuing_organization' => 'Microsoft', 'issue_year' => '2024', 'credential_id' => null, 'certificate_file' => 'uploads/certifications/zamir_azure_ai.jpg'],
+            ['title' => 'NAVTTC National Certificate (PM Youth Skills Development Program)', 'issuing_organization' => 'NAVTTC – Government of Pakistan', 'issue_year' => '2024', 'credential_id' => '0003573', 'certificate_file' => 'uploads/certifications/zamir_navttc.jpg'],
+            ['title' => 'Teaching Experience Certificate (Aug 2022 – Nov 2024)', 'issuing_organization' => 'Jinnah Academy Bargo Bala', 'issue_year' => '2022–2024', 'credential_id' => null, 'certificate_file' => 'uploads/certifications/zamir_jinnah_experience.jpg'],
+        ] as $zCert) {
+            TeacherCertification::updateOrCreate(
+                ['teacher_id' => $teacherZamir->id, 'title' => $zCert['title']],
+                [
+                    'issuing_organization' => $zCert['issuing_organization'],
+                    'issue_year' => $zCert['issue_year'],
+                    'credential_id' => $zCert['credential_id'],
+                    'certificate_file' => $zCert['certificate_file'],
+                ]
+            );
+        }
+
+        $teacherUserKhurram = User::updateOrCreate(
+            ['email' => 'khurram@gpi.edu.pk'],
+            [
+                'name' => 'Khurram',
+                'password' => Hash::make('password'),
+                'role' => 'teacher',
+                'phone' => '0345-3344552',
+                'status' => 'active',
+            ]
+        );
+        $teacherKhurram = Teacher::updateOrCreate(
+            ['user_id' => $teacherUserKhurram->id],
+            [
+                'department_id' => $genDept->id,
+                'employee_id' => 'GPI-GEN-403',
+                'designation' => 'Senior Instructor (General & Management)',
+                'qualification' => 'MBA / M.Sc Management',
+            ]
+        );
+
+        $teacherUserArifa = User::updateOrCreate(
+            ['email' => 'arifa@gpi.edu.pk'],
+            [
+                'name' => 'Arifa Riaz',
+                'password' => Hash::make('password'),
+                'role' => 'teacher',
+                'phone' => '0345-5566774',
+                'status' => 'active',
+            ]
+        );
+        $teacherArifa = Teacher::updateOrCreate(
+            ['user_id' => $teacherUserArifa->id],
+            [
+                'department_id' => $genDept->id,
+                'employee_id' => 'GPI-GEN-404',
+                'designation' => 'Instructor (General Computing & Mathematics)',
+                'qualification' => 'MS Information Security',
             ]
         );
 
         $teacherUserKhanum = User::updateOrCreate(
             ['email' => 'khanum@gpi.edu.pk'],
             [
-                'name' => 'Mam Khanum',
+                'name' => 'Khanum',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0344-1122334',
@@ -497,29 +528,29 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $teacherUserKhanum->id],
             [
                 'department_id' => $genDept->id,
-                'employee_id' => 'GPI-GEN-403',
+                'employee_id' => 'GPI-GEN-405',
                 'designation' => 'Instructor (English & Communication)',
                 'qualification' => 'MA English Linguistics',
             ]
         );
 
-        $teacherUserSaqlain = User::updateOrCreate(
-            ['email' => 'saqlain@gpi.edu.pk'],
+        $teacherUserSulain = User::updateOrCreate(
+            ['email' => 'sulain@gpi.edu.pk'],
             [
-                'name' => 'Sir Saqlain',
+                'name' => 'Sulain',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
-                'phone' => '0344-2233445',
+                'phone' => '0344-3344556',
                 'status' => 'active',
             ]
         );
-        $teacherSaqlain = Teacher::updateOrCreate(
-            ['user_id' => $teacherUserSaqlain->id],
+        $teacherSulain = Teacher::updateOrCreate(
+            ['user_id' => $teacherUserSulain->id],
             [
                 'department_id' => $genDept->id,
-                'employee_id' => 'GPI-GEN-404',
-                'designation' => 'Instructor (Applied Physics)',
-                'qualification' => 'M.Sc Applied Physics',
+                'employee_id' => 'GPI-GEN-406',
+                'designation' => 'Instructor (General Education & Humanities)',
+                'qualification' => 'MA / M.Sc General Studies',
             ]
         );
 
@@ -714,7 +745,9 @@ class DatabaseSeeder extends Seeder
 
         // Assign CIT Teachers
         $teacher1->subjects()->syncWithoutDetaching([$subCit314->id, $subCit344->id]);
-        $teacher2->subjects()->syncWithoutDetaching([$subCit324->id, $subCit334->id]);
+        $teacherInzimam->subjects()->syncWithoutDetaching([$subCit324->id, $subCit334->id]);
+        $teacherTasnia->subjects()->syncWithoutDetaching([$subCit314->id]);
+        $teacherBatool->subjects()->syncWithoutDetaching([$subCit334->id]);
 
         // --- B. Electrical Technology Subjects ---
         // Electrical 1st Year
@@ -768,7 +801,8 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Programmable Logic Controllers (PLCs), ladder diagrams, SCADA sensors, and industrial motor drives.',
             ]
         );
-        $teacher3->subjects()->syncWithoutDetaching([$subEt316->id, $subEt324->id]);
+        $teacher2->subjects()->syncWithoutDetaching([$subEt316->id, $subEt324->id]);
+        $teacherHadi->subjects()->syncWithoutDetaching([$subEt324->id]);
 
         // --- C. Civil Technology Subjects ---
         // Civil 1st Year
@@ -1054,7 +1088,7 @@ class DatabaseSeeder extends Seeder
                     'date' => $date,
                 ],
                 [
-                    'teacher_id' => $teacher2->id,
+                    'teacher_id' => $teacherInzimam->id,
                     'status' => 'present',
                     'remarks' => 'Regular attendance',
                 ]
@@ -1160,7 +1194,7 @@ class DatabaseSeeder extends Seeder
             ['title' => 'CIT 3rd Year Final Year Project Submission'],
             [
                 'user_id' => $teacherUser1->id,
-                'content' => 'All CIT 3rd Year students must submit their initial software prototype and proposal document to Project Supervisor Ms. Chand Safi and Co-Supervisor Hasan Dar.',
+                'content' => 'All CIT 3rd Year students must submit their initial software prototype and proposal document to HOD CIT Chand Safi and Co-Supervisor Inzamam.',
                 'target_audience' => 'students',
                 'published_date' => now()->toDateString(),
                 'is_pinned' => true,

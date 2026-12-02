@@ -32,8 +32,8 @@
                         <div class="col-md-4 text-md-end">
                             <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center d-inline-block mb-2">
                                 <small class="text-white-50 d-block mb-1">Project Supervisor</small>
-                                <strong class="text-white d-block">Ms. Chand Safi</strong>
-                                <small class="text-primary-light">Co-Supervisor: Hasan Dar</small>
+                                <strong class="text-white d-block">Chand Safi</strong>
+                                <small class="text-primary-light">Co-Supervisor: Inzamam</small>
                             </div>
                             @if($student && $student->department)
                                 <div>
@@ -260,7 +260,7 @@
                                             <strong class="text-navy d-block">Web Application Prototype (LMS)</strong>
                                             <small class="text-muted">Develop responsive Blade templates &amp; student portal modules</small>
                                         </td>
-                                        <td>Ms. Chand Safi</td>
+                                        <td>Chand Safi</td>
                                         <td class="text-danger fw-semibold"><i class="bi bi-clock me-1"></i> 30 Nov, 2026</td>
                                         <td class="text-center fw-bold text-success">24 / 25</td>
                                         <td class="text-center"><span class="badge bg-success rounded-pill px-3 py-1">Submitted &amp; Graded</span></td>
@@ -276,7 +276,7 @@
                                             <strong class="text-navy d-block">Database Normalization &amp; ERD</strong>
                                             <small class="text-muted">Submit 3NF schema design &amp; student table migration</small>
                                         </td>
-                                        <td>Hasan Dar</td>
+                                        <td>Inzamam</td>
                                         <td class="text-warning-emphasis fw-semibold"><i class="bi bi-clock me-1"></i> 05 Dec, 2026</td>
                                         <td class="text-center text-muted">-- / 20</td>
                                         <td class="text-center"><span class="badge bg-warning text-dark rounded-pill px-3 py-1">Pending Submission</span></td>
@@ -462,7 +462,7 @@
             </div>
 
         {{-- =========================================================
-             2. TEACHER PORTAL (Ms. Chand Safi / Hasan Dar)
+             2. TEACHER PORTAL (Chand Safi / Inzamam)
              ========================================================= --}}
         @elseif (Auth::user()->isTeacher())
             <!-- Teacher Header Banner -->
@@ -570,6 +570,142 @@
                             </button>
                         </div>
                     </div>
+
+                    @if($teacher)
+                    <!-- Teacher Self-Editable Profile -->
+                    <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-navy mb-0"><i class="bi bi-person-gear text-primary me-2"></i>Edit My Profile</h5>
+                            <a href="{{ route('faculty') }}" class="small text-primary text-decoration-none fw-semibold">Public Card</a>
+                        </div>
+                        <form action="{{ route('faculty.profile.update') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <input type="hidden" name="teacher_id" value="{{ $teacher->id }}">
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Full Name</label>
+                                <input type="text" name="name" class="form-control form-control-sm" value="{{ Auth::user()->name }}" required>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-7">
+                                    <label class="form-label small fw-semibold mb-1">Email</label>
+                                    <input type="email" name="email" class="form-control form-control-sm" value="{{ Auth::user()->email }}">
+                                </div>
+                                <div class="col-5">
+                                    <label class="form-label small fw-semibold mb-1">Phone</label>
+                                    <input type="text" name="phone" class="form-control form-control-sm" value="{{ Auth::user()->phone }}">
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Designation</label>
+                                <input type="text" name="designation" class="form-control form-control-sm" value="{{ $teacher->designation }}" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Qualification</label>
+                                <input type="text" name="qualification" class="form-control form-control-sm" value="{{ $teacher->qualification }}">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Specialization</label>
+                                <input type="text" name="specialization" class="form-control form-control-sm" value="{{ $teacher->specialization }}" placeholder="e.g. AI & Data Science">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Experience</label>
+                                <input type="text" name="experience" class="form-control form-control-sm" value="{{ $teacher->experience }}" placeholder="e.g. 15 years teaching">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Office / Room</label>
+                                <input type="text" name="office" class="form-control form-control-sm" value="{{ $teacher->office }}">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1"><i class="bi bi-linkedin text-primary me-1"></i>LinkedIn URL</label>
+                                <input type="url" name="linkedin_url" class="form-control form-control-sm" value="{{ $teacher->linkedin_url }}" placeholder="https://www.linkedin.com/in/...">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1"><i class="bi bi-github me-1"></i>GitHub URL</label>
+                                <input type="url" name="github_url" class="form-control form-control-sm" value="{{ $teacher->github_url }}" placeholder="https://github.com/...">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Bio / Objective</label>
+                                <textarea name="bio" rows="2" class="form-control form-control-sm">{{ $teacher->bio }}</textarea>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Skills (Comma-separated)</label>
+                                <input type="text" name="skills" class="form-control form-control-sm" value="{{ $teacher->skills }}">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Projects (Separate with | )</label>
+                                <textarea name="projects" rows="2" class="form-control form-control-sm">{{ $teacher->projects }}</textarea>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Subjects</label>
+                                <input type="text" name="subjects_text" class="form-control form-control-sm" value="{{ $teacher->subjects_text }}" placeholder="e.g. CIT-204, CIT-314">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Weekly Schedule</label>
+                                <input type="text" name="schedule_text" class="form-control form-control-sm" value="{{ $teacher->schedule_text }}" placeholder="e.g. Mon-Sat (Periods 1-3)">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold mb-1">Profile Photo</label>
+                                <input type="file" name="photo_file" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp">
+                            </div>
+                            <button type="submit" class="btn btn-sm btn-success w-100 rounded-pill fw-semibold">
+                                <i class="bi bi-check-circle me-1"></i> Save Profile Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Teacher Certifications -->
+                    <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-navy mb-0"><i class="bi bi-award-fill text-success me-2"></i>My Certifications</h5>
+                            <a href="{{ route('faculty') }}" class="small text-primary text-decoration-none fw-semibold">Directory</a>
+                        </div>
+
+                        @if($teacher->certifications && $teacher->certifications->isNotEmpty())
+                            <div class="d-flex flex-column gap-2 mb-3">
+                                @foreach($teacher->certifications as $cert)
+                                    <div class="p-2.5 rounded-3 bg-light border d-flex justify-content-between align-items-start gap-2">
+                                        <div>
+                                            <strong class="text-navy small d-block">{{ $cert->title }}</strong>
+                                            <small class="text-muted">
+                                                {{ $cert->issuing_organization ?? 'Verified Credential' }}
+                                                @if($cert->issue_year) &bull; {{ $cert->issue_year }} @endif
+                                            </small>
+                                        </div>
+                                        <form action="{{ route('faculty.certifications.destroy', $cert->id) }}" method="POST" onsubmit="return confirm('Remove this certification?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-0"><i class="bi bi-trash"></i></button>
+                                        </form>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <p class="text-muted small fst-italic mb-3">No certifications added yet.</p>
+                        @endif
+
+                        <form action="{{ route('faculty.certifications.store') }}" method="POST" enctype="multipart/form-data" class="border-top pt-3">
+                            @csrf
+                            <input type="hidden" name="teacher_id" value="{{ $teacher->id }}">
+                            <div class="mb-2">
+                                <input type="text" name="title" class="form-control form-control-sm" placeholder="Certification Title (e.g. CCNA)" required>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-8">
+                                    <input type="text" name="issuing_organization" class="form-control form-control-sm" placeholder="Issuing Body">
+                                </div>
+                                <div class="col-4">
+                                    <input type="text" name="issue_year" class="form-control form-control-sm" placeholder="Year">
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <input type="file" name="certificate_file" class="form-control form-control-sm" accept=".pdf,.jpg,.jpeg,.png,.webp">
+                            </div>
+                            <button type="submit" class="btn btn-sm btn-primary w-100 rounded-pill fw-semibold">
+                                <i class="bi bi-plus-circle me-1"></i> Add Certification
+                            </button>
+                        </form>
+                    </div>
+                    @endif
 
                     <!-- Enrolled Students in Department -->
                     <div class="card border rounded-4 shadow-xs bg-white p-4">

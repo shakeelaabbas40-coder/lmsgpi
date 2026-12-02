@@ -305,7 +305,7 @@
                             <span class="text-muted small">Nov 18, 2026</span>
                         </div>
                         <h5 class="fw-bold text-navy mb-1">CIT 3rd Year Final Year Project Prototype Submission</h5>
-                        <p class="text-secondary small mb-0">Project Supervisor Ms. Chand Safi and Co-Supervisor Hasan Dar will conduct project reviews on Wednesday in Lab 1.</p>
+                        <p class="text-secondary small mb-0">Project Supervisor Chand Safi and Co-Supervisor Inzamam will conduct project reviews on Wednesday in Lab 1.</p>
                     </div>
 
                     <div class="p-4 rounded-4 bg-light border-start border-success border-4 shadow-2xs">
@@ -469,7 +469,7 @@
                                     <h6 class="fw-bold text-navy mb-1">Web Development (PHP &amp; Laravel)</h6>
                                     <p class="text-secondary small mb-3">Full-stack web architecture, Blade templating, REST APIs, and database migrations.</p>
                                     <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
-                                        <span><i class="bi bi-person-fill text-primary"></i> Ms. Chand Safi</span>
+                                        <span><i class="bi bi-person-fill text-primary"></i> Chand Safi</span>
                                         <span class="text-success"><i class="bi bi-check-circle-fill"></i> Lab 1 Center</span>
                                     </div>
                                 </div>
@@ -484,7 +484,7 @@
                                     <h6 class="fw-bold text-navy mb-1">Relational Database Management (RDBMS)</h6>
                                     <p class="text-secondary small mb-3">Advanced SQL queries, 3NF normalization, ACID properties, and relational schema modeling.</p>
                                     <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
-                                        <span><i class="bi bi-person-fill text-primary"></i> Hasan Dar</span>
+                                        <span><i class="bi bi-person-fill text-primary"></i> Inzamam</span>
                                         <span class="text-success"><i class="bi bi-check-circle-fill"></i> Database Lab</span>
                                     </div>
                                 </div>
@@ -551,7 +551,7 @@
                                             <strong class="text-navy">LMS Student Portal Prototype</strong>
                                             <div class="text-muted">Responsive Blade implementation &amp; navigation</div>
                                         </td>
-                                        <td>Ms. Chand Safi</td>
+                                        <td>Chand Safi</td>
                                         <td class="text-danger fw-semibold">30 Nov, 2026</td>
                                         <td class="text-center fw-bold text-success">24 / 25</td>
                                         <td class="text-center"><span class="badge bg-success rounded-pill px-2-5 py-1">Graded (A+)</span></td>
@@ -562,7 +562,7 @@
                                             <strong class="text-navy">3NF Relational Database Schema</strong>
                                             <div class="text-muted">Entity relationship diagram &amp; table DDL</div>
                                         </td>
-                                        <td>Hasan Dar</td>
+                                        <td>Inzamam</td>
                                         <td class="text-warning-emphasis fw-semibold">05 Dec, 2026</td>
                                         <td class="text-center text-muted">-- / 20</td>
                                         <td class="text-center"><span class="badge bg-warning text-dark rounded-pill px-2-5 py-1">Pending</span></td>
@@ -630,14 +630,14 @@
                                         <td class="fw-semibold text-navy">24 Nov, 2026</td>
                                         <td>Web Development (CIT-314)</td>
                                         <td>08:30 - 09:45 AM</td>
-                                        <td>Ms. Chand Safi</td>
+                                        <td>Chand Safi</td>
                                         <td><span class="badge bg-success rounded-pill px-3 py-1">Present</span></td>
                                     </tr>
                                     <tr>
                                         <td class="fw-semibold text-navy">24 Nov, 2026</td>
                                         <td>Database Systems (CIT-324)</td>
                                         <td>09:45 - 11:00 AM</td>
-                                        <td>Hasan Dar</td>
+                                        <td>Inzamam</td>
                                         <td><span class="badge bg-success rounded-pill px-3 py-1">Present</span></td>
                                     </tr>
                                     <tr>
@@ -813,20 +813,20 @@
                         </div>
 
                         <div class="row g-3">
-                            <!-- Teacher 1: Ms. Chand Safi -->
+                            <!-- Teacher 1: Chand Safi (HOD CIT) -->
                             <div class="col-md-6 col-lg-4">
-                                <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
+                                <div class="card h-100 border border-primary border-opacity-25 rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
-                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
-                                            CS
+                                        <div class="rounded-circle overflow-hidden border border-2 border-primary flex-shrink-0 bg-white" style="width: 48px; height: 48px;">
+                                            <img src="{{ asset('images/faculty/chand_avatar.jpg') }}?v=1" alt="Chand Safi" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
                                         </div>
                                         <div>
-                                            <span class="badge bg-primary-subtle text-primary small">CIT Dept</span>
-                                            <h6 class="fw-bold text-navy mb-0">Ms. Chand Safi</h6>
-                                            <small class="text-muted">MS Computer Science</small>
+                                            <span class="badge bg-warning text-dark small fw-bold">HOD CIT</span>
+                                            <h6 class="fw-bold text-navy mb-0">Chand Safi</h6>
+                                            <small class="text-muted">AI/ML Engineer &bull; 15 Yrs Exp</small>
                                         </div>
                                     </div>
-                                    <p class="text-secondary small mb-2">Senior Instructor &bull; Project Supervisor (CIT-344, CIT-314)</p>
+                                    <p class="text-secondary small mb-2">Specialization in AI &amp; Data Science (CIT-204, CIT-314, CIT-372, CIT-392)</p>
                                     <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
                                         <span><i class="bi bi-person-badge text-primary"></i> GPI-CIT-101</span>
                                         <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
@@ -834,37 +834,35 @@
                                 </div>
                             </div>
 
-                            <!-- Teacher 2: Hasan Dar -->
+                            <!-- Teacher 2: Inzamam -->
                             <div class="col-md-6 col-lg-4">
                                 <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
-                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
-                                            HD
+                                        <div class="rounded-circle overflow-hidden border border-2 border-primary flex-shrink-0" style="width: 48px; height: 48px;">
+                                            <img src="{{ asset('images/faculty/inzamam_avatar.jpg') }}?v=1" alt="Inzamam" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                         </div>
                                         <div>
-                                            <span class="badge bg-primary-subtle text-primary small">CIT Dept</span>
-                                            <h6 class="fw-bold text-navy mb-0">Hasan Dar</h6>
-                                            <small class="text-muted">BS Information Tech</small>
+                                            <h6 class="fw-bold text-navy mb-0">Inzamam</h6>
+                                            <small class="text-muted">BS Information Technology</small>
                                         </div>
                                     </div>
-                                    <p class="text-secondary small mb-2">Instructor &bull; Co-Supervisor (CIT-324 DBMS &amp; SQL Lab)</p>
+                                    <p class="text-secondary small mb-2">Instructor in CIT (CIT-324 DBMS &amp; Programming Lab)</p>
                                     <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
-                                        <span><i class="bi bi-person-badge text-primary"></i> GPI-CIT-102</span>
+                                        <span><i class="bi bi-person-badge text-primary"></i> GPI-CIT-107</span>
                                         <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Teacher 3: Maam Tasnia -->
+                            <!-- Teacher 3: Tasnia -->
                             <div class="col-md-6 col-lg-4">
                                 <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
                                         <div class="rounded-circle overflow-hidden border border-2 border-primary flex-shrink-0" style="width: 48px; height: 48px;">
-                                            <img src="{{ asset('images/faculty/tasnia_avatar.jpg') }}?v=1" alt="Maam Tasnia" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
+                                            <img src="{{ asset('images/faculty/tasnia_avatar.jpg') }}?v=1" alt="Tasnia" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                         </div>
                                         <div>
-                                            <span class="badge bg-primary-subtle text-primary small">CIT Dept</span>
-                                            <h6 class="fw-bold text-navy mb-0">Maam Tasnia</h6>
+                                            <h6 class="fw-bold text-navy mb-0">Tasnia</h6>
                                             <small class="text-muted">BS Information Technology</small>
                                         </div>
                                     </div>
@@ -876,16 +874,15 @@
                                 </div>
                             </div>
 
-                            <!-- Teacher 4: Engr. Tariq Mehmood -->
+                            <!-- Teacher 4: Hassan Dar -->
                             <div class="col-md-6 col-lg-4">
                                 <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
                                         <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
-                                            TM
+                                            HD
                                         </div>
                                         <div>
-                                            <span class="badge bg-warning-subtle text-dark small">Electrical Dept</span>
-                                            <h6 class="fw-bold text-navy mb-0">Engr. Tariq Mehmood</h6>
+                                            <h6 class="fw-bold text-navy mb-0">Hassan Dar</h6>
                                             <small class="text-muted">B.Sc Electrical Engg</small>
                                         </div>
                                     </div>
@@ -897,22 +894,21 @@
                                 </div>
                             </div>
 
-                            <!-- Teacher 5: Sir Qurban -->
+                            <!-- Teacher 5: Qurban -->
                             <div class="col-md-6 col-lg-4">
                                 <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
-                                        <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
-                                            SQ
+                                        <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px; background-color: #6366f1;">
+                                            QU
                                         </div>
                                         <div>
-                                            <span class="badge bg-warning-subtle text-dark small">Electrical Dept</span>
-                                            <h6 class="fw-bold text-navy mb-0">Sir Qurban</h6>
-                                            <small class="text-muted">B.Sc Electrical Engg</small>
+                                            <h6 class="fw-bold text-navy mb-0">Qurban</h6>
+                                            <small class="text-muted">M.Sc Applied Sciences</small>
                                         </div>
                                     </div>
-                                    <p class="text-secondary small mb-2">Senior Instructor (ET-115, ET-242, ET-364 Electronics)</p>
+                                    <p class="text-secondary small mb-2">Senior Instructor (General Sciences &amp; Allied Subjects)</p>
                                     <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
-                                        <span><i class="bi bi-person-badge text-warning"></i> GPI-ET-202</span>
+                                        <span><i class="bi bi-person-badge text-primary"></i> GPI-GEN-401</span>
                                         <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
                                     </div>
                                 </div>
@@ -926,7 +922,6 @@
                                             <img src="{{ asset('images/faculty/tahir_avatar.jpg') }}?v=1" alt="Tahir Abbas" class="w-100 h-100 object-fit-cover">
                                         </div>
                                         <div>
-                                            <span class="badge bg-success-subtle text-success small">Civil Dept</span>
                                             <h6 class="fw-bold text-navy mb-0">Tahir Abbas</h6>
                                             <small class="text-muted">Instructor Civil Engg</small>
                                         </div>
@@ -942,7 +937,7 @@
 
                         <div class="text-center mt-3">
                             <a href="{{ route('faculty') }}" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
-                                <i class="bi bi-grid-fill me-1"></i> View All 22 Faculty Profiles in Directory
+                                <i class="bi bi-grid-fill me-1"></i> View All 21 Faculty Profiles in Directory
                             </a>
                         </div>
                     </div>
@@ -970,7 +965,7 @@
                                         <td><span class="badge bg-primary text-white fw-bold">CIT-314</span></td>
                                         <td class="fw-semibold text-navy">Web Development with PHP &amp; Laravel</td>
                                         <td>CIT &bull; 3rd Year</td>
-                                        <td>Ms. Chand Safi &bull; Miss Batool</td>
+                                        <td>Chand Safi &bull; Batool Zahra</td>
                                         <td>5 Periods / Week</td>
                                         <td>Software Center &bull; Lab 1</td>
                                     </tr>
@@ -978,7 +973,7 @@
                                         <td><span class="badge bg-primary text-white fw-bold">CIT-324</span></td>
                                         <td class="fw-semibold text-navy">Relational Database Management Systems</td>
                                         <td>CIT &bull; 3rd Year</td>
-                                        <td>Hasan Dar &bull; Sir Hassaan</td>
+                                        <td>Inzamam &bull; Tasnia</td>
                                         <td>5 Periods / Week</td>
                                         <td>Database Lab &bull; Room 4</td>
                                     </tr>
@@ -986,7 +981,7 @@
                                         <td><span class="badge bg-primary text-white fw-bold">CIT-334</span></td>
                                         <td class="fw-semibold text-navy">Data Communication &amp; Computer Networks</td>
                                         <td>CIT &bull; 3rd Year</td>
-                                        <td>Mam Arifa</td>
+                                        <td>Arifa Riaz</td>
                                         <td>5 Periods / Week</td>
                                         <td>Cisco Networking Lab</td>
                                     </tr>
@@ -994,7 +989,7 @@
                                         <td><span class="badge bg-warning text-dark fw-bold">ET-115</span></td>
                                         <td class="fw-semibold text-navy">Principles of Electrical Engineering</td>
                                         <td>Electrical &bull; 1st Year</td>
-                                        <td>Sir Qurban</td>
+                                        <td>Hassan Dar &bull; Adnan</td>
                                         <td>6 Periods / Week</td>
                                         <td>Electrical Workshop Hall 1</td>
                                     </tr>
@@ -1002,7 +997,7 @@
                                         <td><span class="badge bg-success text-white fw-bold">Civil-104</span></td>
                                         <td class="fw-semibold text-navy">Civil Drafting &amp; Engineering Materials</td>
                                         <td>Civil &bull; 1st Year</td>
-                                        <td>Sir Jamil</td>
+                                        <td>Jamil Hussain</td>
                                         <td>6 Periods / Week</td>
                                         <td>Drafting Hall &bull; Concrete Lab</td>
                                     </tr>
@@ -1151,7 +1146,7 @@
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <a href="{{ route('quick.login.teacher') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-semibold text-dark shadow-sm d-inline-flex align-items-center">
-                        <i class="bi bi-box-arrow-in-right me-2"></i> Log In as Ms. Chand Safi (Teacher)
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Log In as Chand Safi (Teacher)
                     </a>
                     <a href="{{ route('faculty') }}" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold">
                         View All Faculty

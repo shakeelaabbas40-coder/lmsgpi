@@ -15,6 +15,17 @@ class Teacher extends Model
         'employee_id',
         'designation',
         'qualification',
+        'office',
+        'specialization',
+        'experience',
+        'bio',
+        'skills',
+        'projects',
+        'subjects_text',
+        'schedule_text',
+        'linkedin_url',
+        'github_url',
+        'photo_path',
     ];
 
     public function user()
@@ -45,5 +56,10 @@ class Teacher extends Model
     public function timetables()
     {
         return $this->hasMany(Timetable::class);
+    }
+
+    public function certifications()
+    {
+        return $this->hasMany(TeacherCertification::class)->latest();
     }
 }

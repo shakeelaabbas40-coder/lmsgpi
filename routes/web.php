@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DepartmentManagementController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\FacultyCertificationController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -53,10 +54,11 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-// Dedicated Faculty & Teachers Directory
-Route::get('/faculty', function () {
-    return view('faculty.index');
-})->name('faculty');
+// Dedicated Faculty & Teachers Directory + Certifications & Self-Editable Profiles
+Route::get('/faculty', [FacultyCertificationController::class, 'index'])->name('faculty');
+Route::post('/faculty/profile/update', [FacultyCertificationController::class, 'updateProfile'])->name('faculty.profile.update');
+Route::post('/faculty/certifications', [FacultyCertificationController::class, 'store'])->name('faculty.certifications.store');
+Route::delete('/faculty/certifications/{certification}', [FacultyCertificationController::class, 'destroy'])->name('faculty.certifications.destroy');
 
 Route::get('/teachers', function () {
     return redirect()->route('faculty');

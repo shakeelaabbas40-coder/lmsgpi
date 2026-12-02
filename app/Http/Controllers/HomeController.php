@@ -57,7 +57,7 @@ class HomeController extends Controller
 
         // 2. Teacher Role Dashboard
         if ($user->isTeacher()) {
-            $teacher = $user->teacher()->with(['department', 'subjects.department'])->first();
+            $teacher = $user->teacher()->with(['department', 'subjects.department', 'certifications'])->first();
             $assignedSubjects = $teacher ? $teacher->subjects : collect();
             $studentsInDept = $teacher ? Student::where('department_id', $teacher->department_id)->with('user')->get() : collect();
             $recentAttendance = $teacher ? Attendance::where('teacher_id', $teacher->id)->with(['student.user', 'subject'])->latest('date')->take(15)->get() : collect();

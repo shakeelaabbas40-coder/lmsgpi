@@ -84,51 +84,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Maam Tasnia</span></td>
-                                    <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">CH-132</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Miss Khanum</span></td>
+                                    <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Tasnia</span></td>
+                                    <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Khanum</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Maam Tasnia</span></td>
-                                    <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Miss Khanum</span></td>
-                                    <td><strong class="text-primary d-block">CIT-124</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
+                                    <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Tasnia</span></td>
+                                    <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Khanum</span></td>
+                                    <td><strong class="text-primary d-block">CIT-124</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Maam Tasnia</span></td>
-                                    <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-primary d-block">CIT-124</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-primary d-block">TTQ-111</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-primary d-block">MATH-123</strong><span class="text-secondary small">Mam Arifa</span></td>
+                                    <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Tasnia</span></td>
+                                    <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-primary d-block">CIT-124</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-primary d-block">TTQ-111</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-primary d-block">MATH-123</strong><span class="text-secondary small">Arifa Riaz</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-primary d-block">MATH-123</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-primary d-block">CIT-101</strong><span class="text-secondary small">Miss Khanum</span></td>
-                                    <td><strong class="text-primary d-block">CH-132</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-primary d-block">GEN-111</strong><span class="text-secondary small">Sir Riaz</span></td>
+                                    <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-primary d-block">MATH-123</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-primary d-block">CIT-101</strong><span class="text-secondary small">Khanum</span></td>
+                                    <td><strong class="text-primary d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-primary d-block">GEN-111</strong><span class="text-secondary small">Riaz</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-124</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Miss Khanum</span></td>
-                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Miss Batool</span></td>
+                                    <td><strong class="text-primary d-block">CIT-124</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Khanum</span></td>
+                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zahra</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Maam Tasnia</span></td>
-                                    <td><strong class="text-primary d-block">MATH-123</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Miss Khanum</span></td>
-                                    <td><strong class="text-primary d-block">CH-132</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-primary d-block">CIT-141</strong><span class="text-secondary small">Sir Inzimam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Tasnia</span></td>
+                                    <td><strong class="text-primary d-block">MATH-123</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Khanum</span></td>
+                                    <td><strong class="text-primary d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-primary d-block">CIT-141</strong><span class="text-secondary small">Inzamam</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -161,51 +161,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Sir Inzimam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Inzamam</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-primary d-block">TIQ-211</strong><span class="text-secondary small">Sir Riaz</span></td>
+                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-primary d-block">TIQ-211</strong><span class="text-secondary small">Riaz</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">MGM-211</strong><span class="text-secondary small">Sir Qurban</span></td>
-                                    <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-primary d-block">GEN-201</strong><span class="text-secondary small">Miss Khanum</span></td>
+                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">MGM-211</strong><span class="text-secondary small">Qurban</span></td>
+                                    <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-primary d-block">GEN-201</strong><span class="text-secondary small">Khanum</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Miss Chand</span></td>
+                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Chand Safi</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Miss Chand</span></td>
+                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Chand Safi</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Miss Chand</span></td>
+                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Chand Safi</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -238,51 +238,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-392</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-392</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-312</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-primary d-block">CIT-322</strong><span class="text-secondary small">Maam Tasnia</span></td>
+                                    <td><strong class="text-primary d-block">CIT-392</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-392</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-312</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-primary d-block">CIT-322</strong><span class="text-secondary small">Tasnia</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-372</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-312</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-primary d-block">CIT-381</strong><span class="text-secondary small">Miss Batool</span></td>
-                                    <td><strong class="text-primary d-block">CIT-372</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Sir Inzimam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-372</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-312</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-primary d-block">CIT-381</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-372</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Inzamam</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-372</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-392</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">GEN-301</strong><span class="text-secondary small">Sir Riaz</span></td>
+                                    <td><strong class="text-primary d-block">CIT-372</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-392</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">GEN-301</strong><span class="text-secondary small">Riaz</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-312</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-primary d-block">CIT-381</strong><span class="text-secondary small">Miss Batool</span></td>
+                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-312</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-381</strong><span class="text-secondary small">Batool Zahra</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Sir Hadi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Hadi</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Miss Chand</span></td>
-                                    <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Sir Inzimam</span></td>
-                                    <td><strong class="text-primary d-block">CIT-322</strong><span class="text-secondary small">Maam Tasnia</span></td>
-                                    <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Sir Hadi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Chand Safi</span></td>
+                                    <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Inzamam</span></td>
+                                    <td><strong class="text-primary d-block">CIT-322</strong><span class="text-secondary small">Tasnia</span></td>
+                                    <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Hadi</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -341,51 +341,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-125</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-143</strong><span class="text-secondary small">Sir Saqlain</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">CH-132</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">COMP-162</strong><span class="text-secondary small">Maam Tasnia</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-125</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-143</strong><span class="text-secondary small">Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">COMP-162</strong><span class="text-secondary small">Tasnia</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-143</strong><span class="text-secondary small">Sir Saqlain</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">CH-132</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">MATH-123</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">MATH-123</strong><span class="text-secondary small">Mam Arifa</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-143</strong><span class="text-secondary small">Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MATH-123</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MATH-123</strong><span class="text-secondary small">Arifa Riaz</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-125</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">TTQ-111</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-252</strong><span class="text-secondary small">Sir Saqlain</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">CH-132</strong><span class="text-secondary small">Sir Zamir</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-125</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">TTQ-111</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-252</strong><span class="text-secondary small">Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-125</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">COMP-162</strong><span class="text-secondary small">Maam Tasnia</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">MATH-123</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-153</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-153</strong><span class="text-secondary small">Sir Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-125</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">COMP-162</strong><span class="text-secondary small">Tasnia</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MATH-123</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-153</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-153</strong><span class="text-secondary small">Iqbal</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-125</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-143</strong><span class="text-secondary small">Sir Saqlain</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">TTQ-111</strong><span class="text-secondary small">Sir Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-125</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-143</strong><span class="text-secondary small">Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">TTQ-111</strong><span class="text-secondary small">Riaz</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">GEN-111</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-153</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">CH-132</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-131</strong><span class="text-secondary small">Sir Saqlain</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">COMP-162</strong><span class="text-secondary small">Maam Tasnia</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">GEN-111</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-153</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-131</strong><span class="text-secondary small">Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">COMP-162</strong><span class="text-secondary small">Tasnia</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -418,51 +418,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-203</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-252</strong><span class="text-secondary small">Sir Saqlain</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">GEN-211</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">MGM-221</strong><span class="text-secondary small">Sir Qurban</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-203</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-252</strong><span class="text-secondary small">Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">GEN-211</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MGM-221</strong><span class="text-secondary small">Qurban</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-252</strong><span class="text-secondary small">Sir Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-252</strong><span class="text-secondary small">Saqlain</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-282</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-282</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Sir Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-282</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-282</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Iqbal</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Miss Khanum</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Miss Khanum</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Khanum</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Khanum</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-261</strong><span class="text-secondary small">Maam Tasnia</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-203</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Sir Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-261</strong><span class="text-secondary small">Tasnia</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-203</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-282</strong><span class="text-secondary small">Sir Hassaan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Miss Khanum</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Sir Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-282</strong><span class="text-secondary small">Hassaan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Khanum</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Iqbal</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -495,51 +495,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">MGM-311</strong><span class="text-secondary small">Sir Qurban</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Sir Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MGM-311</strong><span class="text-secondary small">Qurban</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-363</strong><span class="text-secondary small">Sir Saqlain</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">MGM-321</strong><span class="text-secondary small">Sir Qurban</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Sir Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-363</strong><span class="text-secondary small">Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MGM-321</strong><span class="text-secondary small">Qurban</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Hadi</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">MGM-311</strong><span class="text-secondary small">Sir Qurban</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MGM-311</strong><span class="text-secondary small">Qurban</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">LIBRARY</strong><span class="text-secondary small">Sir Manzar</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">MGM-321</strong><span class="text-secondary small">Sir Qurban</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">LIBRARY</strong><span class="text-secondary small">Manzar Hussain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">MGM-321</strong><span class="text-secondary small">Qurban</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-363</strong><span class="text-secondary small">Sir Saqlain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-363</strong><span class="text-secondary small">Saqlain</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Sir Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Sir Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Sir Iqbal</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">GEN-311</strong><span class="text-secondary small">Sir Riaz</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Hadi</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">GEN-311</strong><span class="text-secondary small">Riaz</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -598,51 +598,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">MATH-113</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-153</strong><span class="text-secondary small">Sir Khawaja</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Sir Jamil</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">MATH-113</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-153</strong><span class="text-secondary small">Khawaja Aman</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Jamil Hussain</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-153</strong><span class="text-secondary small">Sir Khawaja</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">PHY-122</strong><span class="text-secondary small">Miss Khanum</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-153</strong><span class="text-secondary small">Khawaja Aman</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">PHY-122</strong><span class="text-secondary small">Khanum</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-success d-block">COMP-121</strong><span class="text-secondary small">Miss Batool</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-success d-block">COMP-121</strong><span class="text-secondary small">Batool Zahra</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-153</strong><span class="text-secondary small">Sir Khawaja</span></td>
-                                    <td><strong class="text-success d-block">TTQ-111 / CIVIC-111</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-153</strong><span class="text-secondary small">Sir Khawaja</span></td>
-                                    <td><strong class="text-success d-block">ENG-112</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-success d-block">SHOP-131</strong><span class="text-secondary small">Sir Jamil</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-153</strong><span class="text-secondary small">Khawaja Aman</span></td>
+                                    <td><strong class="text-success d-block">TTQ-111 / CIVIC-111</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-153</strong><span class="text-secondary small">Khawaja Aman</span></td>
+                                    <td><strong class="text-success d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-success d-block">SHOP-131</strong><span class="text-secondary small">Jamil Hussain</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-success d-block">CH-112</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-success d-block">MATH-113</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-success d-block">MATH-113</strong><span class="text-secondary small">Mam Arifa</span></td>
+                                    <td><strong class="text-success d-block">CH-112</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-success d-block">MATH-113</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-success d-block">MATH-113</strong><span class="text-secondary small">Arifa Riaz</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-success d-block">CH-112</strong><span class="text-secondary small">Sir Zamir</span></td>
-                                    <td><strong class="text-success d-block">PHY-122</strong><span class="text-secondary small">Miss Khanum</span></td>
-                                    <td><strong class="text-success d-block">SHOP-131</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">GEN-111</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-success d-block">PHY-122</strong><span class="text-secondary small">Miss Khanum</span></td>
+                                    <td><strong class="text-success d-block">CH-112</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-success d-block">PHY-122</strong><span class="text-secondary small">Khanum</span></td>
+                                    <td><strong class="text-success d-block">SHOP-131</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">GEN-111</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-success d-block">PHY-122</strong><span class="text-secondary small">Khanum</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -675,51 +675,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-PHT-203</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-PHT-203</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">MATH-212</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-283</strong><span class="text-secondary small">Sir Khawaja</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-204</strong><span class="text-secondary small">Sir Mujahid</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-PHT-203</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-PHT-203</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">MATH-212</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-283</strong><span class="text-secondary small">Khawaja Aman</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-204</strong><span class="text-secondary small">Mujahid Ali</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-292</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">MATH-212</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-success d-block">TTQ-211 / CIVIC-211</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-success d-block">GEN-221</strong><span class="text-secondary small">Sir Khurram</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-204</strong><span class="text-secondary small">Sir Mujahid</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-292</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">MATH-212</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-success d-block">TTQ-211 / CIVIC-211</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-success d-block">GEN-221</strong><span class="text-secondary small">Khurram</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-204</strong><span class="text-secondary small">Mujahid Ali</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-273</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">MATH-212</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-283</strong><span class="text-secondary small">Sir Khawaja</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-204</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-204</strong><span class="text-secondary small">Sir Mujahid</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-273</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">MATH-212</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-283</strong><span class="text-secondary small">Khawaja Aman</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-204</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-204</strong><span class="text-secondary small">Mujahid Ali</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-PHT-203</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">GEN-201</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-283</strong><span class="text-secondary small">Sir Khawaja</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-PHT-203</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">GEN-201</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-283</strong><span class="text-secondary small">Khawaja Aman</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-273</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-283</strong><span class="text-secondary small">Sir Khawaja</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-273</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-283</strong><span class="text-secondary small">Khawaja Aman</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-273</strong><span class="text-secondary small">Sir Jamil</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-212</strong><span class="text-secondary small">Sir Manzar</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-292</strong><span class="text-secondary small">Sir Jamil</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-273</strong><span class="text-secondary small">Jamil Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-EM-263</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-212</strong><span class="text-secondary small">Manzar Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-292</strong><span class="text-secondary small">Jamil Hussain</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -752,51 +752,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">MGM-341</strong><span class="text-secondary small">Sir Qurban</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Sir Manzar</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-393</strong><span class="text-secondary small">Sir Manzar</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">MGM-341</strong><span class="text-secondary small">Qurban</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Manzar Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-393</strong><span class="text-secondary small">Manzar Hussain</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-313</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-313</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Sir Manzar</span></td>
-                                    <td><strong class="text-success d-block">GEN-301</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-304</strong><span class="text-secondary small">Sir Khawaja</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-313</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-313</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Manzar Hussain</span></td>
+                                    <td><strong class="text-success d-block">GEN-301</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-304</strong><span class="text-secondary small">Khawaja Aman</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-333</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-393</strong><span class="text-secondary small">Sir Manzar</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-304</strong><span class="text-secondary small">Sir Khawaja</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-333</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-393</strong><span class="text-secondary small">Manzar Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-304</strong><span class="text-secondary small">Khawaja Aman</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-333</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-333</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-304</strong><span class="text-secondary small">Sir Khawaja</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-393</strong><span class="text-secondary small">Sir Manzar</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-374</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-333</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-333</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-304</strong><span class="text-secondary small">Khawaja Aman</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-393</strong><span class="text-secondary small">Manzar Hussain</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-313</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-304</strong><span class="text-secondary small">Sir Khawaja</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-393</strong><span class="text-secondary small">Sir Manzar</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-313</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-304</strong><span class="text-secondary small">Khawaja Aman</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-393</strong><span class="text-secondary small">Manzar Hussain</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-success d-block">CIVIL-313</strong><span class="text-secondary small">Sir Tahir</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Sir Manzar</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Sir Manzar</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-333</strong><span class="text-secondary small">Sir Mujahid</span></td>
-                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Sir Manzar</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-313</strong><span class="text-secondary small">Tahir Abbas</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Manzar Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Manzar Hussain</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-333</strong><span class="text-secondary small">Mujahid Ali</span></td>
+                                    <td><strong class="text-success d-block">CIVIL-324</strong><span class="text-secondary small">Manzar Hussain</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -811,8 +811,8 @@
 
     {{-- =========================================================
          4. GENERAL TEACHERS & APPLIED SCIENCES DEPARTMENT
-         Teachers: Mam Khanum, Sir Riaz, Mam Arifa, Sir Zameer,
-                   Sir Iqbal, Sir Khurram, Sir Saqlain, Miss Batool
+         Teachers: Khanum, Riaz, Arifa Riaz, Zamir,
+                   Iqbal, Khurram, Saqlain, Batool Zahra
          ========================================================= --}}
     <div class="tab-pane fade" id="tt-gen-pane" role="tabpanel">
         <!-- Sub-Nav: Teacher & Schedule Switcher -->
@@ -826,28 +826,28 @@
                     <button class="nav-link active rounded-pill px-3 py-1 small fw-semibold" id="gen-all-tab" data-bs-toggle="pill" data-bs-target="#gen-all" type="button">Master Overview</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-khanum-tab" data-bs-toggle="pill" data-bs-target="#gen-khanum" type="button">Mam Khanum</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-khanum-tab" data-bs-toggle="pill" data-bs-target="#gen-khanum" type="button">Khanum</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-riaz-tab" data-bs-toggle="pill" data-bs-target="#gen-riaz" type="button">Sir Riaz</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-riaz-tab" data-bs-toggle="pill" data-bs-target="#gen-riaz" type="button">Riaz</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-arifa-tab" data-bs-toggle="pill" data-bs-target="#gen-arifa" type="button">Mam Arifa</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-arifa-tab" data-bs-toggle="pill" data-bs-target="#gen-arifa" type="button">Arifa Riaz</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-zameer-tab" data-bs-toggle="pill" data-bs-target="#gen-zameer" type="button">Sir Zameer</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-zameer-tab" data-bs-toggle="pill" data-bs-target="#gen-zameer" type="button">Zamir</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-iqbal-tab" data-bs-toggle="pill" data-bs-target="#gen-iqbal" type="button">Sir Iqbal</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-iqbal-tab" data-bs-toggle="pill" data-bs-target="#gen-iqbal" type="button">Iqbal</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-khurram-tab" data-bs-toggle="pill" data-bs-target="#gen-khurram" type="button">Sir Khurram</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-khurram-tab" data-bs-toggle="pill" data-bs-target="#gen-khurram" type="button">Khurram</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-saqlain-tab" data-bs-toggle="pill" data-bs-target="#gen-saqlain" type="button">Sir Saqlain</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-saqlain-tab" data-bs-toggle="pill" data-bs-target="#gen-saqlain" type="button">Saqlain</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-batool-tab" data-bs-toggle="pill" data-bs-target="#gen-batool" type="button">Miss Batool</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-batool-tab" data-bs-toggle="pill" data-bs-target="#gen-batool" type="button">Batool Zahra</button>
                 </li>
             </ul>
         </div>
@@ -875,51 +875,51 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-indigo d-block">ENG-112 / CIT-235</strong><span class="text-secondary small">Sir Khurram / Sir Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-103 / CIT-244 / PHY-122</strong><span class="text-secondary small">Miss Batool / Mam Arifa / Sir Saqlain</span></td>
-                                    <td><strong class="text-indigo d-block">CH-132</strong><span class="text-secondary small">Sir Zameer</span></td>
-                                    <td><strong class="text-indigo d-block">PHY-132 / MGT-211</strong><span class="text-secondary small">Mam Khanum / Sir Khurram</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">ENG-112 / CIT-235</strong><span class="text-secondary small">Khurram / Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-103 / CIT-244 / PHY-122</strong><span class="text-secondary small">Batool Zahra / Arifa Riaz / Saqlain</span></td>
+                                    <td><strong class="text-indigo d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-indigo d-block">PHY-132 / MGT-211</strong><span class="text-secondary small">Khanum / Khurram</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-indigo d-block">PHY-132 / CIT-235</strong><span class="text-secondary small">Mam Khanum / Sir Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-124 / CIT-244 / PHY-122</strong><span class="text-secondary small">Sir Iqbal / Mam Arifa / Sir Saqlain</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-103 / GEN-301</strong><span class="text-secondary small">Miss Batool / Sir Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">ENG-112 / MGT-211</strong><span class="text-secondary small">Sir Khurram</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">PHY-132 / CIT-235</strong><span class="text-secondary small">Khanum / Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-124 / CIT-244 / PHY-122</strong><span class="text-secondary small">Iqbal / Arifa Riaz / Saqlain</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-103 / GEN-301</strong><span class="text-secondary small">Batool Zahra / Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">ENG-112 / MGT-211</strong><span class="text-secondary small">Khurram</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-indigo d-block">ENG-112 / CIT-235</strong><span class="text-secondary small">Sir Khurram / Sir Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-124 / CIT-244 / PHY-122</strong><span class="text-secondary small">Sir Iqbal / Mam Arifa / Sir Saqlain</span></td>
-                                    <td><strong class="text-indigo d-block">TTQ-111</strong><span class="text-secondary small">Sir Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">MATH-123 / MGT-211</strong><span class="text-secondary small">Mam Arifa / Sir Khurram</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">ENG-112 / CIT-235</strong><span class="text-secondary small">Khurram / Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-124 / CIT-244 / PHY-122</strong><span class="text-secondary small">Iqbal / Arifa Riaz / Saqlain</span></td>
+                                    <td><strong class="text-indigo d-block">TTQ-111</strong><span class="text-secondary small">Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">MATH-123 / MGT-211</strong><span class="text-secondary small">Arifa Riaz / Khurram</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-indigo d-block">ENG-112 / CIT-334</strong><span class="text-secondary small">Sir Khurram / Mam Arifa</span></td>
-                                    <td><strong class="text-indigo d-block">MATH-123 / CIT-235</strong><span class="text-secondary small">Mam Arifa / Sir Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-101 / CIT-244 / PHY-122</strong><span class="text-secondary small">Mam Khanum / Mam Arifa / Sir Saqlain</span></td>
-                                    <td><strong class="text-indigo d-block">CH-132</strong><span class="text-secondary small">Sir Zameer</span></td>
-                                    <td><strong class="text-indigo d-block">GEN-111 / MGT-211</strong><span class="text-secondary small">Sir Riaz / Sir Khurram</span></td>
+                                    <td><strong class="text-indigo d-block">ENG-112 / CIT-334</strong><span class="text-secondary small">Khurram / Arifa Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">MATH-123 / CIT-235</strong><span class="text-secondary small">Arifa Riaz / Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-101 / CIT-244 / PHY-122</strong><span class="text-secondary small">Khanum / Arifa Riaz / Saqlain</span></td>
+                                    <td><strong class="text-indigo d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-indigo d-block">GEN-111 / MGT-211</strong><span class="text-secondary small">Riaz / Khurram</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-indigo d-block">CIT-124 / CIT-334</strong><span class="text-secondary small">Sir Iqbal / Mam Arifa</span></td>
-                                    <td><strong class="text-indigo d-block">PHY-132 / CIT-235</strong><span class="text-secondary small">Mam Khanum / Sir Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-103 / CIT-244 / PHY-122</strong><span class="text-secondary small">Miss Batool / Mam Arifa / Sir Saqlain</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-124 / CIT-334</strong><span class="text-secondary small">Iqbal / Arifa Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">PHY-132 / CIT-235</strong><span class="text-secondary small">Khanum / Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-103 / CIT-244 / PHY-122</strong><span class="text-secondary small">Batool Zahra / Arifa Riaz / Saqlain</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Mam Arifa</span></td>
-                                    <td><strong class="text-indigo d-block">MATH-123 / CIT-235</strong><span class="text-secondary small">Mam Arifa / Sir Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">PHY-132 / CIT-244 / PHY-122</strong><span class="text-secondary small">Mam Khanum / Mam Arifa / Sir Saqlain</span></td>
-                                    <td><strong class="text-indigo d-block">CH-132</strong><span class="text-secondary small">Sir Zameer</span></td>
-                                    <td><strong class="text-indigo d-block">MGT-211 / GEN-311</strong><span class="text-secondary small">Sir Khurram</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Arifa Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">MATH-123 / CIT-235</strong><span class="text-secondary small">Arifa Riaz / Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">PHY-132 / CIT-244 / PHY-122</strong><span class="text-secondary small">Khanum / Arifa Riaz / Saqlain</span></td>
+                                    <td><strong class="text-indigo d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
+                                    <td><strong class="text-indigo d-block">MGT-211 / GEN-311</strong><span class="text-secondary small">Khurram</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -930,12 +930,12 @@
                 </div>
             </div>
 
-            <!-- 2. Mam Khanum's Personal Schedule -->
+            <!-- 2. Khanum's Personal Schedule -->
             <div class="tab-pane fade" id="gen-khanum" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Mam Khanum (Miss Khanum)</span>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Khanum</span>
                             <small class="text-muted d-block">Senior Instructor (English, Technical Writing &amp; Humanities)</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-403</span>
@@ -987,12 +987,12 @@
                 </div>
             </div>
 
-            <!-- 3. Sir Riaz's Personal Schedule -->
+            <!-- 3. Riaz's Personal Schedule -->
             <div class="tab-pane fade" id="gen-riaz" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Sir Riaz</span>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Riaz</span>
                             <small class="text-muted d-block">Instructor in Computer Hardware Architecture &amp; General Computing</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-408</span>
@@ -1042,12 +1042,12 @@
                 </div>
             </div>
 
-            <!-- 4. Mam Arifa's Personal Schedule -->
+            <!-- 4. Arifa Riaz's Personal Schedule -->
             <div class="tab-pane fade" id="gen-arifa" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Mam Arifa</span>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Arifa Riaz</span>
                             <small class="text-muted d-block">Instructor in Graphic Design, Office Automation &amp; Networks</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-407</span>
@@ -1098,12 +1098,12 @@
                 </div>
             </div>
 
-            <!-- 5. Sir Zameer's Personal Schedule -->
+            <!-- 5. Zamir's Personal Schedule -->
             <div class="tab-pane fade" id="gen-zameer" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Sir Zameer (Sir Zamir)</span>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Zamir</span>
                             <small class="text-muted d-block">Instructor in Applied Chemistry &amp; Engineering Materials</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-402</span>
@@ -1154,12 +1154,12 @@
                 </div>
             </div>
 
-            <!-- 6. Sir Iqbal's Personal Schedule -->
+            <!-- 6. Iqbal's Personal Schedule -->
             <div class="tab-pane fade" id="gen-iqbal" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Sir Iqbal</span>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Iqbal</span>
                             <small class="text-muted d-block">Senior Instructor (Applied Mathematics &amp; Calculus)</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-401</span>
@@ -1209,12 +1209,12 @@
                 </div>
             </div>
 
-            <!-- 7. Sir Khurram's Personal Schedule -->
+            <!-- 7. Khurram's Personal Schedule -->
             <div class="tab-pane fade" id="gen-khurram" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Sir Khurram</span>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Khurram</span>
                             <small class="text-muted d-block">Senior Instructor (General Studies, Islamiat &amp; Industrial Management)</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-405</span>
@@ -1266,12 +1266,12 @@
                 </div>
             </div>
 
-            <!-- 8. Sir Saqlain's Personal Schedule -->
+            <!-- 8. Saqlain's Personal Schedule -->
             <div class="tab-pane fade" id="gen-saqlain" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Sir Saqlain</span>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Saqlain</span>
                             <small class="text-muted d-block">Instructor in Applied Physics for Engineers</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-404</span>
@@ -1319,12 +1319,12 @@
                 </div>
             </div>
 
-            <!-- 9. Miss Batool's Personal Schedule -->
+            <!-- 9. Batool Zahra's Personal Schedule -->
             <div class="tab-pane fade" id="gen-batool" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Miss Batool</span>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Batool Zahra</span>
                             <small class="text-muted d-block">Instructor in Applied Physics &amp; Computing</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-406</span>

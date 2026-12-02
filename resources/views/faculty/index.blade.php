@@ -428,11 +428,11 @@
                     </div>
 
                     <!-- 3. Maam Tasnia -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="cit" data-name="Maam Tasnia" data-subject="Comp-122 CIT-212 Computer Programming Applications">
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="cit" data-name="Maam Tasnia" data-subject="Comp-122 CIT-212 Computer Programming Applications BS Information Technology">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-cit">
-                                    MT
+                                <div class="teacher-avatar-box avatar-cit overflow-hidden p-0 border border-2 border-primary shadow-sm">
+                                    <img src="{{ asset('images/faculty/tasnia_avatar.jpg') }}?v=1" alt="Maam Tasnia" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <span class="badge bg-primary text-white rounded-pill px-2.5 py-0.5 small fw-semibold">CIT Dept</span>
@@ -441,7 +441,7 @@
                                 </div>
                             </div>
                             <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-primary me-1"></i> <strong>Qualification:</strong> BS Computer Science</div>
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-primary me-1"></i> <strong>Qualification:</strong> BS Information Technology</div>
                                 <div class="text-muted mb-1"><i class="bi bi-person-badge text-primary me-1"></i> <strong>Employee ID:</strong> GPI-CIT-103</div>
                                 <div class="text-muted"><i class="bi bi-geo-alt text-primary me-1"></i> <strong>Office:</strong> Junior Lab 1</div>
                             </div>
@@ -458,12 +458,13 @@
                                         data-name="Maam Tasnia"
                                         data-dept="Computer Information Technology (CIT)"
                                         data-role="Instructor in Computing &amp; Programming"
-                                        data-qual="BS Computer Science"
+                                        data-qual="BS Information Technology"
                                         data-emp="GPI-CIT-103"
                                         data-email="tasnia@gpi.edu.pk"
                                         data-office="Lab 1, Ground Floor"
                                         data-subjects="Comp-122 (Computer Applications - 1st Year), CIT-212 (Computer Programming - 2nd Year)"
                                         data-schedule="Computer-1st: Mon, Tue, Wed, Thu, Fri (Period 1, 9:20 - 10:05 AM) &bull; Computer-2nd: Mon-Sat (Period 1)"
+                                        data-photo="{{ asset('images/faculty/tasnia.jpg') }}?v=1"
                                         data-initials="MT"
                                         data-color="avatar-cit">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
@@ -762,7 +763,7 @@
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-ct overflow-hidden p-0 border border-2 border-success shadow-sm">
-                                    <img src="{{ asset('images/faculty/jamil_avatar.jpg') }}?v=1" alt="Jamil Hussain" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
+                                    <img src="{{ asset('images/faculty/jamil_avatar.jpg') }}?v=2" alt="Jamil Hussain" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small fw-semibold">Civil Dept</span>
@@ -798,7 +799,7 @@
                                         data-subjects="CT-103 (Civil Engineering Drawing 1), CT-131 (Wood Work Shop), CT-273 (Advance Construction Technique), CT-203 (Public Health Engineering), CT-292 (Engineering Drawing and AutoCAD)"
                                         data-schedule="Civil-1st &amp; 2nd Year: Drawing Hall, Wood Work Shop &amp; Construction Lab"
                                         data-initials="JH"
-                                        data-photo="{{ asset('images/faculty/jamil.jpg') }}?v=1"
+                                        data-photo="{{ asset('images/faculty/jamil.jpg') }}?v=2"
                                         data-color="avatar-ct">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -905,7 +906,7 @@
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-ct overflow-hidden p-0 border border-2 border-success shadow-sm">
-                                    <img src="{{ asset('images/faculty/manzar_avatar.jpg') }}?v=1" alt="Manzar Hussain Changezi" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
+                                    <img src="{{ asset('images/faculty/manzar_avatar.jpg') }}?v=2" alt="Manzar Hussain Changezi" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small fw-semibold">Civil Dept</span>
@@ -939,7 +940,7 @@
                                         data-subjects="CT-324 (Hydraulics and Irrigation), CT-393 (Soil Mechanics and Foundation Engineering), CT-212 (Health Safety Environment)"
                                         data-schedule="Civil-2nd: Mon-Sat (Health Safety) &bull; Civil-3rd: Mon-Sat (Hydraulics &amp; Soil Mechanics)"
                                         data-initials="MC"
-                                        data-photo="{{ asset('images/faculty/manzar.jpg') }}?v=1"
+                                        data-photo="{{ asset('images/faculty/manzar.jpg') }}?v=2"
                                         data-color="avatar-ct">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -952,7 +953,7 @@
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-ct overflow-hidden p-0 border border-2 border-success shadow-sm">
-                                    <img src="{{ asset('images/faculty/khawaja_avatar.jpg') }}?v=2" alt="Khawaja Muhammad Aman" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
+                                    <img src="{{ asset('images/faculty/khawaja_avatar.jpg') }}?v=3" alt="Khawaja Muhammad Aman" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small fw-semibold">Civil Dept</span>
@@ -986,7 +987,7 @@
                                         data-subjects="Civil-153 (Civil Engineering Materials and Building Construction), Civil-283 (Quantity Survey), Civil-304 (Construction Project Planning and Management)"
                                         data-schedule="Civil-1st: Materials &bull; Civil-2nd: Quantity Survey &bull; Civil-3rd: Project Planning"
                                         data-initials="KA"
-                                        data-photo="{{ asset('images/faculty/khawaja.jpg') }}?v=2"
+                                        data-photo="{{ asset('images/faculty/khawaja.jpg') }}?v=3"
                                         data-color="avatar-ct">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>

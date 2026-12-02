@@ -23,16 +23,25 @@
                         <i class="bi bi-house-door-fill me-1-5"></i> Home
                     </a>
                 </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
-                        <i class="bi bi-mortarboard-fill me-1-5 text-primary"></i> Departments
+                <li class="nav-item dropdown d-flex align-items-center">
+                    <a class="nav-link {{ request()->routeIs('departments.*') || request()->routeIs('department.*') ? 'nav-pill-active text-white' : 'text-dark' }} fw-medium px-2-5 d-inline-flex align-items-center" href="{{ route('departments.index') }}">
+                        <i class="bi bi-mortarboard-fill me-1-5 {{ request()->routeIs('departments.*') || request()->routeIs('department.*') ? '' : 'text-primary' }}"></i> Departments
+                    </a>
+                    <a class="nav-link dropdown-toggle dropdown-toggle-split px-1 text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle Departments submenu">
+                        <span class="visually-hidden">Toggle Departments</span>
                     </a>
                     <ul class="dropdown-menu border-0 shadow-sm rounded-3 py-2">
-                        <li><a class="dropdown-item py-2" href="{{ route('department.cit') }}"><i class="bi bi-laptop me-2 text-primary"></i>Computer Information Tech (CIT)</a></li>
-                        <li><a class="dropdown-item py-2" href="{{ route('department.electrical') }}"><i class="bi bi-lightning-charge me-2 text-warning"></i>Electrical Technology</a></li>
-                        <li><a class="dropdown-item py-2" href="{{ route('department.civil') }}"><i class="bi bi-buildings me-2 text-success"></i>Civil Technology</a></li>
+                        <li><a class="dropdown-item py-2 fw-semibold" href="{{ route('departments.index') }}"><i class="bi bi-grid-fill me-2 text-primary"></i>All Departments</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item py-1 small text-muted" href="{{ url('/') }}#departments"><i class="bi bi-grid-fill me-2"></i>View All 3-Year DAE Programs</a></li>
+                        <li><a class="dropdown-item py-2" href="{{ route('departments.show', 'CIT') }}"><i class="bi bi-laptop me-2 text-primary"></i>Computer Information Tech (CIT)</a></li>
+                        <li><a class="dropdown-item py-2" href="{{ route('departments.show', 'ET') }}"><i class="bi bi-lightning-charge me-2 text-warning"></i>Electrical Technology</a></li>
+                        <li><a class="dropdown-item py-2" href="{{ route('departments.show', 'CT') }}"><i class="bi bi-buildings me-2 text-success"></i>Civil Technology</a></li>
+                        @auth
+                            @if(Auth::user()->isAdmin())
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item py-2 text-primary fw-semibold" href="{{ route('admin.departments.index') }}"><i class="bi bi-gear-fill me-2"></i>Manage Departments</a></li>
+                            @endif
+                        @endauth
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -101,3 +110,33 @@
         </div>
     </div>
 </nav>
+<script>
+    (function () {
+        if (window.__gpiThemeBound) return;
+        window.__gpiThemeBound = true;
+        document.addEventListener('DOMContentLoaded', function () {
+            const btn = document.getElementById('themeToggleBtn');
+            const icon = document.getElementById('themeIcon');
+            const html = document.documentElement;
+            const apply = function (theme) {
+                html.setAttribute('data-bs-theme', theme);
+                localStorage.setItem('gpi-theme', theme);
+                if (icon) {
+                    if (theme === 'dark') {
+                        icon.classList.remove('bi-sun', 'text-secondary');
+                        icon.classList.add('bi-moon-stars-fill', 'text-warning');
+                    } else {
+                        icon.classList.remove('bi-moon-stars-fill', 'text-warning');
+                        icon.classList.add('bi-sun', 'text-secondary');
+                    }
+                }
+            };
+            apply(localStorage.getItem('gpi-theme') || 'light');
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    apply(html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark');
+                });
+            }
+        });
+    })();
+</script>

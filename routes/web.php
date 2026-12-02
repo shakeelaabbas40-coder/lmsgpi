@@ -1,26 +1,52 @@
 <?php
 
+use App\Http\Controllers\Admin\DepartmentManagementController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Dedicated Department Pages
-Route::get('/department/cit', function () {
-    $department = App\Models\Department::where('code', 'CIT')->with(['subjects', 'teachers.user'])->first();
-    return view('departments.cit', compact('department'));
-})->name('department.cit');
+// =========================================================
+// DEPARTMENT NAVIGATION FLOW:
+// Departments -> Select Department -> Select Academic Year -> Year Dashboard
+// =========================================================
+Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
+Route::get('/departments/{department}', [DepartmentController::class, 'show'])->name('departments.show');
+Route::get('/departments/{department}/{yearSlug}', [DepartmentController::class, 'yearDashboard'])->name('departments.year');
 
-Route::get('/department/electrical', function () {
-    $department = App\Models\Department::where('code', 'ET')->with(['subjects', 'teachers.user'])->first();
-    return view('departments.electrical', compact('department'));
-})->name('department.electrical');
+Route::middleware(['auth', 'role:admin,teacher'])->group(function () {
+    Route::post('/departments/{department}/{yearSlug}/attendance', [DepartmentController::class, 'storeAttendance'])
+        ->name('departments.attendance.store');
+    Route::post('/departments/{department}/{yearSlug}/assignments', [DepartmentController::class, 'storeAssignment'])
+        ->name('departments.assignments.store');
+});
 
-Route::get('/department/civil', function () {
-    $department = App\Models\Department::where('code', 'CT')->with(['subjects', 'teachers.user'])->first();
-    return view('departments.civil', compact('department'));
-})->name('department.civil');
+// Preserved Legacy Department Routes (Now backed by DepartmentController + 3 Year Cards)
+Route::get('/department/cit', fn () => app(DepartmentController::class)->show('CIT'))->name('department.cit');
+Route::get('/department/electrical', fn () => app(DepartmentController::class)->show('ET'))->name('department.electrical');
+Route::get('/department/civil', fn () => app(DepartmentController::class)->show('CT'))->name('department.civil');
+
+// =========================================================
+// ADMIN DEPARTMENT MANAGEMENT & REPORTS
+// =========================================================
+Route::prefix('admin/departments')
+    ->name('admin.departments.')
+    ->middleware(['auth', 'role:admin'])
+    ->group(function () {
+        Route::get('/', [DepartmentManagementController::class, 'index'])->name('index');
+        Route::post('/', [DepartmentManagementController::class, 'store'])->name('store');
+        Route::put('/{department}', [DepartmentManagementController::class, 'update'])->name('update');
+        Route::post('/{department}/years', [DepartmentManagementController::class, 'storeYear'])->name('years.store');
+        Route::post('/students', [DepartmentManagementController::class, 'storeStudent'])->name('students.store');
+        Route::post('/assign-teacher', [DepartmentManagementController::class, 'assignTeacher'])->name('teachers.assign');
+        Route::post('/subjects', [DepartmentManagementController::class, 'storeSubject'])->name('subjects.store');
+        Route::post('/notices', [DepartmentManagementController::class, 'storeNotice'])->name('notices.store');
+        Route::post('/timetables', [DepartmentManagementController::class, 'storeTimetable'])->name('timetables.store');
+    });
 
 // Dedicated About Page
 Route::get('/about', function () {
@@ -57,4 +83,4 @@ Route::get('/quick-login/teacher', function () {
     return redirect('/home');
 })->name('quick.login.teacher');
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');

@@ -30,11 +30,18 @@
                             </div>
                         </div>
                         <div class="col-md-4 text-md-end">
-                            <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center d-inline-block">
+                            <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center d-inline-block mb-2">
                                 <small class="text-white-50 d-block mb-1">Project Supervisor</small>
                                 <strong class="text-white d-block">Ms. Chand Safi</strong>
                                 <small class="text-primary-light">Co-Supervisor: Hasan Dar</small>
                             </div>
+                            @if($student && $student->department)
+                                <div>
+                                    <a href="{{ route('departments.year', [$student->department->code, \Illuminate\Support\Str::slug($student->year)]) }}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold shadow-sm">
+                                        <i class="bi bi-building me-1"></i> Open {{ $student->department->code }} {{ $student->year }} Portal
+                                    </a>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -672,10 +679,20 @@
         @else
             <!-- Admin Top Welcome -->
             <div class="card border-0 rounded-4 shadow-sm overflow-hidden mb-4 bg-navy text-white position-relative">
-                <div class="card-body p-4 p-md-5 position-relative z-1">
-                    <span class="badge bg-primary rounded-pill px-3 py-1-5 fw-semibold mb-2">Administrator Portal</span>
-                    <h2 class="fw-bold mb-1">Government Polytechnic Institute, Gilgit</h2>
-                    <p class="text-white-50 mb-0">Centralized Academic, Student, Faculty & Department Administration</p>
+                <div class="card-body p-4 p-md-5 position-relative z-1 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+                    <div>
+                        <span class="badge bg-primary rounded-pill px-3 py-1-5 fw-semibold mb-2">Administrator Portal</span>
+                        <h2 class="fw-bold mb-1">Government Polytechnic Institute, Gilgit</h2>
+                        <p class="text-white-50 mb-0">Centralized Academic, Student, Faculty &amp; Department Administration</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ route('admin.departments.index') }}" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
+                            <i class="bi bi-building-gear me-1"></i> Manage Departments &amp; Reports
+                        </a>
+                        <a href="{{ route('departments.index') }}" class="btn btn-outline-light rounded-pill px-3 py-2 fw-semibold">
+                            <i class="bi bi-grid-fill me-1"></i> Browse Departments
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -764,7 +781,9 @@
                                         <td>{{ $dept->students_count }} enrolled</td>
                                         <td>{{ $dept->teachers_count }} teachers</td>
                                         <td>{{ $dept->subjects_count }} subjects</td>
-                                        <td>3 Years</td>
+                                        <td>
+                                            <a href="{{ route('departments.show', $dept->code) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Open {{ $dept->code }}</a>
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>

@@ -27,7 +27,8 @@
     @endif
 
     <!-- GPI LMS Custom Theme Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}">
+    <script>(function(){document.documentElement.setAttribute('data-bs-theme',localStorage.getItem('gpi-theme')||'light');})();</script>
+    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}?v={{ filemtime(public_path('css/gpi.css')) }}">
 </head>
 <body class="gpi-body">
 

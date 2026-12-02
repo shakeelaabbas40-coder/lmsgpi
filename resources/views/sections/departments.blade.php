@@ -14,108 +14,96 @@
         <div class="row g-4 justify-content-center mb-4">
             <!-- Card 1: CIT -->
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 department-card border rounded-4 p-4 position-relative shadow-xs transition-hover active-tech-card" 
+                <div class="card h-100 department-card border rounded-4 p-4 position-relative shadow-xs transition-hover active-tech-card d-flex flex-column" 
                      id="techDeptCard_cit" 
                      onclick="switchTechnology('cit')" 
                      role="button" 
                      tabindex="0"
                      style="cursor: pointer;">
-                    <div class="d-flex align-items-start gap-3">
+                    <div class="d-flex align-items-start gap-3 mb-3">
                         <div class="dept-icon-box bg-primary-subtle text-primary rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 58px; height: 58px;">
                             <i class="bi bi-laptop fs-3"></i>
                         </div>
-                        <div class="dept-content flex-grow-1 pe-4">
+                        <div class="dept-content flex-grow-1">
                             <span class="badge bg-primary-subtle text-primary rounded-pill px-2-5 py-1 small fw-semibold mb-2">3-Year DAE</span>
                             <h5 class="fw-bold text-navy dept-title mb-2">
                                 Computer Information Technology (CIT)
                             </h5>
-                            <p class="text-secondary small mb-3">Software engineering, relational databases, web development, and digital computing.</p>
-                            <div class="d-flex align-items-center justify-content-between mt-auto">
-                                <span class="badge bg-primary-subtle text-primary rounded-pill px-2-5 py-1 small fw-semibold">
-                                    <i class="bi bi-cursor-fill me-1"></i> View 3 Classes
-                                </span>
-                                <a href="{{ route('department.cit') }}" class="small fw-semibold text-primary text-decoration-none" onclick="event.stopPropagation();">
-                                    Details &rarr;
-                                </a>
-                            </div>
+                            <p class="text-secondary small mb-0">Software engineering, relational databases, web development, and digital computing.</p>
                         </div>
                     </div>
-                    <div class="dept-arrow-btn position-absolute bottom-0 end-0 m-3">
-                        <span class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center p-0 shadow-sm" style="width: 36px; height: 36px;" title="View CIT Classes">
-                            <i class="bi bi-arrow-right fs-6"></i>
+                    <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2-5 py-1 small fw-semibold">
+                            <i class="bi bi-cursor-fill me-1"></i> View 3 Classes
                         </span>
+                        <a href="{{ route('department.cit') }}" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1 shadow-xs" onclick="event.stopPropagation();" title="Open CIT Department">
+                            <span>Explore CIT</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
 
             <!-- Card 2: Electrical Technology -->
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 department-card border rounded-4 p-4 position-relative shadow-xs transition-hover" 
+                <div class="card h-100 department-card border rounded-4 p-4 position-relative shadow-xs transition-hover d-flex flex-column" 
                      id="techDeptCard_electrical" 
                      onclick="switchTechnology('electrical')" 
                      role="button" 
                      tabindex="0"
                      style="cursor: pointer;">
-                    <div class="d-flex align-items-start gap-3">
+                    <div class="d-flex align-items-start gap-3 mb-3">
                         <div class="dept-icon-box bg-warning-subtle text-warning rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 58px; height: 58px;">
                             <i class="bi bi-lightning-charge-fill fs-3"></i>
                         </div>
-                        <div class="dept-content flex-grow-1 pe-4">
+                        <div class="dept-content flex-grow-1">
                             <span class="badge bg-warning-subtle text-dark rounded-pill px-2-5 py-1 small fw-semibold mb-2">3-Year DAE</span>
                             <h5 class="fw-bold text-navy dept-title mb-2">
                                 Electrical Technology
                             </h5>
-                            <p class="text-secondary small mb-3">Power systems, industrial electronics, circuit automation, and power transmission engineering.</p>
-                            <div class="d-flex align-items-center justify-content-between mt-auto">
-                                <span class="badge bg-warning-subtle text-dark rounded-pill px-2-5 py-1 small fw-semibold">
-                                    <i class="bi bi-cursor-fill me-1"></i> View 3 Classes
-                                </span>
-                                <a href="{{ route('department.electrical') }}" class="small fw-semibold text-warning text-decoration-none" onclick="event.stopPropagation();">
-                                    Details &rarr;
-                                </a>
-                            </div>
+                            <p class="text-secondary small mb-0">Power systems, industrial electronics, circuit automation, and power transmission engineering.</p>
                         </div>
                     </div>
-                    <div class="dept-arrow-btn position-absolute bottom-0 end-0 m-3">
-                        <span class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center p-0 shadow-sm text-dark" style="width: 36px; height: 36px;" title="View Electrical Classes">
-                            <i class="bi bi-arrow-right fs-6"></i>
+                    <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                        <span class="badge bg-warning-subtle text-dark rounded-pill px-2-5 py-1 small fw-semibold">
+                            <i class="bi bi-cursor-fill me-1"></i> View 3 Classes
                         </span>
+                        <a href="{{ route('department.electrical') }}" class="btn btn-sm btn-warning text-dark rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1 shadow-xs" onclick="event.stopPropagation();" title="Open Electrical Department">
+                            <span>Explore Electrical</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
 
             <!-- Card 3: Civil Technology -->
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 department-card border rounded-4 p-4 position-relative shadow-xs transition-hover" 
+                <div class="card h-100 department-card border rounded-4 p-4 position-relative shadow-xs transition-hover d-flex flex-column" 
                      id="techDeptCard_civil" 
                      onclick="switchTechnology('civil')" 
                      role="button" 
                      tabindex="0"
                      style="cursor: pointer;">
-                    <div class="d-flex align-items-start gap-3">
+                    <div class="d-flex align-items-start gap-3 mb-3">
                         <div class="dept-icon-box bg-success-subtle text-success rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 58px; height: 58px;">
                             <i class="bi bi-buildings-fill fs-3"></i>
                         </div>
-                        <div class="dept-content flex-grow-1 pe-4">
+                        <div class="dept-content flex-grow-1">
                             <span class="badge bg-success-subtle text-success rounded-pill px-2-5 py-1 small fw-semibold mb-2">3-Year DAE</span>
                             <h5 class="fw-bold text-navy dept-title mb-2">
                                 Civil Technology
                             </h5>
-                            <p class="text-secondary small mb-3">Structural design, land surveying, highway construction, and geotechnical mechanics.</p>
-                            <div class="d-flex align-items-center justify-content-between mt-auto">
-                                <span class="badge bg-success-subtle text-success rounded-pill px-2-5 py-1 small fw-semibold">
-                                    <i class="bi bi-cursor-fill me-1"></i> View 3 Classes
-                                </span>
-                                <a href="{{ route('department.civil') }}" class="small fw-semibold text-success text-decoration-none" onclick="event.stopPropagation();">
-                                    Details &rarr;
-                                </a>
-                            </div>
+                            <p class="text-secondary small mb-0">Structural design, land surveying, highway construction, and geotechnical mechanics.</p>
                         </div>
                     </div>
-                    <div class="dept-arrow-btn position-absolute bottom-0 end-0 m-3">
-                        <span class="btn btn-success rounded-circle d-flex align-items-center justify-content-center p-0 shadow-sm text-white" style="width: 36px; height: 36px;" title="View Civil Classes">
-                            <i class="bi bi-arrow-right fs-6"></i>
+                    <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                        <span class="badge bg-success-subtle text-success rounded-pill px-2-5 py-1 small fw-semibold">
+                            <i class="bi bi-cursor-fill me-1"></i> View 3 Classes
                         </span>
+                        <a href="{{ route('department.civil') }}" class="btn btn-sm btn-success rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1 shadow-xs" onclick="event.stopPropagation();" title="Open Civil Department">
+                            <span>Explore Civil</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -173,6 +161,7 @@
     const technologiesData = {
         cit: {
             id: 1,
+            codeKey: 'CIT',
             name: 'Computer Information Technology (CIT)',
             icon: 'bi-laptop',
             theme: 'primary',
@@ -181,6 +170,7 @@
             classes: [
                 {
                     year: '1st Year',
+                    slug: '1st-year',
                     stage: 'First Year DAE',
                     code: 'CIT-Year-1',
                     summary: 'Fundamental computing principles, structured problem solving, and electrical hardware concepts.',
@@ -189,6 +179,7 @@
                 },
                 {
                     year: '2nd Year',
+                    slug: '2nd-year',
                     stage: 'Second Year DAE',
                     code: 'CIT-Year-2',
                     summary: 'Object-oriented programming paradigms, relational database architectures, and digital systems.',
@@ -197,6 +188,7 @@
                 },
                 {
                     year: '3rd Year',
+                    slug: '3rd-year',
                     stage: 'Final Year DAE',
                     code: 'CIT-Year-3',
                     summary: 'Advanced full-stack web applications, internet routing, cybersecurity, and final capstone project.',
@@ -207,6 +199,7 @@
         },
         electrical: {
             id: 2,
+            codeKey: 'ET',
             name: 'Electrical Technology',
             icon: 'bi-lightning-charge-fill',
             theme: 'warning',
@@ -215,6 +208,7 @@
             classes: [
                 {
                     year: '1st Year',
+                    slug: '1st-year',
                     stage: 'First Year DAE',
                     code: 'ET-Year-1',
                     summary: 'Fundamentals of direct current circuits, electrical wiring systems, and workshop measurements.',
@@ -223,6 +217,7 @@
                 },
                 {
                     year: '2nd Year',
+                    slug: '2nd-year',
                     stage: 'Second Year DAE',
                     code: 'ET-Year-2',
                     summary: 'Alternating current machines, transformers, electrical measuring instruments, and PCB electronics.',
@@ -231,6 +226,7 @@
                 },
                 {
                     year: '3rd Year',
+                    slug: '3rd-year',
                     stage: 'Final Year DAE',
                     code: 'ET-Year-3',
                     summary: 'Power generation plants, high voltage switchgear protection, automation with PLCs, and capstone project.',
@@ -241,6 +237,7 @@
         },
         civil: {
             id: 3,
+            codeKey: 'CT',
             name: 'Civil Technology',
             icon: 'bi-buildings-fill',
             theme: 'success',
@@ -249,6 +246,7 @@
             classes: [
                 {
                     year: '1st Year',
+                    slug: '1st-year',
                     stage: 'First Year DAE',
                     code: 'CT-Year-1',
                     summary: 'Introduction to civil drafting, land topography surveying with optical chains, and building materials.',
@@ -257,6 +255,7 @@
                 },
                 {
                     year: '2nd Year',
+                    slug: '2nd-year',
                     stage: 'Second Year DAE',
                     code: 'CT-Year-2',
                     summary: 'Digital total station surveying, quantity take-offs, concrete mix designs, and public health piping.',
@@ -265,6 +264,7 @@
                 },
                 {
                     year: '3rd Year',
+                    slug: '3rd-year',
                     stage: 'Final Year DAE',
                     code: 'CT-Year-3',
                     summary: 'Structural reinforced concrete design, transportation highways, fluid hydraulics, and structural FYP.',
@@ -349,10 +349,13 @@
                             ${c.features.map(f => `<span class="badge bg-light text-dark border rounded-pill px-2 py-1" style="font-size: 0.68rem;">${f}</span>`).join('')}
                         </div>
 
-                        <div class="mt-auto pt-3 border-top">
-                            <a href="${registerUrl}" class="btn btn-${data.theme === 'warning' ? 'warning text-dark' : 'primary'} w-100 rounded-pill py-2 fw-semibold d-flex align-items-center justify-content-center shadow-xs">
-                                <span>Register in ${c.year}</span>
+                        <div class="mt-auto pt-3 border-top d-grid gap-2">
+                            <a href="/departments/${data.codeKey}/${c.slug}" class="btn btn-${data.theme === 'warning' ? 'warning text-dark' : 'primary'} w-100 rounded-pill py-2 fw-semibold d-flex align-items-center justify-content-center shadow-xs">
+                                <span>Open ${c.year} Dashboard</span>
                                 <i class="bi bi-arrow-right ms-2"></i>
+                            </a>
+                            <a href="${registerUrl}" class="btn btn-outline-${data.theme === 'warning' ? 'warning' : 'primary'} w-100 rounded-pill py-1-5 small fw-semibold d-flex align-items-center justify-content-center">
+                                <span>Register in ${c.year}</span>
                             </a>
                         </div>
                     </div>

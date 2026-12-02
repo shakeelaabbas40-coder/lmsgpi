@@ -156,7 +156,7 @@ class DatabaseSeeder extends Seeder
                 'department_id' => $citDept->id,
                 'employee_id' => 'GPI-CIT-103',
                 'designation' => 'Instructor in Computer Science',
-                'qualification' => 'BS Computer Science',
+                'qualification' => 'BS Information Technology',
             ]
         );
 

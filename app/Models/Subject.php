@@ -39,4 +39,14 @@ class Subject extends Model
     {
         return $this->hasMany(Mark::class);
     }
+
+    public function assignments()
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    public function timetables()
+    {
+        return $this->hasMany(Timetable::class);
+    }
 }

@@ -36,4 +36,14 @@ class Teacher extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    public function assignments()
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    public function timetables()
+    {
+        return $this->hasMany(Timetable::class);
+    }
 }

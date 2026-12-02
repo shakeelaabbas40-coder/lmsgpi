@@ -11,6 +11,8 @@ class Notice extends Model
 
     protected $fillable = [
         'user_id',
+        'department_id',
+        'year',
         'title',
         'content',
         'target_audience', // all, students, teachers, parents
@@ -29,5 +31,10 @@ class Notice extends Model
     public function author()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
     }
 }

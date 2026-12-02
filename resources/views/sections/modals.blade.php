@@ -859,13 +859,13 @@
                             <div class="col-md-6 col-lg-4">
                                 <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
-                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
-                                            MT
+                                        <div class="rounded-circle overflow-hidden border border-2 border-primary flex-shrink-0" style="width: 48px; height: 48px;">
+                                            <img src="{{ asset('images/faculty/tasnia_avatar.jpg') }}?v=1" alt="Maam Tasnia" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                         </div>
                                         <div>
                                             <span class="badge bg-primary-subtle text-primary small">CIT Dept</span>
                                             <h6 class="fw-bold text-navy mb-0">Maam Tasnia</h6>
-                                            <small class="text-muted">BS Computer Science</small>
+                                            <small class="text-muted">BS Information Technology</small>
                                         </div>
                                     </div>
                                     <p class="text-secondary small mb-2">Instructor &bull; Comp-122 Apps &amp; CIT-212 Programming</p>

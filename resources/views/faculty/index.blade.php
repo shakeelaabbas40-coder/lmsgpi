@@ -1183,42 +1183,44 @@
                     </div>
 
                     <!-- 20. Khanum -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Khanum" data-subject="Eng-112 English Technical Report Writing Communication Humanities">
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Khanum" data-subject="PHY-132 PHY-222 PHY-122 CIT-101 GEN-201 Applied Physics General Faculty">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-gen">
-                                    KH
+                                <div class="teacher-avatar-box avatar-gen overflow-hidden p-0 border border-2 border-primary shadow-sm bg-white">
+                                    <img src="{{ asset('images/faculty/khanum_avatar.jpg') }}?v=1" alt="Khanum" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center bottom;">
                                 </div>
                                 <div>
                                     <h5 class="fw-bold text-navy mb-0 mt-1">Khanum</h5>
-                                    <small class="text-secondary d-block">Senior Instructor (English &amp; Comm)</small>
+                                    <small class="text-secondary d-block">Physics Instructor (General Faculty)</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-indigo me-1"></i> <strong>Qualification:</strong> MA English Linguistics</div>
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-indigo me-1"></i> <strong>Qualification:</strong> M.Sc Physics</div>
+                                <div class="text-muted mb-1"><i class="bi bi-cpu text-indigo me-1"></i> <strong>Specialization:</strong> Applied Physics</div>
                                 <div class="text-muted mb-1"><i class="bi bi-person-badge text-indigo me-1"></i> <strong>Employee ID:</strong> GPI-GEN-405</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-indigo me-1"></i> <strong>Office:</strong> Language Lab, 1st Floor</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-indigo me-1"></i> <strong>Office:</strong> Physics Lab &amp; General Faculty Block</div>
                             </div>
                             <div class="mb-3">
                                 <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">Eng-112: Technical English</span>
-                                    <span class="badge-subject">Communication Skills</span>
-                                    <span class="badge-subject">CIT-101 / Phy-132</span>
+                                    <span class="badge-subject">PHY-132: Applied Physics</span>
+                                    <span class="badge-subject">PHY-222: Applied Physics</span>
+                                    <span class="badge-subject">PHY-122: Applied Physics</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold view-profile-btn"
                                         data-name="Khanum"
-                                        data-dept="General Faculty (English &amp; Humanities)"
-                                        data-role="Senior Instructor in English &amp; Technical Report Writing"
-                                        data-qual="MA English Linguistics &amp; Literature"
+                                        data-dept="General Faculty (Applied Physics)"
+                                        data-role="Physics Instructor (General Faculty)"
+                                        data-qual="M.Sc Physics"
                                         data-emp="GPI-GEN-405"
                                         data-email="khanum@gpi.edu.pk"
-                                        data-office="Language Lab, 1st Floor"
-                                        data-subjects="Eng-112 (English &amp; Technical Report Writing for 1st Year DAE CIT, ET &amp; CT)"
-                                        data-schedule="Computer-1st: Mon-Sat (Per 4) &bull; Electrical-1st: Mon-Sat (Per 4) &bull; Civil-1st: Mon-Sat (Per 4)"
+                                        data-office="Physics Lab &amp; General Faculty Block"
+                                        data-subjects="PHY-132 (Applied Physics – CIT 1st), PHY-222 (Applied Physics – ET 2nd), PHY-122 (Applied Physics – CT 1st)"
+                                        data-schedule="Computer-1st (PHY-132) &bull; Electrical-2nd (PHY-222) &bull; Civil-1st (PHY-122)"
+                                        data-photo="{{ asset('images/faculty/khanum_avatar.jpg') }}?v=1"
                                         data-initials="KH"
                                         data-color="avatar-gen">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>

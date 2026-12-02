@@ -529,8 +529,13 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $genDept->id,
                 'employee_id' => 'GPI-GEN-405',
-                'designation' => 'Instructor (English & Communication)',
-                'qualification' => 'MA English Linguistics',
+                'designation' => 'Physics Instructor (General Faculty)',
+                'qualification' => 'M.Sc Physics',
+                'specialization' => 'Applied Physics',
+                'office' => 'Physics Lab & General Faculty Block',
+                'subjects_text' => 'PHY-132 (Applied Physics – CIT 1st), PHY-222 (Applied Physics – ET 2nd), PHY-122 (Applied Physics – CT 1st)',
+                'schedule_text' => 'Computer-1st (PHY-132) • Electrical-2nd (PHY-222) • Civil-1st (PHY-122)',
+                'photo_path' => 'images/faculty/khanum_avatar.jpg',
             ]
         );
 

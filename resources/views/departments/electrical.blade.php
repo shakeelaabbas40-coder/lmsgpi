@@ -26,8 +26,9 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     @endif
 
+    <script>(function(){document.documentElement.setAttribute('data-bs-theme',localStorage.getItem('gpi-theme')||'light');})();</script>
     <!-- GPI Custom Theme Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}?v={{ filemtime(public_path('css/gpi.css')) }}">
 
     <style>
         .dept-hero-section {

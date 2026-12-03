@@ -26,8 +26,9 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     @endif
 
+    <script>(function(){document.documentElement.setAttribute('data-bs-theme',localStorage.getItem('gpi-theme')||'light');})();</script>
     <!-- GPI LMS Custom Theme Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}?v={{ filemtime(public_path('css/gpi.css')) }}">
 
     <style>
         .about-hero-section {
@@ -525,39 +526,5 @@
     {{-- Interactive Modals (Timetable, Date Sheet, Events, Support, Video, Notices, FAQs) --}}
     @include('sections.modals')
 
-    <!-- Theme Toggle & Smooth Scroll Script -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const themeToggleBtn = document.getElementById('themeToggleBtn');
-            const themeIcon = document.getElementById('themeIcon');
-            const htmlElement = document.documentElement;
-
-            const savedTheme = localStorage.getItem('gpi-theme') || 'light';
-            setTheme(savedTheme);
-
-            if (themeToggleBtn) {
-                themeToggleBtn.addEventListener('click', function () {
-                    const currentTheme = htmlElement.getAttribute('data-bs-theme');
-                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                    setTheme(newTheme);
-                });
-            }
-
-            function setTheme(theme) {
-                htmlElement.setAttribute('data-bs-theme', theme);
-                localStorage.setItem('gpi-theme', theme);
-
-                if (themeIcon) {
-                    if (theme === 'dark') {
-                        themeIcon.classList.remove('bi-sun', 'text-secondary');
-                        themeIcon.classList.add('bi-moon-stars-fill', 'text-warning');
-                    } else {
-                        themeIcon.classList.remove('bi-moon-stars-fill', 'text-warning');
-                        themeIcon.classList.add('bi-sun', 'text-secondary');
-                    }
-                }
-            }
-        });
-    </script>
 </body>
 </html>

@@ -245,94 +245,134 @@
     </div>
 </div>
 
-<!-- 5. Watch & Upload LMS Video Modal -->
+<!-- 5. Watch & Upload LMS Video Modal (Full Screen Video + 4-Dots Options Menu) -->
 @php
     $campusVideo = \App\Http\Controllers\CampusVideoController::currentVideo();
 @endphp
 <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
-            <div class="modal-header border-0 bg-navy text-white p-3 px-4">
-                <h6 class="modal-title fw-bold text-white" id="videoModalLabel">
-                    <i class="bi bi-play-circle-fill text-primary me-2"></i> {{ $campusVideo['title'] ?? 'GPI LMS Campus Video' }}
-                </h6>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content bg-black border-0 rounded-0 position-relative">
+            <!-- Top-Right Floating Controls: 4-Dots Options Button + Close Button -->
+            <div class="position-absolute top-0 end-0 p-3 d-flex align-items-center gap-2" style="z-index: 20;">
+                <button type="button"
+                        id="videoOptionsToggleBtn"
+                        class="btn btn-dark bg-dark bg-opacity-75 border border-secondary border-opacity-50 rounded-circle d-flex align-items-center justify-content-center shadow"
+                        style="width: 44px; height: 44px;"
+                        title="Video Options (Upload / Change / Remove)"
+                        aria-label="Video Options">
+                    <svg width="20" height="20" viewBox="0 0 16 16" fill="#ffffff" aria-hidden="true">
+                        <circle cx="4.5" cy="4.5" r="2"/>
+                        <circle cx="11.5" cy="4.5" r="2"/>
+                        <circle cx="4.5" cy="11.5" r="2"/>
+                        <circle cx="11.5" cy="11.5" r="2"/>
+                    </svg>
+                </button>
+                <button type="button"
+                        class="btn btn-dark bg-dark bg-opacity-75 border border-secondary border-opacity-50 rounded-circle d-flex align-items-center justify-content-center shadow text-white fs-5"
+                        style="width: 44px; height: 44px;"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
             </div>
-            <div class="modal-body p-4 bg-light-subtle">
-                @if(session('video_success'))
-                    <div class="alert alert-success alert-dismissible fade show rounded-3 border-0 shadow-2xs mb-3 small" role="alert">
-                        <i class="bi bi-check-circle-fill me-2"></i> {{ session('video_success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
 
-                @if($errors->has('video_file'))
-                    <div class="alert alert-danger rounded-3 border-0 shadow-2xs mb-3 small" role="alert">
-                        <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ $errors->first('video_file') }}
-                    </div>
-                @endif
-
+            <div class="modal-body p-0 bg-black d-flex align-items-center justify-content-center position-relative" style="min-height: 100vh;">
                 @if($campusVideo)
-                    <!-- Uploaded Video Player -->
-                    <div class="rounded-4 overflow-hidden shadow-sm mb-3 bg-black">
-                        <video id="lmsCampusVideoPlayer" controls playsinline preload="metadata" class="w-100 d-block" style="max-height: 380px;">
-                            <source src="{{ asset($campusVideo['path']) }}?v={{ filemtime(public_path($campusVideo['path'])) }}">
-                            Your browser does not support HTML5 video playback.
-                        </video>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                        <div class="text-start">
-                            <h6 class="fw-bold text-navy mb-0">{{ $campusVideo['title'] }}</h6>
-                            <small class="text-muted">{{ $campusVideo['description'] ?? 'Official GPI Gilgit LMS Video' }}</small>
-                        </div>
-                        <form action="{{ route('campus.video.destroy') }}" method="POST" onsubmit="return confirm('Remove current LMS video?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
-                                <i class="bi bi-trash me-1"></i> Remove Video
-                            </button>
-                        </form>
-                    </div>
+                    <!-- Full-Screen Clean Video Player -->
+                    <video id="lmsCampusVideoPlayer" controls playsinline preload="metadata" class="w-100 h-100 d-block" style="max-height: 100vh; object-fit: contain;">
+                        <source src="{{ asset($campusVideo['path']) }}?v={{ filemtime(public_path($campusVideo['path'])) }}">
+                        Your browser does not support HTML5 video playback.
+                    </video>
                 @else
                     <!-- Empty State Preview when no video uploaded yet -->
-                    <div id="videoEmptyPreview" class="position-relative rounded-4 overflow-hidden shadow-sm mb-3 bg-dark text-white text-center" style="min-height: 220px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0b1a30 0%, #172554 100%);">
-                        <div class="p-4">
-                            <div class="bg-primary text-white rounded-circle p-3 fs-2 d-inline-flex align-items-center justify-content-center shadow mb-2" style="width: 64px; height: 64px;">
-                                <i class="bi bi-cloud-arrow-up-fill"></i>
-                            </div>
-                            <h5 class="fw-bold text-white mb-1">Upload Your GPI LMS Video</h5>
-                            <p class="text-white-50 small mb-0">Select an MP4 / WebM / MOV video file below to showcase on your LMS.</p>
+                    <div id="videoEmptyPreview" class="text-white text-center p-4" style="max-width: 560px;">
+                        <div class="bg-primary text-white rounded-circle p-3 fs-2 d-inline-flex align-items-center justify-content-center shadow mb-3" style="width: 72px; height: 72px;">
+                            <i class="bi bi-cloud-arrow-up-fill"></i>
                         </div>
+                        <h4 class="fw-bold text-white mb-2" id="videoModalLabel">Upload Your GPI LMS Video</h4>
+                        <p class="text-white-50 small mb-0">Select a video file from the panel to showcase full-screen on your LMS.</p>
                     </div>
-                    <video id="videoDraftPreview" controls class="w-100 rounded-4 bg-black mb-3 d-none" style="max-height: 340px;"></video>
+                    <video id="videoDraftPreview" controls class="w-100 h-100 bg-black d-none" style="max-height: 100vh; object-fit: contain;"></video>
                 @endif
 
-                <!-- Upload / Replace Video File Form -->
-                <div class="card border rounded-4 p-3 bg-white shadow-2xs text-start">
-                    <h6 class="fw-bold text-navy mb-2">
-                        <i class="bi bi-upload text-primary me-2"></i>{{ $campusVideo ? 'Change / Upload New Video File' : 'Select Video File to Upload' }}
-                    </h6>
-                    <form action="{{ route('campus.video.upload') }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-                        <div class="mb-2">
-                            <label for="campusVideoFileInput" class="form-label small fw-semibold text-navy mb-1">Choose Video File (MP4, WebM, MOV &bull; Max 40MB) <span class="text-danger">*</span></label>
-                            <input type="file" name="video_file" id="campusVideoFileInput" class="form-control" accept="video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogg,.mov,.m4v" required>
+                <!-- Hidden Options Drawer (Toggled by 4-Dots Icon; visible initially only if no video exists yet) -->
+                <div id="videoManagePanel"
+                     class="{{ ($campusVideo && !$errors->has('video_file')) ? 'd-none' : '' }} position-fixed p-3 shadow-lg rounded-4 bg-white border"
+                     style="top: 72px; right: 20px; width: min(92vw, 460px); max-height: calc(100vh - 96px); overflow-y: auto; z-index: 30;">
+                    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                        <h6 class="fw-bold text-navy mb-0">
+                            <i class="bi bi-sliders text-primary me-2"></i>LMS Video Options
+                        </h6>
+                        @if($campusVideo)
+                            <button type="button" id="videoManageCloseBtn" class="btn-close btn-sm" aria-label="Hide options"></button>
+                        @endif
+                    </div>
+
+                    @if(session('video_success'))
+                        <div class="alert alert-success alert-dismissible fade show rounded-3 border-0 shadow-2xs mb-2 small py-2" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i> {{ session('video_success') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-6">
-                                <input type="text" name="title" class="form-control form-control-sm" value="{{ $campusVideo['title'] ?? 'GPI Gilgit LMS Overview' }}" placeholder="Video Title">
+                    @endif
+
+                    @if($errors->has('video_file'))
+                        <div class="alert alert-danger rounded-3 border-0 shadow-2xs mb-2 small py-2" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ $errors->first('video_file') }}
+                        </div>
+                    @endif
+
+                    @if($campusVideo)
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-2.5 rounded-3 bg-light border flex-wrap gap-2">
+                            <div class="text-start" style="min-width: 0;">
+                                <h6 class="fw-bold text-navy mb-0 small text-truncate">{{ $campusVideo['title'] }}</h6>
+                                <small class="text-muted d-block text-truncate">{{ $campusVideo['description'] ?? 'Official GPI Gilgit LMS Video' }}</small>
                             </div>
-                            <div class="col-md-6">
-                                <input type="text" name="description" class="form-control form-control-sm" value="{{ $campusVideo['description'] ?? '' }}" placeholder="Short description (optional)">
+                            <form action="{{ route('campus.video.destroy') }}" method="POST" onsubmit="return confirm('Remove current LMS video?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
+                                    <i class="bi bi-trash me-1"></i> Remove Video
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+
+                    <div class="text-start">
+                        <h6 class="fw-bold text-navy small mb-2">
+                            <i class="bi bi-upload text-primary me-1"></i>{{ $campusVideo ? 'Change / Upload New Video File' : 'Select Video File to Upload' }}
+                        </h6>
+                        <div id="videoUploadAlert" class="alert d-none rounded-3 small py-2 px-3 mb-2"></div>
+                        <form id="campusVideoUploadForm" action="{{ route('campus.video.upload') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <div class="mb-2">
+                                <label for="campusVideoFileInput" class="form-label small fw-semibold text-navy mb-1">Choose Video File (MP4, WebM, MOV) <span class="text-danger">*</span></label>
+                                <input type="file" name="video_file" id="campusVideoFileInput" class="form-control form-control-sm" accept="video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogg,.mov,.m4v,.mkv" required>
                             </div>
-                        </div>
-                        <div class="d-flex justify-content-end gap-2">
-                            <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
-                                <i class="bi bi-cloud-upload me-1"></i> Upload &amp; Save Video
-                            </button>
-                        </div>
-                    </form>
+                            <div class="mb-2">
+                                <input type="text" name="title" id="campusVideoTitleInput" class="form-control form-control-sm" value="{{ $campusVideo['title'] ?? 'GPI Gilgit LMS Overview' }}" placeholder="Video Title">
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" name="description" id="campusVideoDescInput" class="form-control form-control-sm" value="{{ $campusVideo['description'] ?? '' }}" placeholder="Short description (optional)">
+                            </div>
+
+                            <div id="videoUploadProgressWrap" class="mb-3 d-none">
+                                <div class="d-flex justify-content-between small fw-semibold text-navy mb-1">
+                                    <span id="videoUploadStatusText">Uploading video...</span>
+                                    <span id="videoUploadPercent">0%</span>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div id="videoUploadProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <small class="text-muted" style="font-size: 0.72rem;"><i class="bi bi-folder2-open me-1"></i><code>public/uploads/videos/</code></small>
+                                <button type="submit" id="campusVideoSaveBtn" class="btn btn-sm btn-primary rounded-pill px-4 fw-semibold">
+                                    <i class="bi bi-cloud-upload me-1"></i> Upload &amp; Save Video
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -342,9 +382,31 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const videoModalEl = document.getElementById('videoModal');
+    const optionsToggleBtn = document.getElementById('videoOptionsToggleBtn');
+    const managePanel = document.getElementById('videoManagePanel');
+    const manageCloseBtn = document.getElementById('videoManageCloseBtn');
+    const uploadForm = document.getElementById('campusVideoUploadForm');
     const fileInput = document.getElementById('campusVideoFileInput');
     const draftPreview = document.getElementById('videoDraftPreview');
     const emptyPreview = document.getElementById('videoEmptyPreview');
+    const progressWrap = document.getElementById('videoUploadProgressWrap');
+    const progressBar = document.getElementById('videoUploadProgressBar');
+    const progressPercent = document.getElementById('videoUploadPercent');
+    const statusText = document.getElementById('videoUploadStatusText');
+    const alertBox = document.getElementById('videoUploadAlert');
+    const saveBtn = document.getElementById('campusVideoSaveBtn');
+
+    if (optionsToggleBtn && managePanel) {
+        optionsToggleBtn.addEventListener('click', function () {
+            managePanel.classList.toggle('d-none');
+        });
+    }
+
+    if (manageCloseBtn && managePanel) {
+        manageCloseBtn.addEventListener('click', function () {
+            managePanel.classList.add('d-none');
+        });
+    }
 
     if (fileInput && draftPreview) {
         fileInput.addEventListener('change', function () {
@@ -357,7 +419,92 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    if (uploadForm) {
+        uploadForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const file = fileInput && fileInput.files && fileInput.files[0];
+            if (!file) {
+                if (alertBox) {
+                    alertBox.className = 'alert alert-danger rounded-3 small py-2 px-3 mb-2';
+                    alertBox.textContent = 'Please select a video file first.';
+                }
+                return;
+            }
+
+            const csrfInput = uploadForm.querySelector('input[name="_token"]');
+            const csrfToken = csrfInput ? csrfInput.value : '';
+            const title = (document.getElementById('campusVideoTitleInput')?.value || '').trim();
+            const description = (document.getElementById('campusVideoDescInput')?.value || '').trim();
+
+            if (alertBox) alertBox.className = 'alert d-none rounded-3 small py-2 px-3 mb-2';
+            if (progressWrap) progressWrap.classList.remove('d-none');
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving...';
+            }
+
+            const chunkSize = 2 * 1024 * 1024; // 2MB chunks so even large WhatsApp/HD videos never hit PHP post limits
+            const totalChunks = Math.max(1, Math.ceil(file.size / chunkSize));
+            const uploadId = 'vid_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+
+            try {
+                for (let idx = 0; idx < totalChunks; idx++) {
+                    const start = idx * chunkSize;
+                    const end = Math.min(file.size, start + chunkSize);
+                    const blob = file.slice(start, end);
+
+                    const fd = new FormData();
+                    fd.append('_token', csrfToken);
+                    fd.append('upload_id', uploadId);
+                    fd.append('chunk_index', String(idx));
+                    fd.append('total_chunks', String(totalChunks));
+                    fd.append('file_name', file.name);
+                    fd.append('title', title);
+                    fd.append('description', description);
+                    fd.append('chunk', blob, file.name + '.part');
+
+                    const resp = await fetch("{{ route('campus.video.chunk') }}", {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                        body: fd,
+                        credentials: 'same-origin'
+                    });
+
+                    let data = {};
+                    try { data = await resp.json(); } catch (_) {}
+
+                    if (!resp.ok) {
+                        throw new Error(data.message || ('Upload failed (HTTP ' + resp.status + ')'));
+                    }
+
+                    const pct = Math.round(((idx + 1) / totalChunks) * 100);
+                    if (progressBar) progressBar.style.width = pct + '%';
+                    if (progressPercent) progressPercent.textContent = pct + '%';
+                    if (statusText) statusText.textContent = (idx + 1 < totalChunks) ? 'Uploading video...' : 'Saving to LMS...';
+                }
+
+                window.location.reload();
+            } catch (err) {
+                if (alertBox) {
+                    alertBox.className = 'alert alert-danger rounded-3 small py-2 px-3 mb-2';
+                    alertBox.textContent = err.message || 'Video upload failed. Please try again.';
+                }
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<i class="bi bi-cloud-upload me-1"></i> Upload & Save Video';
+                }
+            }
+        });
+    }
+
     if (videoModalEl) {
+        videoModalEl.addEventListener('show.bs.modal', function () {
+            const player = document.getElementById('lmsCampusVideoPlayer');
+            if (player && managePanel) {
+                managePanel.classList.add('d-none');
+            }
+        });
+
         videoModalEl.addEventListener('hidden.bs.modal', function () {
             const player = document.getElementById('lmsCampusVideoPlayer');
             if (player) player.pause();
@@ -1065,7 +1212,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                         <td><span class="badge bg-primary text-white fw-bold">CIT-314</span></td>
                                         <td class="fw-semibold text-navy">Web Development with PHP &amp; Laravel</td>
                                         <td>CIT &bull; 3rd Year</td>
-                                        <td>Chand Safi &bull; Batool Zahra</td>
+                                        <td>Chand Safi &bull; Batool Zehra</td>
                                         <td>5 Periods / Week</td>
                                         <td>Software Center &bull; Lab 1</td>
                                     </tr>

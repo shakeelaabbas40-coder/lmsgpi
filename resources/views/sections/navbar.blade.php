@@ -114,29 +114,45 @@
     (function () {
         if (window.__gpiThemeBound) return;
         window.__gpiThemeBound = true;
-        document.addEventListener('DOMContentLoaded', function () {
-            const btn = document.getElementById('themeToggleBtn');
-            const icon = document.getElementById('themeIcon');
-            const html = document.documentElement;
-            const apply = function (theme) {
-                html.setAttribute('data-bs-theme', theme);
-                localStorage.setItem('gpi-theme', theme);
-                if (icon) {
-                    if (theme === 'dark') {
-                        icon.classList.remove('bi-sun', 'text-secondary');
-                        icon.classList.add('bi-moon-stars-fill', 'text-warning');
-                    } else {
-                        icon.classList.remove('bi-moon-stars-fill', 'text-warning');
-                        icon.classList.add('bi-sun', 'text-secondary');
-                    }
+
+        var applyGpiTheme = function (theme) {
+            var html = document.documentElement;
+            html.setAttribute('data-bs-theme', theme);
+            try { localStorage.setItem('gpi-theme', theme); } catch (e) {}
+
+            var icon = document.getElementById('themeIcon');
+            var btn = document.getElementById('themeToggleBtn');
+            if (icon) {
+                if (theme === 'dark') {
+                    icon.classList.remove('bi-sun', 'text-secondary');
+                    icon.classList.add('bi-moon-stars-fill', 'text-warning');
+                } else {
+                    icon.classList.remove('bi-moon-stars-fill', 'text-warning');
+                    icon.classList.add('bi-sun', 'text-secondary');
                 }
-            };
-            apply(localStorage.getItem('gpi-theme') || 'light');
-            if (btn) {
-                btn.addEventListener('click', function () {
-                    apply(html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark');
-                });
             }
+            if (btn) {
+                btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            }
+        };
+
+        var getSavedTheme = function () {
+            try { return localStorage.getItem('gpi-theme') || 'light'; } catch (e) { return 'light'; }
+        };
+
+        var syncTheme = function () {
+            applyGpiTheme(getSavedTheme());
+        };
+
+        syncTheme();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', syncTheme);
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('#themeToggleBtn')) return;
+            var current = document.documentElement.getAttribute('data-bs-theme') || getSavedTheme();
+            applyGpiTheme(current === 'dark' ? 'light' : 'dark');
         });
     })();
 </script>

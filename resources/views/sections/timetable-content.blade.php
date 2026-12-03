@@ -86,7 +86,7 @@
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
                                     <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Tasnia</span></td>
                                     <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
-                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
                                     <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Khanum</span></td>
                                 </tr>
@@ -95,7 +95,7 @@
                                     <td><strong class="text-primary d-block">CIT-114</strong><span class="text-secondary small">Tasnia</span></td>
                                     <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Khanum</span></td>
                                     <td><strong class="text-primary d-block">CIT-124</strong><span class="text-secondary small">Iqbal</span></td>
-                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
                                 </tr>
                                 <tr>
@@ -118,7 +118,7 @@
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
                                     <td><strong class="text-primary d-block">CIT-124</strong><span class="text-secondary small">Iqbal</span></td>
                                     <td><strong class="text-primary d-block">PHY-132</strong><span class="text-secondary small">Khanum</span></td>
-                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-103</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
@@ -161,15 +161,15 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zahra</span></td>
-                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zehra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Hassaan</span></td>
                                     <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Inzamam</span></td>
                                     <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Inzamam</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Inzamam</span></td>
                                     <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Chand Safi</span></td>
                                     <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Zamir</span></td>
@@ -177,7 +177,7 @@
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">MGM-211</strong><span class="text-secondary small">Qurban</span></td>
                                     <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Zamir</span></td>
                                     <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Hassaan</span></td>
@@ -185,7 +185,7 @@
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">MATH-233</strong><span class="text-secondary small">Zamir</span></td>
                                     <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Inzamam</span></td>
                                     <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Inzamam</span></td>
@@ -193,7 +193,7 @@
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-222</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">CIT-283</strong><span class="text-secondary small">Inzamam</span></td>
                                     <td><strong class="text-primary d-block">CIT-204</strong><span class="text-secondary small">Chand Safi</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
@@ -201,7 +201,7 @@
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-293</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Hassaan</span></td>
                                     <td><strong class="text-primary d-block">CIT-273</strong><span class="text-secondary small">Hassaan</span></td>
                                     <td><strong class="text-primary d-block">CIT-203</strong><span class="text-secondary small">Inzamam</span></td>
@@ -248,7 +248,7 @@
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
                                     <td><strong class="text-primary d-block">CIT-372</strong><span class="text-secondary small">Chand Safi</span></td>
                                     <td><strong class="text-primary d-block">CIT-312</strong><span class="text-secondary small">Hassaan</span></td>
-                                    <td><strong class="text-primary d-block">CIT-381</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-381</strong><span class="text-secondary small">Batool Zehra</span></td>
                                     <td><strong class="text-primary d-block">CIT-372</strong><span class="text-secondary small">Chand Safi</span></td>
                                     <td><strong class="text-primary d-block">CIT-313</strong><span class="text-secondary small">Inzamam</span></td>
                                 </tr>
@@ -266,7 +266,7 @@
                                     <td><strong class="text-primary d-block">CIT-314</strong><span class="text-secondary small">Chand Safi</span></td>
                                     <td><strong class="text-primary d-block">CIT-312</strong><span class="text-secondary small">Hassaan</span></td>
                                     <td><strong class="text-primary d-block">CIT-343</strong><span class="text-secondary small">Hadi</span></td>
-                                    <td><strong class="text-primary d-block">CIT-381</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-primary d-block">CIT-381</strong><span class="text-secondary small">Batool Zehra</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
@@ -618,7 +618,7 @@
                                     <td><strong class="text-success d-block">CIVIL-124</strong><span class="text-secondary small">Mujahid Ali</span></td>
                                     <td><strong class="text-success d-block">CIVIL-103</strong><span class="text-secondary small">Jamil Hussain</span></td>
                                     <td><strong class="text-success d-block">ENG-112</strong><span class="text-secondary small">Khurram</span></td>
-                                    <td><strong class="text-success d-block">COMP-121</strong><span class="text-secondary small">Batool Zahra</span></td>
+                                    <td><strong class="text-success d-block">COMP-121</strong><span class="text-secondary small">Batool Zehra</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
@@ -812,7 +812,7 @@
     {{-- =========================================================
          4. GENERAL TEACHERS & APPLIED SCIENCES DEPARTMENT
          Teachers: Khanum, Riaz, Arifa Riaz, Zamir,
-                   Iqbal, Khurram, Saqlain, Batool Zahra
+                   Iqbal, Khurram, Saqlain, Batool Zehra
          ========================================================= --}}
     <div class="tab-pane fade" id="tt-gen-pane" role="tabpanel">
         <!-- Sub-Nav: Teacher & Schedule Switcher -->
@@ -847,7 +847,7 @@
                     <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-saqlain-tab" data-bs-toggle="pill" data-bs-target="#gen-saqlain" type="button">Saqlain</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-batool-tab" data-bs-toggle="pill" data-bs-target="#gen-batool" type="button">Batool Zahra</button>
+                    <button class="nav-link rounded-pill px-3 py-1 small fw-semibold" id="gen-batool-tab" data-bs-toggle="pill" data-bs-target="#gen-batool" type="button">Batool Zehra</button>
                 </li>
             </ul>
         </div>
@@ -877,7 +877,7 @@
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
                                     <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Arifa Riaz</span></td>
                                     <td><strong class="text-indigo d-block">ENG-112 / CIT-235</strong><span class="text-secondary small">Khurram / Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-103 / CIT-244 / PHY-122</strong><span class="text-secondary small">Batool Zahra / Arifa Riaz / Saqlain</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-103 / CIT-244 / PHY-122</strong><span class="text-secondary small">Batool Zehra / Arifa Riaz / Saqlain</span></td>
                                     <td><strong class="text-indigo d-block">CH-132</strong><span class="text-secondary small">Zamir</span></td>
                                     <td><strong class="text-indigo d-block">PHY-132 / MGT-211</strong><span class="text-secondary small">Khanum / Khurram</span></td>
                                 </tr>
@@ -886,7 +886,7 @@
                                     <td><strong class="text-indigo d-block">CIT-334</strong><span class="text-secondary small">Arifa Riaz</span></td>
                                     <td><strong class="text-indigo d-block">PHY-132 / CIT-235</strong><span class="text-secondary small">Khanum / Riaz</span></td>
                                     <td><strong class="text-indigo d-block">CIT-124 / CIT-244 / PHY-122</strong><span class="text-secondary small">Iqbal / Arifa Riaz / Saqlain</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-103 / GEN-301</strong><span class="text-secondary small">Batool Zahra / Riaz</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-103 / GEN-301</strong><span class="text-secondary small">Batool Zehra / Riaz</span></td>
                                     <td><strong class="text-indigo d-block">ENG-112 / MGT-211</strong><span class="text-secondary small">Khurram</span></td>
                                 </tr>
                                 <tr>
@@ -909,7 +909,7 @@
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
                                     <td><strong class="text-indigo d-block">CIT-124 / CIT-334</strong><span class="text-secondary small">Iqbal / Arifa Riaz</span></td>
                                     <td><strong class="text-indigo d-block">PHY-132 / CIT-235</strong><span class="text-secondary small">Khanum / Riaz</span></td>
-                                    <td><strong class="text-indigo d-block">CIT-103 / CIT-244 / PHY-122</strong><span class="text-secondary small">Batool Zahra / Arifa Riaz / Saqlain</span></td>
+                                    <td><strong class="text-indigo d-block">CIT-103 / CIT-244 / PHY-122</strong><span class="text-secondary small">Batool Zehra / Arifa Riaz / Saqlain</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
@@ -1319,13 +1319,13 @@
                 </div>
             </div>
 
-            <!-- 9. Batool Zahra's Personal Schedule -->
+            <!-- 9. Batool Zehra's Personal Schedule -->
             <div class="tab-pane fade" id="gen-batool" role="tabpanel">
                 <div class="card border rounded-4 shadow-xs bg-white overflow-hidden mb-3">
                     <div class="card-header bg-light border-bottom p-3 d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Batool Zahra</span>
-                            <small class="text-muted d-block">Instructor in Applied Physics &amp; Computing</small>
+                            <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Batool Zehra</span>
+                            <small class="text-muted d-block">IT Faculty (CIT) &bull; Web &amp; ICT Instructor</small>
                         </div>
                         <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-406</span>
                     </div>

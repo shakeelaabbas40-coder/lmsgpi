@@ -129,37 +129,50 @@
 
     <!-- Theme Toggle & Global Helpers -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const themeToggleBtn = document.getElementById('themeToggleBtn');
-            const themeIcon = document.getElementById('themeIcon');
-            const htmlElement = document.documentElement;
+        (function () {
+            if (window.__gpiThemeBound) return;
+            window.__gpiThemeBound = true;
 
-            const savedTheme = localStorage.getItem('gpi-theme') || 'light';
-            setTheme(savedTheme);
+            var applyGpiTheme = function (theme) {
+                var html = document.documentElement;
+                html.setAttribute('data-bs-theme', theme);
+                try { localStorage.setItem('gpi-theme', theme); } catch (e) {}
 
-            if (themeToggleBtn) {
-                themeToggleBtn.addEventListener('click', function () {
-                    const currentTheme = htmlElement.getAttribute('data-bs-theme');
-                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                    setTheme(newTheme);
-                });
-            }
-
-            function setTheme(theme) {
-                htmlElement.setAttribute('data-bs-theme', theme);
-                localStorage.setItem('gpi-theme', theme);
-
-                if (themeIcon) {
+                var icon = document.getElementById('themeIcon');
+                var btn = document.getElementById('themeToggleBtn');
+                if (icon) {
                     if (theme === 'dark') {
-                        themeIcon.classList.remove('bi-sun', 'text-secondary');
-                        themeIcon.classList.add('bi-moon-stars-fill', 'text-warning');
+                        icon.classList.remove('bi-sun', 'text-secondary');
+                        icon.classList.add('bi-moon-stars-fill', 'text-warning');
                     } else {
-                        themeIcon.classList.remove('bi-moon-stars-fill', 'text-warning');
-                        themeIcon.classList.add('bi-sun', 'text-secondary');
+                        icon.classList.remove('bi-moon-stars-fill', 'text-warning');
+                        icon.classList.add('bi-sun', 'text-secondary');
                     }
                 }
+                if (btn) {
+                    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+                }
+            };
+
+            var getSavedTheme = function () {
+                try { return localStorage.getItem('gpi-theme') || 'light'; } catch (e) { return 'light'; }
+            };
+
+            var syncTheme = function () {
+                applyGpiTheme(getSavedTheme());
+            };
+
+            syncTheme();
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', syncTheme);
             }
-        });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('#themeToggleBtn')) return;
+                var current = document.documentElement.getAttribute('data-bs-theme') || getSavedTheme();
+                applyGpiTheme(current === 'dark' ? 'light' : 'dark');
+            });
+        })();
 
         // Toggle Password Visibility
         function togglePassword(inputId, btn) {

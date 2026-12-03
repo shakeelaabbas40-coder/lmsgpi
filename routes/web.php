@@ -14,6 +14,7 @@ Route::get('/', function () {
 
 // Campus / LMS Hero Video Upload & Management
 Route::post('/campus-video', [CampusVideoController::class, 'upload'])->name('campus.video.upload');
+Route::post('/campus-video/chunk', [CampusVideoController::class, 'uploadChunk'])->name('campus.video.chunk');
 Route::delete('/campus-video', [CampusVideoController::class, 'destroy'])->name('campus.video.destroy');
 
 // =========================================================

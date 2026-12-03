@@ -26,8 +26,9 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     @endif
 
+    <script>(function(){document.documentElement.setAttribute('data-bs-theme',localStorage.getItem('gpi-theme')||'light');})();</script>
     <!-- GPI LMS Custom Theme Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/gpi.css') }}?v={{ filemtime(public_path('css/gpi.css')) }}">
 
     <style>
         .faculty-hero-section {
@@ -393,42 +394,44 @@
                         </div>
                     </div>
 
-                    <!-- 2. Batool Zahra -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="cit" data-name="Batool Zahra" data-subject="CIT-103 CIT-222 CIT-293 CIT-381 Web Development Computing Physics">
+                    <!-- 2. Batool Zehra -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="cit" data-name="Batool Zehra" data-subject="CIT-103 CIT-222 CIT-293 CIT-314 CIT-381 Software Engineering Web Development E-Commerce Digital Marketing ICT MS Office Databases QA Testing">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-cit">
                                     BZ
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Batool Zahra</h5>
-                                    <small class="text-secondary d-block">Instructor in Computing &amp; Physics</small>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Batool Zehra</h5>
+                                    <small class="text-secondary d-block">IT Faculty (CIT) &bull; Web &amp; ICT Instructor</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-primary me-1"></i> <strong>Qualification:</strong> M.Sc Applied Physics / BS CS</div>
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-primary me-1"></i> <strong>Qualification:</strong> BS Software Engineering (KIU, CGPA 3.68)</div>
+                                <div class="text-muted mb-1"><i class="bi bi-cpu text-primary me-1"></i> <strong>Specialization:</strong> Web Dev, E-Commerce &amp; ICT</div>
+                                <div class="text-muted mb-1"><i class="bi bi-briefcase text-primary me-1"></i> <strong>Experience:</strong> IT Faculty GPI (Oct 2024–Present) &bull; Web &amp; E-Commerce</div>
                                 <div class="text-muted mb-1"><i class="bi bi-person-badge text-primary me-1"></i> <strong>Employee ID:</strong> GPI-CIT-104</div>
                                 <div class="text-muted"><i class="bi bi-geo-alt text-primary me-1"></i> <strong>Office:</strong> Software Center &amp; Room 3</div>
                             </div>
                             <div class="mb-3">
                                 <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">CIT-103: Computing</span>
+                                    <span class="badge-subject">CIT-103: Computing &amp; ICT</span>
                                     <span class="badge-subject">CIT-222 / CIT-293</span>
-                                    <span class="badge-subject">CIT-381</span>
+                                    <span class="badge-subject">CIT-314 / CIT-381</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Batool Zahra"
+                                        data-name="Batool Zehra"
                                         data-dept="Computer Information Technology (CIT)"
-                                        data-role="Instructor in Computing &amp; Web Technologies"
-                                        data-qual="M.Sc Applied Physics / BS CS"
+                                        data-role="IT Faculty (CIT) • Web Development & ICT Instructor"
+                                        data-qual="BS Software Engineering (KIU, 2019–2023, CGPA 3.68) • F.Sc Pre-Engineering (The Learning Academy Danyore, 2016–2018, 76%)"
                                         data-emp="GPI-CIT-104"
-                                        data-email="batool@gpi.edu.pk"
+                                        data-email="batoolzehra1322@gmail.com"
                                         data-office="Software Center &amp; Room 3"
-                                        data-subjects="CIT-103 (1st Year), CIT-222 &amp; CIT-293 (2nd Year), CIT-381 (3rd Year)"
+                                        data-subjects="CIT-103 (Computing &amp; ICT, 1st Year), CIT-222 &amp; CIT-293 (2nd Year), CIT-314 &amp; CIT-381 (3rd Year), Software Applications, Coding &amp; Databases"
                                         data-schedule="Computer-1st, 2nd &amp; 3rd Year (Mon-Sat)"
                                         data-initials="BZ"
                                         data-color="avatar-cit">

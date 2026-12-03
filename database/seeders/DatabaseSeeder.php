@@ -165,12 +165,12 @@ class DatabaseSeeder extends Seeder
         );
 
         $teacherUserBatool = User::updateOrCreate(
-            ['email' => 'batool@gpi.edu.pk'],
+            ['email' => 'batoolzehra1322@gmail.com'],
             [
-                'name' => 'Batool Zahra',
+                'name' => 'Batool Zehra',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
-                'phone' => '0345-4455663',
+                'phone' => '0316-48990342',
                 'status' => 'active',
             ]
         );
@@ -179,8 +179,16 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $citDept->id,
                 'employee_id' => 'GPI-CIT-104',
-                'designation' => 'Instructor in Computing & Physics',
-                'qualification' => 'M.Sc Applied Physics / BS CS',
+                'designation' => 'IT Faculty (CIT) • Web & ICT Instructor',
+                'qualification' => 'BS Software Engineering (KIU, 2019–2023, CGPA 3.68) • F.Sc Pre-Engineering (76%)',
+                'specialization' => 'Software Engineering, Web Development, E-Commerce & ICT',
+                'experience' => 'IT Faculty (Contractual), GPI Gilgit (Oct 2024–Present) • E-Commerce Assistant (2023) • Junior Web Developer, KIU (2022) • Primary School Teacher, The City Grammar School (2016–2017)',
+                'office' => 'Software Center & Room 3',
+                'bio' => 'Highly motivated Software Engineering graduate (KIU, CGPA 3.68) and IT Faculty instructor at GPI Gilgit-Baltistan with strong skills in programming, web development, Software Applications, ICT, MS Office, databases, and e-commerce platform management. Languages: Urdu (Fluent), Brushaski (Native), English (Basic).',
+                'skills' => 'Web Development, E-Commerce, Digital Marketing, Programming, Software Applications & ICT, MS Office, Databases, Payment Gateway Integration, Inventory & Sales Analysis, Software Testing / QA (British Council)',
+                'projects' => '1. DAE-IT Lectures & Practical Labs (Software Applications, ICT, MS Office, Coding & Databases) at GPI Gilgit | 2. E-Commerce Platform Setup, Product Listing & Payment Gateway Integration (2023) | 3. Web Development Projects at KIU (2022)',
+                'subjects_text' => 'CIT-103 (Computing & ICT), CIT-222 & CIT-293 (2nd Year), CIT-314 & CIT-381 (Web Dev & Apps), Software Applications, Coding & Databases',
+                'schedule_text' => 'Computer-1st, 2nd & 3rd Year (Mon-Sat)',
             ]
         );
 

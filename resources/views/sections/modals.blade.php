@@ -1121,21 +1121,21 @@ document.addEventListener('DOMContentLoaded', function () {
                                 </div>
                             </div>
 
-                            <!-- Teacher 4: Hassan Dar -->
+                            <!-- Teacher 4: Hassaan Ahmed -->
                             <div class="col-md-6 col-lg-4">
                                 <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
-                                        <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
-                                            HD
+                                        <div class="rounded-circle overflow-hidden border border-2 border-warning bg-white" style="width: 48px; height: 48px;">
+                                            <img src="{{ asset('images/faculty/hassaan_avatar.jpg') }}?v=1" alt="Hassaan Ahmed" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
                                         </div>
                                         <div>
-                                            <h6 class="fw-bold text-navy mb-0">Hassan Dar</h6>
-                                            <small class="text-muted">B.Sc Electrical Engg</small>
+                                            <h6 class="fw-bold text-navy mb-0">Hassaan Ahmed</h6>
+                                            <small class="text-muted">Electrical Technology</small>
                                         </div>
                                     </div>
-                                    <p class="text-secondary small mb-2">Senior Instructor / HOD Electrical (ET-316, ET-324 PLC)</p>
+                                    <p class="text-secondary small mb-2">Instructor (Principles of Electrical Engg, DLD Electrical, DLD CIT, IoT)</p>
                                     <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center small text-muted">
-                                        <span><i class="bi bi-person-badge text-warning"></i> GPI-ET-201</span>
+                                        <span><i class="bi bi-person-badge text-warning"></i> GPI-ET-2</span>
                                         <a href="{{ route('faculty') }}" class="text-primary fw-semibold text-decoration-none">Profile <i class="bi bi-chevron-right"></i></a>
                                     </div>
                                 </div>
@@ -1236,7 +1236,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                         <td><span class="badge bg-warning text-dark fw-bold">ET-115</span></td>
                                         <td class="fw-semibold text-navy">Principles of Electrical Engineering</td>
                                         <td>Electrical &bull; 1st Year</td>
-                                        <td>Hassan Dar &bull; Adnan</td>
+                                        <td>Hassaan Ahmed &bull; Adnan</td>
                                         <td>6 Periods / Week</td>
                                         <td>Electrical Workshop Hall 1</td>
                                     </tr>

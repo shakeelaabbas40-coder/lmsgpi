@@ -213,11 +213,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Electrical Technology Teachers (ONLY 5: Hassan Dar, Adnan, Hadi, Iqbal, Saqlain)
+        // Electrical Technology Teachers (ONLY 5: Hassaan Ahmed, Adnan, Hadi, Iqbal, Saqlain)
         $teacherUser2 = User::updateOrCreate(
-            ['email' => 'hasan.dar@gpi.edu.pk'],
+            ['email' => 'hassaan.et@gpi.edu.pk'],
             [
-                'name' => 'Hassan Dar',
+                'name' => 'Hassaan Ahmed',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0346-7654321',
@@ -228,9 +228,16 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $teacherUser2->id],
             [
                 'department_id' => $etDept->id,
-                'employee_id' => 'GPI-ET-201',
-                'designation' => 'Senior Instructor / Head of Electrical',
-                'qualification' => 'B.Sc Electrical Engineering',
+                'employee_id' => 'GPI-ET-2',
+                'designation' => 'Instructor in Electrical Technology',
+                'qualification' => 'Electrical Technology',
+                'specialization' => 'Electrical Engineering, Digital Logic Design (DLD) & IoT',
+                'office' => 'Electrical Block & DLD / IoT Lab',
+                'bio' => 'Electrical Technology Instructor at GPI Gilgit teaching Principles of Electrical Engineering, Digital Logic Design (DLD) for Electrical & CIT, and Internet of Things (IoT).',
+                'skills' => 'Principles of Electrical Engineering, Digital Logic Design (DLD), Internet of Things (IoT), Electrical Circuits & Embedded Systems',
+                'subjects_text' => 'Principles of Electrical Engineering, DLD (Electrical), DLD (CIT), IoT (Internet of Things)',
+                'schedule_text' => 'Electrical & CIT Classes (Mon–Sat)',
+                'photo_path' => 'images/faculty/hassaan.jpg',
             ]
         );
 

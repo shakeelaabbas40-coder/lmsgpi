@@ -96,6 +96,14 @@
                                     <a class="dropdown-item py-2" href="{{ url('/home') }}">
                                         <i class="bi bi-speedometer2 me-2 text-primary"></i> {{ __('Dashboard') }}
                                     </a>
+                                    @if(Auth::user()->isAdmin())
+                                        <a class="dropdown-item py-2 fw-semibold text-primary" href="{{ route('admin.panel') }}">
+                                            <i class="bi bi-shield-lock-fill me-2"></i> Admin Panel
+                                        </a>
+                                        <a class="dropdown-item py-2" href="{{ route('admin.departments.index') }}">
+                                            <i class="bi bi-building-gear me-2 text-warning"></i> Dept Reports
+                                        </a>
+                                    @endif
                                     <hr class="dropdown-divider">
                                     <a class="dropdown-item py-2 text-danger" href="{{ route('logout') }}"
                                        onclick="event.preventDefault();

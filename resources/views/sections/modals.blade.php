@@ -535,34 +535,33 @@ document.addEventListener('DOMContentLoaded', function () {
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
+                @php
+                    try {
+                        $liveNotices = \App\Models\Notice::orderByDesc('is_pinned')->latest('published_date')->take(6)->get();
+                    } catch (\Throwable $e) {
+                        $liveNotices = collect();
+                    }
+                @endphp
                 <div class="d-flex flex-column gap-3">
-                    <div class="p-4 rounded-4 bg-light border-start border-primary border-4 shadow-2xs">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-primary text-white rounded-pill px-3 py-1">Important</span>
-                            <span class="text-muted small">Nov 20, 2026</span>
+                    @forelse($liveNotices as $ln)
+                        <div class="p-4 rounded-4 bg-light border-start border-primary border-4 shadow-2xs">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-primary text-white rounded-pill px-3 py-1">{{ ucfirst($ln->target_audience ?? 'All') }}</span>
+                                <span class="text-muted small">{{ $ln->published_date ? $ln->published_date->format('M d, Y') : 'Recent' }}</span>
+                            </div>
+                            <h5 class="fw-bold text-navy mb-1">{{ $ln->title }}</h5>
+                            <p class="text-secondary small mb-0">{{ $ln->content }}</p>
                         </div>
-                        <h5 class="fw-bold text-navy mb-1">DAE Mid-Term Examination 2026 Date Sheet Released</h5>
-                        <p class="text-secondary small mb-2">Examinations for CIT, Electrical, and Civil technology classes will commence from 15th December 2026. All students must ensure their attendance is above 75%.</p>
-                        <a href="#datesheet" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#dateSheetModal">View Date Sheet &rarr;</a>
-                    </div>
-
-                    <div class="p-4 rounded-4 bg-light border-start border-warning border-4 shadow-2xs">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-warning text-dark rounded-pill px-3 py-1">Faculty Circular</span>
-                            <span class="text-muted small">Nov 18, 2026</span>
+                    @empty
+                        <div class="p-4 rounded-4 bg-light border-start border-primary border-4 shadow-2xs">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-primary text-white rounded-pill px-3 py-1">Important</span>
+                                <span class="text-muted small">GPI Gilgit</span>
+                            </div>
+                            <h5 class="fw-bold text-navy mb-1">Official College Notice Board</h5>
+                            <p class="text-secondary small mb-0">No active circulars published yet. Admins and Faculty can publish notices directly from the LMS dashboard.</p>
                         </div>
-                        <h5 class="fw-bold text-navy mb-1">CIT 3rd Year Final Year Project Prototype Submission</h5>
-                        <p class="text-secondary small mb-0">Project Supervisor Chand Safi and Co-Supervisor Inzamam will conduct project reviews on Wednesday in Lab 1.</p>
-                    </div>
-
-                    <div class="p-4 rounded-4 bg-light border-start border-success border-4 shadow-2xs">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-success text-white rounded-pill px-3 py-1">Portal Update</span>
-                            <span class="text-muted small">Nov 15, 2026</span>
-                        </div>
-                        <h5 class="fw-bold text-navy mb-1">Parent Portal Digital Monitoring Live</h5>
-                        <p class="text-secondary small mb-0">Parents can now log in securely through the Parent Portal card on the homepage to inspect daily attendance rates and exam marks.</p>
-                    </div>
+                    @endforelse
                 </div>
             </div>
             <div class="modal-footer border-0 bg-light p-3">

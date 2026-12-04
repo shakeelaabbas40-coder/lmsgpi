@@ -67,7 +67,7 @@
                                 <div class="mb-4">
                                     <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1-5 fw-semibold mb-2">Student & Faculty Portal</span>
                                     <h2 class="fw-bold text-navy mb-1">Sign In</h2>
-                                    <p class="text-secondary small">Enter your academic email and password to continue.</p>
+                                    <p class="text-secondary small">Enter your Student Reg No, Username, or Email and password to continue.</p>
                                 </div>
 
                                 <form method="POST" action="{{ route('login') }}">
@@ -76,12 +76,13 @@
                                     <!-- Email Address Field -->
                                     <div class="mb-3">
                                         <label for="email" class="form-label text-navy fw-semibold small mb-1">
-                                            {{ __('Email Address') }} <span class="text-danger">*</span>
+                                            {{ __('Reg No / Username / Email') }} <span class="text-danger">*</span>
                                         </label>
                                         <div class="input-group auth-input-group">
-                                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                                            <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="name@gpi.edu.pk">
+                                            <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                                            <input id="email" type="text" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="username" autofocus placeholder="2023-gpi-IT0001, admin, or email">
                                         </div>
+                                        <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Students can log in directly with their Registration No (e.g. <code>2023-gpi-IT0001</code>, <code>2023-gpi-CV0001</code>).</small>
                                         @error('email')
                                             <span class="d-block text-danger small mt-1" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -141,19 +142,6 @@
                                         </div>
                                     @endif
 
-                                    <!-- Quick Role Login Credentials (For Evaluation & Testing) -->
-                                    <div class="mt-4 p-3 rounded-3 bg-light border">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <small class="fw-bold text-navy text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.5px;">Quick Test Logins</small>
-                                            <span class="badge bg-secondary-subtle text-secondary small" style="font-size: 0.7rem;">Password: password</span>
-                                        </div>
-                                        <div class="d-flex flex-wrap gap-1">
-                                            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-2 py-0-5 small" onclick="fillLogin('admin@gpi.edu.pk', 'password')">Admin</button>
-                                            <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-2 py-0-5 small" onclick="fillLogin('chand.safi@gpi.edu.pk', 'password')">Teacher</button>
-                                            <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-2 py-0-5 small" onclick="fillLogin('shakeela@gpi.edu.pk', 'password')">Student (Shakeela)</button>
-                                            <button type="button" class="btn btn-outline-warning btn-sm rounded-pill px-2 py-0-5 small text-dark" onclick="fillLogin('parent@gpi.edu.pk', 'password')">Parent</button>
-                                        </div>
-                                    </div>
                                 </form>
                             </div>
                         </div>
@@ -164,10 +152,4 @@
     </div>
 </div>
 
-<script>
-    function fillLogin(email, password) {
-        document.getElementById('email').value = email;
-        document.getElementById('password').value = password;
-    }
-</script>
 @endsection

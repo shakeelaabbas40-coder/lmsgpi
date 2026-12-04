@@ -33,4 +33,21 @@ class Mark extends Model
     {
         return $this->belongsTo(Subject::class);
     }
+
+    /**
+     * Compute standard DAE letter grade from obtained and total marks.
+     */
+    public static function calculateGrade(float $obtained, float $total): string
+    {
+        $pct = $total > 0 ? ($obtained / $total) * 100 : 0;
+
+        return match (true) {
+            $pct >= 85 => 'A+',
+            $pct >= 75 => 'A',
+            $pct >= 65 => 'B',
+            $pct >= 55 => 'C',
+            $pct >= 40 => 'D',
+            default => 'F',
+        };
+    }
 }

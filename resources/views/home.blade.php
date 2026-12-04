@@ -4,11 +4,28 @@
 <div class="py-4 py-lg-5 bg-light-subtle flex-grow-1">
     <div class="container-xl">
 
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-xs mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-xs mb-4" role="alert">
+                <ul class="mb-0 small">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
         {{-- =========================================================
-             1. STUDENT PORTAL (e.g. Shakeela - Roll No: 03, CIT 3rd Year)
+             1. STUDENT PORTAL (100% Dynamic)
              ========================================================= --}}
         @if (Auth::user()->isStudent())
-            <!-- Student Header Banner -->
             <div class="card border-0 rounded-4 shadow-sm overflow-hidden mb-4 bg-navy text-white position-relative">
                 <div class="card-body p-4 p-md-5 position-relative z-1">
                     <div class="row align-items-center g-3">
@@ -18,23 +35,29 @@
                                     <i class="bi bi-mortarboard-fill"></i>
                                 </div>
                                 <div>
-                                    <span class="badge bg-primary rounded-pill px-3 py-1 small fw-semibold mb-1">Student Portal &bull; DAE Third Year</span>
+                                    <span class="badge bg-primary rounded-pill px-3 py-1 small fw-semibold mb-1">
+                                        Student Portal &bull; {{ $student->year ?? 'DAE Student' }}
+                                    </span>
                                     <h2 class="fw-bold mb-0 text-white">{{ Auth::user()->name }}</h2>
-                                    <small class="text-white-50">Registration No: <strong>{{ $student->registration_number ?? 'GPI-CIT-2024-003' }}</strong></small>
+                                    <small class="text-white-50">Registration No: <strong>{{ $student->registration_number ?? 'Not Assigned' }}</strong></small>
                                 </div>
                             </div>
                             <div class="d-flex flex-wrap gap-2 gap-md-4 text-white-50 small">
-                                <div><i class="bi bi-person-badge text-primary me-1"></i> Roll No: <strong class="text-white">{{ $student->roll_number ?? '03' }}</strong></div>
-                                <div><i class="bi bi-building text-primary me-1"></i> Department: <strong class="text-white">{{ $student->department->name ?? 'Computer Information Technology (CIT)' }}</strong></div>
-                                <div><i class="bi bi-calendar3 text-primary me-1"></i> Session: <strong class="text-white">{{ $student->session ?? '2024-2026' }}</strong></div>
+                                <div><i class="bi bi-person-badge text-primary me-1"></i> Roll No: <strong class="text-white">{{ $student->roll_number ?? 'N/A' }}</strong></div>
+                                <div><i class="bi bi-building text-primary me-1"></i> Department: <strong class="text-white">{{ $student->department->name ?? 'Unassigned' }}</strong></div>
+                                <div><i class="bi bi-calendar3 text-primary me-1"></i> Session: <strong class="text-white">{{ $student->session ?? date('Y') }}</strong></div>
                             </div>
                         </div>
                         <div class="col-md-4 text-md-end">
-                            <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center d-inline-block mb-2">
-                                <small class="text-white-50 d-block mb-1">Project Supervisor</small>
-                                <strong class="text-white d-block">Chand Safi</strong>
-                                <small class="text-primary-light">Co-Supervisor: Inzamam</small>
-                            </div>
+                            @if($primaryMentor)
+                                <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center d-inline-block mb-2">
+                                    <small class="text-white-50 d-block mb-1">Department Faculty Mentor</small>
+                                    <strong class="text-white d-block">{{ $primaryMentor->user?->name }}</strong>
+                                    @if($secondaryMentor)
+                                        <small class="text-primary-light">Co-Mentor: {{ $secondaryMentor->user?->name }}</small>
+                                    @endif
+                                </div>
+                            @endif
                             @if($student && $student->department)
                                 <div>
                                     <a href="{{ route('departments.year', [$student->department->code, \Illuminate\Support\Str::slug($student->year)]) }}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold shadow-sm">
@@ -61,7 +84,7 @@
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link rounded-pill px-4 py-2 fw-semibold" id="student-assignments-tab" data-bs-toggle="pill" data-bs-target="#student-assignments" type="button" role="tab">
-                        <i class="bi bi-clipboard-check-fill me-1-5"></i> Assignments (3)
+                        <i class="bi bi-clipboard-check-fill me-1-5"></i> Assignments ({{ $assignments->count() }})
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -81,11 +104,9 @@
                 </li>
             </ul>
 
-            <!-- Tab Content -->
             <div class="tab-content" id="studentTabsContent">
                 <!-- TAB 1: OVERVIEW -->
                 <div class="tab-pane fade show active" id="student-overview" role="tabpanel">
-                    <!-- Key Metric Cards -->
                     <div class="row g-3 g-lg-4 mb-4">
                         <div class="col-6 col-lg-3">
                             <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
@@ -122,8 +143,8 @@
                                         <i class="bi bi-trophy-fill"></i>
                                     </div>
                                     <div>
-                                        <h3 class="fw-bold text-navy mb-0 lh-1">A+</h3>
-                                        <small class="text-secondary fw-medium">Term Standing</small>
+                                        <h3 class="fw-bold text-navy mb-0 lh-1">{{ $termStanding }}</h3>
+                                        <small class="text-secondary fw-medium">Term Standing {{ $marksPct > 0 ? "({$marksPct}%)" : '' }}</small>
                                     </div>
                                 </div>
                             </div>
@@ -144,16 +165,15 @@
                         </div>
                     </div>
 
-                    <!-- Subjects Summary & Mid-Term Score Overview -->
                     <div class="row g-4 mb-4">
                         <div class="col-lg-7">
                             <div class="card border rounded-4 shadow-xs bg-white p-4 h-100">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h5 class="fw-bold text-navy mb-0">DAE Third Year Subjects</h5>
+                                    <h5 class="fw-bold text-navy mb-0">DAE {{ $student->year ?? '' }} Subjects</h5>
                                     <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('student-courses-tab').click()">View Details</button>
                                 </div>
                                 <div class="list-group list-group-flush">
-                                    @foreach($subjects as $sub)
+                                    @forelse($subjects as $sub)
                                         <div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
                                             <div class="d-flex align-items-center gap-3">
                                                 <div class="badge bg-primary-subtle text-primary p-2 fs-6 rounded-3">{{ $sub->code }}</div>
@@ -164,22 +184,27 @@
                                             </div>
                                             <span class="badge bg-light text-secondary border rounded-pill px-3 py-1-5">Enrolled</span>
                                         </div>
-                                    @endforeach
+                                    @empty
+                                        <p class="text-muted small mb-0">No subjects assigned to your class yet.</p>
+                                    @endforelse
                                 </div>
                             </div>
                         </div>
 
                         <div class="col-lg-5">
+                            @php $stuAttPct = $student ? $student->attendancePercentage() : 100; @endphp
                             <div class="card border rounded-4 shadow-xs bg-white p-4 h-100">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <h5 class="fw-bold text-navy mb-0">Attendance Status</h5>
-                                    <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">Satisfactory</span>
+                                    <span class="badge {{ $stuAttPct >= 75 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }} rounded-pill px-3 py-1">
+                                        {{ $stuAttPct >= 75 ? 'Satisfactory' : 'Below 75%' }}
+                                    </span>
                                 </div>
                                 <div class="text-center py-3">
-                                    <div class="display-4 fw-bolder text-primary mb-1">{{ $student ? $student->attendancePercentage() : 100 }}%</div>
+                                    <div class="display-4 fw-bolder text-primary mb-1">{{ $stuAttPct }}%</div>
                                     <p class="text-secondary small mb-3">Attendance requirement is 75% for DAE Board Exams</p>
                                     <div class="progress rounded-pill mb-4" style="height: 10px;">
-                                        <div class="progress-bar bg-success rounded-pill" role="progressbar" style="width: {{ $student ? $student->attendancePercentage() : 100 }}%"></div>
+                                        <div class="progress-bar {{ $stuAttPct >= 75 ? 'bg-success' : 'bg-danger' }} rounded-pill" role="progressbar" style="width: {{ $stuAttPct }}%"></div>
                                     </div>
                                     <button class="btn btn-primary rounded-pill w-100 py-2 fw-semibold" onclick="document.getElementById('student-attendance-tab').click()">
                                         <i class="bi bi-calendar3 me-1"></i> View Attendance Sheet
@@ -193,16 +218,16 @@
                 <!-- TAB 2: MY COURSES -->
                 <div class="tab-pane fade" id="student-courses" role="tabpanel">
                     <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                             <div>
-                                <h5 class="fw-bold text-navy mb-1">Curriculum & Course Information</h5>
-                                <p class="text-secondary small mb-0">Department of Information Technology &bull; DAE 3rd Year (Class 2024-2026)</p>
+                                <h5 class="fw-bold text-navy mb-1">Curriculum &amp; Course Information</h5>
+                                <p class="text-secondary small mb-0">{{ $student->department->name ?? 'Technology Department' }} &bull; DAE {{ $student->year ?? '' }} ({{ $student->session ?? '' }})</p>
                             </div>
-                            <span class="badge bg-primary rounded-pill px-3 py-2">4 Enrolled Subjects</span>
+                            <span class="badge bg-primary rounded-pill px-3 py-2">{{ $subjects->count() }} Enrolled Subjects</span>
                         </div>
 
                         <div class="row g-4">
-                            @foreach($subjects as $sub)
+                            @forelse($subjects as $sub)
                                 <div class="col-md-6">
                                     <div class="card border rounded-4 p-4 h-100 shadow-xs bg-light">
                                         <div class="d-flex justify-content-between align-items-start mb-2">
@@ -210,34 +235,45 @@
                                             <span class="badge bg-white text-secondary border rounded-pill">{{ $sub->credit_hours }} Cr. Hrs</span>
                                         </div>
                                         <h5 class="fw-bold text-navy mb-2">{{ $sub->name }}</h5>
-                                        <p class="text-secondary small mb-3">{{ $sub->description }}</p>
+                                        <p class="text-secondary small mb-2">{{ $sub->description ?: 'Core DAE technical curriculum subject.' }}</p>
+                                        <p class="small text-muted mb-3">
+                                            <i class="bi bi-person-workspace text-primary me-1"></i>
+                                            <strong>Instructor:</strong> {{ $sub->teachers->map(fn($t) => $t->user?->name)->filter()->implode(', ') ?: 'Assigned Faculty' }}
+                                        </p>
 
                                         <div class="border-top pt-3 mt-auto d-flex justify-content-between align-items-center">
                                             <small class="text-muted">
                                                 <i class="bi bi-file-earmark-text me-1"></i> Marks: {{ $sub->theory_marks }} Th + {{ $sub->practical_marks }} Pr
                                             </small>
-                                            <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="alert('Course syllabus downloaded successfully.');">
-                                                <i class="bi bi-download me-1"></i> Syllabus
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-primary rounded-pill px-3 view-syllabus-btn"
+                                                    data-code="{{ $sub->code }}"
+                                                    data-name="{{ $sub->name }}"
+                                                    data-desc="{{ $sub->description ?: 'Detailed DAE board syllabus covers theoretical foundations and hands-on laboratory practicals.' }}"
+                                                    data-credits="{{ $sub->credit_hours }}"
+                                                    data-marks="Theory: {{ $sub->theory_marks }} | Practical: {{ $sub->practical_marks }}"
+                                                    data-teachers="{{ $sub->teachers->map(fn($t) => $t->user?->name)->filter()->implode(', ') ?: 'Department Faculty' }}">
+                                                <i class="bi bi-journal-text me-1"></i> Course Outline
                                             </button>
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach
+                            @empty
+                                <div class="col-12"><p class="text-muted small mb-0">No courses found for your current department and year.</p></div>
+                            @endforelse
                         </div>
                     </div>
                 </div>
 
-                <!-- TAB: ASSIGNMENTS (Task Submissions, Deadlines & Grades) -->
+                <!-- TAB 3: ASSIGNMENTS (100% Real DB + File Upload Submission) -->
                 <div class="tab-pane fade" id="student-assignments" role="tabpanel">
                     <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                             <div>
                                 <h5 class="fw-bold text-navy mb-1">Academic Assignments &amp; Project Tasks</h5>
-                                <p class="text-secondary small mb-0">DAE Session 2024-2026 &bull; Department of Information Technology</p>
+                                <p class="text-secondary small mb-0">{{ $student->department->name ?? '' }} &bull; {{ $student->year ?? '' }} ({{ $student->session ?? '' }})</p>
                             </div>
-                            <button class="btn btn-primary rounded-pill px-3 py-2 btn-sm fw-semibold shadow-xs" onclick="alert('Assignment Submission Portal: Choose your assignment row below to upload your file.')">
-                                <i class="bi bi-cloud-arrow-up-fill me-1"></i> Submit New Assignment
-                            </button>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-semibold">{{ $assignments->count() }} Active Tasks</span>
                         </div>
 
                         <div class="table-responsive">
@@ -246,7 +282,7 @@
                                     <tr>
                                         <th>Course</th>
                                         <th>Assignment Title</th>
-                                        <th>Supervisor / Faculty</th>
+                                        <th>Faculty</th>
                                         <th>Due Date</th>
                                         <th class="text-center">Marks</th>
                                         <th class="text-center">Status</th>
@@ -254,77 +290,56 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-314</span></td>
-                                        <td>
-                                            <strong class="text-navy d-block">Web Application Prototype (LMS)</strong>
-                                            <small class="text-muted">Develop responsive Blade templates &amp; student portal modules</small>
-                                        </td>
-                                        <td>Chand Safi</td>
-                                        <td class="text-danger fw-semibold"><i class="bi bi-clock me-1"></i> 30 Nov, 2026</td>
-                                        <td class="text-center fw-bold text-success">24 / 25</td>
-                                        <td class="text-center"><span class="badge bg-success rounded-pill px-3 py-1">Submitted &amp; Graded</span></td>
-                                        <td class="text-end">
-                                            <button class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="alert('Grade: A+ (24/25) | Feedback: Excellent implementation of Student Portal & modern clean UI!')">
-                                                <i class="bi bi-check2-circle me-1"></i> View Feedback
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-324</span></td>
-                                        <td>
-                                            <strong class="text-navy d-block">Database Normalization &amp; ERD</strong>
-                                            <small class="text-muted">Submit 3NF schema design &amp; student table migration</small>
-                                        </td>
-                                        <td>Inzamam</td>
-                                        <td class="text-warning-emphasis fw-semibold"><i class="bi bi-clock me-1"></i> 05 Dec, 2026</td>
-                                        <td class="text-center text-muted">-- / 20</td>
-                                        <td class="text-center"><span class="badge bg-warning text-dark rounded-pill px-3 py-1">Pending Submission</span></td>
-                                        <td class="text-end">
-                                            <button class="btn btn-sm btn-primary rounded-pill px-3" onclick="alert('Upload Solution: Attach your .sql or .pdf file for Database Normalization.')">
-                                                <i class="bi bi-upload me-1"></i> Upload File
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">CIT-334</span></td>
-                                        <td>
-                                            <strong class="text-navy d-block">Cisco Packet Tracer Subnetting</strong>
-                                            <small class="text-muted">Configure RIPv2 &amp; OSPF across 4 campus subnets</small>
-                                        </td>
-                                        <td>Hardware Lab Engr.</td>
-                                        <td class="text-secondary fw-semibold"><i class="bi bi-clock me-1"></i> 12 Dec, 2026</td>
-                                        <td class="text-center text-muted">-- / 15</td>
-                                        <td class="text-center"><span class="badge bg-info-subtle text-info rounded-pill px-3 py-1">In Progress</span></td>
-                                        <td class="text-end">
-                                            <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="alert('Network Packet Tracer template downloaded.')">
-                                                <i class="bi bi-download me-1"></i> Download .pkt
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="badge bg-primary-subtle text-primary fw-bold">Gen-311</span></td>
-                                        <td>
-                                            <strong class="text-navy d-block">Technical Report on IT Infrastructure</strong>
-                                            <small class="text-muted">Formal executive summary &amp; lab report presentation</small>
-                                        </td>
-                                        <td>General Dept</td>
-                                        <td class="text-muted"><i class="bi bi-calendar-check me-1"></i> 15 Nov, 2026</td>
-                                        <td class="text-center fw-bold text-success">18 / 20</td>
-                                        <td class="text-center"><span class="badge bg-secondary rounded-pill px-3 py-1">Completed</span></td>
-                                        <td class="text-end">
-                                            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="alert('Report verified and archived by department head.')">
-                                                <i class="bi bi-file-earmark-check me-1"></i> Archived
-                                            </button>
-                                        </td>
-                                    </tr>
+                                    @forelse($assignments as $as)
+                                        @php $sub = $as->submissions->first(); @endphp
+                                        <tr>
+                                            <td><span class="badge bg-primary-subtle text-primary fw-bold">{{ $as->subject->code ?? 'SUB' }}</span></td>
+                                            <td>
+                                                <strong class="text-navy d-block">{{ $as->title }}</strong>
+                                                @if($as->description)
+                                                    <small class="text-muted">{{ $as->description }}</small>
+                                                @endif
+                                                @if($sub && $sub->feedback)
+                                                    <small class="d-block text-success mt-1"><i class="bi bi-chat-left-quote me-1"></i>{{ $sub->feedback }}</small>
+                                                @endif
+                                            </td>
+                                            <td>{{ $as->teacher?->user?->name ?? 'Faculty' }}</td>
+                                            <td class="fw-semibold"><i class="bi bi-clock me-1 text-primary"></i> {{ $as->due_date ? $as->due_date->format('d M, Y') : 'TBA' }}</td>
+                                            <td class="text-center fw-bold {{ $sub && $sub->obtained_marks !== null ? 'text-success' : 'text-muted' }}">
+                                                {{ $sub && $sub->obtained_marks !== null ? $sub->obtained_marks : '--' }} / {{ $as->total_marks }}
+                                            </td>
+                                            <td class="text-center">
+                                                @if($sub && $sub->status === 'graded')
+                                                    <span class="badge bg-success rounded-pill px-3 py-1">Graded</span>
+                                                @elseif($sub)
+                                                    <span class="badge bg-info text-dark rounded-pill px-3 py-1">Submitted</span>
+                                                @else
+                                                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1">Pending Submission</span>
+                                                @endif
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button"
+                                                        class="btn btn-sm {{ $sub ? 'btn-outline-primary' : 'btn-primary' }} rounded-pill px-3 open-submit-modal-btn"
+                                                        data-action="{{ route('dashboard.assignments.submit', $as->id) }}"
+                                                        data-title="{{ $as->title }}"
+                                                        data-subject="{{ $as->subject->code ?? '' }} - {{ $as->subject->name ?? '' }}"
+                                                        data-notes="{{ $sub?->submission_notes ?? '' }}">
+                                                    <i class="bi bi-upload me-1"></i> {{ $sub ? 'Update' : 'Submit' }}
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="7" class="text-center py-4 text-muted">No assignments have been published for your class yet.</td>
+                                        </tr>
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- TAB 3: ATTENDANCE -->
+                <!-- TAB 4: ATTENDANCE -->
                 <div class="tab-pane fade" id="student-attendance" role="tabpanel">
                     <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
@@ -378,13 +393,13 @@
                     </div>
                 </div>
 
-                <!-- TAB 4: RESULTS -->
+                <!-- TAB 5: RESULTS -->
                 <div class="tab-pane fade" id="student-results" role="tabpanel">
                     <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                             <div>
-                                <h5 class="fw-bold text-navy mb-1">DAE Mid-Term Examination 2026 Results</h5>
-                                <p class="text-secondary small mb-0">Government Polytechnic Institute, Gilgit &bull; Official Transcript</p>
+                                <h5 class="fw-bold text-navy mb-1">Examination Results &amp; Transcript</h5>
+                                <p class="text-secondary small mb-0">Government Polytechnic Institute, Gilgit &bull; Official Record</p>
                             </div>
                             <button class="btn btn-outline-primary rounded-pill px-3 btn-sm" onclick="window.print()">
                                 <i class="bi bi-printer me-1"></i> Print Result Card
@@ -410,7 +425,7 @@
                                         @php
                                             $totMax += $m->total_marks;
                                             $totObt += $m->obtained_marks;
-                                            $pct = round(($m->obtained_marks / $m->total_marks) * 100, 1);
+                                            $pct = $m->total_marks > 0 ? round(($m->obtained_marks / $m->total_marks) * 100, 1) : 0;
                                         @endphp
                                         <tr>
                                             <td><span class="badge bg-primary-subtle text-primary fw-bold">{{ $m->subject->code }}</span></td>
@@ -423,17 +438,17 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="7" class="text-center py-4 text-muted">No examination results available.</td>
+                                            <td colspan="7" class="text-center py-4 text-muted">No examination results available yet.</td>
                                         </tr>
                                     @endforelse
-                                    @if($marks->count() > 0)
+                                    @if($marks->count() > 0 && $totMax > 0)
                                         <tr class="table-light fw-bold">
                                             <td colspan="2" class="text-end text-navy">Total Aggregate:</td>
                                             <td class="text-center">{{ (int)$totMax }}</td>
                                             <td class="text-center text-primary">{{ $totObt }}</td>
-                                            <td class="text-center">{{ round(($totObt / $totMax) * 100, 1) }}%</td>
-                                            <td class="text-center"><span class="badge bg-primary rounded-pill px-3">Pass (A+)</span></td>
-                                            <td>Qualified</td>
+                                            <td class="text-center">{{ $marksPct }}%</td>
+                                            <td class="text-center"><span class="badge bg-primary rounded-pill px-3">{{ $termStanding }}</span></td>
+                                            <td>{{ $marksPct >= 40 ? 'Qualified' : 'Reappear' }}</td>
                                         </tr>
                                     @endif
                                 </tbody>
@@ -442,12 +457,12 @@
                     </div>
                 </div>
 
-                <!-- TAB 5: NOTICES -->
+                <!-- TAB 6: NOTICES -->
                 <div class="tab-pane fade" id="student-notices" role="tabpanel">
                     <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
-                        <h5 class="fw-bold text-navy mb-3">Academic Notices & Announcements</h5>
+                        <h5 class="fw-bold text-navy mb-3">Academic Notices &amp; Announcements</h5>
                         <div class="d-flex flex-column gap-3">
-                            @foreach($notices as $n)
+                            @forelse($notices as $n)
                                 <div class="p-4 rounded-4 bg-light border-start border-primary border-4 shadow-2xs">
                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                         <h6 class="fw-bold text-navy mb-0 fs-6">{{ $n->title }}</h6>
@@ -455,29 +470,30 @@
                                     </div>
                                     <p class="text-secondary small mb-0">{{ $n->content }}</p>
                                 </div>
-                            @endforeach
+                            @empty
+                                <p class="text-muted small mb-0">No active notices right now.</p>
+                            @endforelse
                         </div>
                     </div>
                 </div>
             </div>
 
         {{-- =========================================================
-             2. TEACHER PORTAL (Chand Safi / Inzamam)
+             2. TEACHER PORTAL (100% Dynamic Actions)
              ========================================================= --}}
         @elseif (Auth::user()->isTeacher())
-            <!-- Teacher Header Banner -->
             <div class="card border-0 rounded-4 shadow-sm overflow-hidden mb-4 bg-primary text-white position-relative">
                 <div class="card-body p-4 p-md-5 position-relative z-1">
                     <div class="row align-items-center g-3">
                         <div class="col-md-8">
-                            <span class="badge bg-white text-primary rounded-pill px-3 py-1 small fw-semibold mb-2">Teacher & Project Supervisor Portal</span>
+                            <span class="badge bg-white text-primary rounded-pill px-3 py-1 small fw-semibold mb-2">Teacher &amp; Supervisor Portal</span>
                             <h2 class="fw-bold mb-1 text-white">{{ Auth::user()->name }}</h2>
                             <p class="text-white-50 mb-0">
-                                {{ $teacher->designation ?? 'Senior Instructor' }} &bull; {{ $teacher->department->name ?? 'Department of Information Technology' }}
+                                {{ $teacher->designation ?? 'Faculty Instructor' }} &bull; {{ $teacher->department->name ?? 'GPI Gilgit' }}
                             </p>
                         </div>
                         <div class="col-md-4 text-md-end">
-                            <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-2">Employee ID: {{ $teacher->employee_id ?? 'GPI-T-101' }}</span>
+                            <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-2">Employee ID: {{ $teacher->employee_id ?? 'GPI-FAC' }}</span>
                         </div>
                     </div>
                 </div>
@@ -489,7 +505,7 @@
                     <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
                         <h5 class="fw-bold text-navy mb-3">Assigned Diploma Subjects</h5>
                         <div class="row g-3">
-                            @forelse($assignedSubjects as $sub)
+                            @forelse($actionSubjects as $sub)
                                 <div class="col-md-6">
                                     <div class="p-3 border rounded-3 bg-light">
                                         <div class="d-flex justify-content-between align-items-center mb-1">
@@ -498,24 +514,86 @@
                                         </div>
                                         <h6 class="fw-bold text-navy mb-1">{{ $sub->name }}</h6>
                                         <small class="text-secondary d-block mb-3">DAE {{ $sub->year }}</small>
-                                        <div class="d-flex gap-2">
-                                            <button class="btn btn-sm btn-outline-primary rounded-pill" onclick="alert('Opening attendance sheet for ' + '{{ $sub->name }}')">
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill teacher-quick-att" data-subject-id="{{ $sub->id }}">
                                                 <i class="bi bi-calendar-check me-1"></i> Attendance
                                             </button>
-                                            <button class="btn btn-sm btn-outline-success rounded-pill" onclick="alert('Opening marks entry for ' + '{{ $sub->name }}')">
+                                            <button type="button" class="btn btn-sm btn-outline-success rounded-pill teacher-quick-mark" data-subject-id="{{ $sub->id }}">
                                                 <i class="bi bi-award me-1"></i> Enter Marks
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill teacher-quick-assign" data-subject-id="{{ $sub->id }}">
+                                                <i class="bi bi-clipboard-plus me-1"></i> Assignment
                                             </button>
                                         </div>
                                     </div>
                                 </div>
                             @empty
-                                <p class="text-muted small">No subjects currently assigned.</p>
+                                <p class="text-muted small mb-0">No subjects currently assigned.</p>
                             @endforelse
                         </div>
                     </div>
 
-                    <!-- Recent Attendance Marked by Teacher -->
-                    <div class="card border rounded-4 shadow-xs bg-white p-4">
+                    <!-- Assignments & Student Submissions -->
+                    <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <h5 class="fw-bold text-navy mb-0">Published Assignments &amp; Student Submissions</h5>
+                            <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#teacherAssignmentModal">
+                                <i class="bi bi-plus-circle me-1"></i> New Assignment
+                            </button>
+                        </div>
+                        @forelse($teacherAssignments as $ta)
+                            <div class="p-3 border rounded-3 bg-light mb-3">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                    <div>
+                                        <span class="badge bg-primary-subtle text-primary me-1">{{ $ta->subject?->code }}</span>
+                                        <strong class="text-navy">{{ $ta->title }}</strong>
+                                    </div>
+                                    <small class="text-muted">Due: {{ $ta->due_date?->format('M d, Y') }} &bull; {{ $ta->total_marks }} Marks</small>
+                                </div>
+                                @if($ta->submissions->isNotEmpty())
+                                    <div class="table-responsive mt-2">
+                                        <table class="table table-sm align-middle mb-0 small bg-white rounded">
+                                            <thead>
+                                                <tr>
+                                                    <th>Student</th>
+                                                    <th>Submission</th>
+                                                    <th>Grade / Feedback</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach($ta->submissions as $sub)
+                                                    <tr>
+                                                        <td class="fw-semibold">{{ $sub->student?->user?->name }}</td>
+                                                        <td>
+                                                            @if($sub->file_path)
+                                                                <a href="{{ asset($sub->file_path) }}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-2 py-0">View File</a>
+                                                            @endif
+                                                            <small class="text-muted">{{ $sub->submission_notes }}</small>
+                                                        </td>
+                                                        <td>
+                                                            <form action="{{ route('dashboard.submissions.grade', $sub->id) }}" method="POST" class="d-flex gap-1">
+                                                                @csrf
+                                                                <input type="number" name="obtained_marks" step="0.5" max="{{ $ta->total_marks }}" class="form-control form-control-sm" style="width: 70px;" value="{{ $sub->obtained_marks }}" placeholder="Marks" required>
+                                                                <input type="text" name="feedback" class="form-control form-control-sm" value="{{ $sub->feedback }}" placeholder="Feedback">
+                                                                <button type="submit" class="btn btn-sm btn-success rounded-pill px-2">Grade</button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                @else
+                                    <small class="text-muted fst-italic">No student submissions received yet.</small>
+                                @endif
+                            </div>
+                        @empty
+                            <p class="text-muted small mb-0">No assignments published yet.</p>
+                        @endforelse
+                    </div>
+
+                    <!-- Recent Attendance & Recent Marks -->
+                    <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
                         <h5 class="fw-bold text-navy mb-3">Recent Class Attendance Records</h5>
                         <div class="table-responsive">
                             <table class="table table-sm align-middle mb-0">
@@ -552,20 +630,51 @@
                             </table>
                         </div>
                     </div>
+
+                    <div class="card border rounded-4 shadow-xs bg-white p-4">
+                        <h5 class="fw-bold text-navy mb-3">Recent Recorded Examination Marks</h5>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Subject</th>
+                                        <th>Marks</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($recentMarks as $rm)
+                                        <tr>
+                                            <td class="fw-semibold text-navy">{{ $rm->student?->user?->name }}</td>
+                                            <td>{{ $rm->subject?->code }}</td>
+                                            <td>{{ $rm->obtained_marks }} / {{ (int)$rm->total_marks }}</td>
+                                            <td><span class="badge bg-success rounded-pill px-2">{{ $rm->grade }}</span></td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="4" class="text-center py-3 text-muted">No marks recorded yet.</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="col-lg-4">
-                    <!-- Faculty Quick Actions -->
+                    <!-- Real Faculty Quick Actions -->
                     <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
-                        <h5 class="fw-bold text-navy mb-3">Supervisor Actions</h5>
+                        <h5 class="fw-bold text-navy mb-3">Faculty Live Actions</h5>
                         <div class="d-flex flex-column gap-2">
-                            <button class="btn btn-outline-primary py-2-5 text-start rounded-3" onclick="alert('Attendance Sheet opened.')">
+                            <button type="button" class="btn btn-outline-primary py-2-5 text-start rounded-3" data-bs-toggle="modal" data-bs-target="#teacherAttendanceModal">
                                 <i class="bi bi-calendar-check-fill text-primary me-2"></i> Mark Daily Attendance
                             </button>
-                            <button class="btn btn-outline-success py-2-5 text-start rounded-3" onclick="alert('Exam Grading Sheet opened.')">
+                            <button type="button" class="btn btn-outline-success py-2-5 text-start rounded-3" data-bs-toggle="modal" data-bs-target="#teacherMarksModal">
                                 <i class="bi bi-file-earmark-bar-graph-fill text-success me-2"></i> Record Examination Marks
                             </button>
-                            <button class="btn btn-outline-secondary py-2-5 text-start rounded-3" onclick="alert('Notice Composer opened.')">
+                            <button type="button" class="btn btn-outline-info py-2-5 text-start rounded-3" data-bs-toggle="modal" data-bs-target="#teacherAssignmentModal">
+                                <i class="bi bi-clipboard-plus-fill text-info me-2"></i> Publish New Assignment
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary py-2-5 text-start rounded-3" data-bs-toggle="modal" data-bs-target="#teacherNoticeModal">
                                 <i class="bi bi-megaphone-fill text-secondary me-2"></i> Post Student Notice
                             </button>
                         </div>
@@ -605,43 +714,23 @@
                             </div>
                             <div class="mb-2">
                                 <label class="form-label small fw-semibold mb-1">Specialization</label>
-                                <input type="text" name="specialization" class="form-control form-control-sm" value="{{ $teacher->specialization }}" placeholder="e.g. AI & Data Science">
+                                <input type="text" name="specialization" class="form-control form-control-sm" value="{{ $teacher->specialization }}">
                             </div>
                             <div class="mb-2">
                                 <label class="form-label small fw-semibold mb-1">Experience</label>
-                                <input type="text" name="experience" class="form-control form-control-sm" value="{{ $teacher->experience }}" placeholder="e.g. 15 years teaching">
+                                <input type="text" name="experience" class="form-control form-control-sm" value="{{ $teacher->experience }}">
                             </div>
                             <div class="mb-2">
                                 <label class="form-label small fw-semibold mb-1">Office / Room</label>
                                 <input type="text" name="office" class="form-control form-control-sm" value="{{ $teacher->office }}">
                             </div>
                             <div class="mb-2">
-                                <label class="form-label small fw-semibold mb-1"><i class="bi bi-linkedin text-primary me-1"></i>LinkedIn URL</label>
-                                <input type="url" name="linkedin_url" class="form-control form-control-sm" value="{{ $teacher->linkedin_url }}" placeholder="https://www.linkedin.com/in/...">
-                            </div>
-                            <div class="mb-2">
-                                <label class="form-label small fw-semibold mb-1"><i class="bi bi-github me-1"></i>GitHub URL</label>
-                                <input type="url" name="github_url" class="form-control form-control-sm" value="{{ $teacher->github_url }}" placeholder="https://github.com/...">
-                            </div>
-                            <div class="mb-2">
                                 <label class="form-label small fw-semibold mb-1">Bio / Objective</label>
                                 <textarea name="bio" rows="2" class="form-control form-control-sm">{{ $teacher->bio }}</textarea>
                             </div>
                             <div class="mb-2">
-                                <label class="form-label small fw-semibold mb-1">Skills (Comma-separated)</label>
+                                <label class="form-label small fw-semibold mb-1">Skills</label>
                                 <input type="text" name="skills" class="form-control form-control-sm" value="{{ $teacher->skills }}">
-                            </div>
-                            <div class="mb-2">
-                                <label class="form-label small fw-semibold mb-1">Projects (Separate with | )</label>
-                                <textarea name="projects" rows="2" class="form-control form-control-sm">{{ $teacher->projects }}</textarea>
-                            </div>
-                            <div class="mb-2">
-                                <label class="form-label small fw-semibold mb-1">Subjects</label>
-                                <input type="text" name="subjects_text" class="form-control form-control-sm" value="{{ $teacher->subjects_text }}" placeholder="e.g. CIT-204, CIT-314">
-                            </div>
-                            <div class="mb-2">
-                                <label class="form-label small fw-semibold mb-1">Weekly Schedule</label>
-                                <input type="text" name="schedule_text" class="form-control form-control-sm" value="{{ $teacher->schedule_text }}" placeholder="e.g. Mon-Sat (Periods 1-3)">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label small fw-semibold mb-1">Profile Photo</label>
@@ -687,7 +776,7 @@
                             @csrf
                             <input type="hidden" name="teacher_id" value="{{ $teacher->id }}">
                             <div class="mb-2">
-                                <input type="text" name="title" class="form-control form-control-sm" placeholder="Certification Title (e.g. CCNA)" required>
+                                <input type="text" name="title" class="form-control form-control-sm" placeholder="Certification Title" required>
                             </div>
                             <div class="row g-2 mb-2">
                                 <div class="col-8">
@@ -709,37 +798,50 @@
 
                     <!-- Enrolled Students in Department -->
                     <div class="card border rounded-4 shadow-xs bg-white p-4">
-                        <h5 class="fw-bold text-navy mb-3">Supervised Students</h5>
+                        <h5 class="fw-bold text-navy mb-3">Department Students ({{ $studentsInDept->count() }})</h5>
                         <div class="list-group list-group-flush">
-                            @foreach($studentsInDept as $st)
+                            @forelse($studentsInDept as $st)
                                 <div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
                                     <div>
-                                        <strong class="text-navy d-block">{{ $st->user->name }}</strong>
-                                        <small class="text-muted">Roll No: {{ $st->roll_number }} &bull; DAE 3rd Year</small>
+                                        <strong class="text-navy d-block">{{ $st->user?->name }}</strong>
+                                        <small class="text-muted">Roll No: {{ $st->roll_number }} &bull; {{ $st->year }}</small>
                                     </div>
                                     <span class="badge bg-success-subtle text-success">{{ $st->attendancePercentage() }}%</span>
                                 </div>
-                            @endforeach
+                            @empty
+                                <p class="text-muted small mb-0">No students enrolled in this department yet.</p>
+                            @endforelse
                         </div>
                     </div>
                 </div>
             </div>
 
         {{-- =========================================================
-             3. PARENT PORTAL
+             3. PARENT PORTAL (100% Dynamic Multi-Child Support)
              ========================================================= --}}
         @elseif (Auth::user()->isParent())
             <div class="card border-0 rounded-4 shadow-sm overflow-hidden mb-4 bg-navy text-white position-relative">
-                <div class="card-body p-4 p-md-5 position-relative z-1">
-                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1 small fw-semibold mb-2">Parent Portal &bull; Academic Progress Monitor</span>
-                    <h2 class="fw-bold mb-1 text-white">Welcome, {{ Auth::user()->name }}</h2>
-                    <p class="text-white-50 mb-0">Securely monitoring linked child's attendance, marks, and college announcements.</p>
+                <div class="card-body p-4 p-md-5 position-relative z-1 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div>
+                        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 small fw-semibold mb-2">Parent Portal &bull; Academic Progress Monitor</span>
+                        <h2 class="fw-bold mb-1 text-white">Welcome, {{ Auth::user()->name }}</h2>
+                        <p class="text-white-50 mb-0">Live attendance, examination results, assignments, and official institute announcements.</p>
+                    </div>
+                    @if($children->count() > 1)
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach($children as $c)
+                                <a href="{{ route('home', ['child_id' => $c->id]) }}"
+                                   class="btn btn-sm {{ $child && $child->id === $c->id ? 'btn-warning text-dark fw-bold' : 'btn-outline-light' }} rounded-pill px-3">
+                                    {{ $c->user?->name }}
+                                </a>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </div>
 
             @if($child)
                 <div class="row g-4 mb-4">
-                    <!-- Child Profile -->
                     <div class="col-lg-4">
                         <div class="card border rounded-4 shadow-xs bg-white p-4 h-100">
                             <div class="d-flex align-items-center gap-3 mb-3">
@@ -747,14 +849,14 @@
                                     <i class="bi bi-person-fill"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold text-navy mb-0">{{ $child->user->name }}</h5>
+                                    <h5 class="fw-bold text-navy mb-0">{{ $child->user?->name }}</h5>
                                     <span class="badge bg-primary-subtle text-primary">Roll No: {{ $child->roll_number }}</span>
                                 </div>
                             </div>
 
                             <ul class="list-unstyled small d-flex flex-column gap-2 text-secondary border-top pt-3 mb-3">
                                 <li><strong>Institute:</strong> Govt Polytechnic Institute, Gilgit</li>
-                                <li><strong>Department:</strong> {{ $child->department->name }}</li>
+                                <li><strong>Department:</strong> {{ $child->department?->name }}</li>
                                 <li><strong>Class / Year:</strong> {{ $child->year }} (Session {{ $child->session }})</li>
                                 <li><strong>Registration No:</strong> {{ $child->registration_number }}</li>
                             </ul>
@@ -771,15 +873,14 @@
                         </div>
                     </div>
 
-                    <!-- Child Examination Results Card -->
                     <div class="col-lg-8">
-                        <div class="card border rounded-4 shadow-xs bg-white p-4 h-100">
+                        <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold text-navy mb-0">Examination Performance & Marks</h5>
-                                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">Mid-Term Exam 2026</span>
+                                <h5 class="fw-bold text-navy mb-0">Examination Performance &amp; Marks</h5>
+                                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">Official Record</span>
                             </div>
                             <div class="table-responsive">
-                                <table class="table table-hover align-middle mb-0">
+                                <table class="table table-hover align-middle mb-0 small">
                                     <thead class="table-light">
                                         <tr>
                                             <th>Subject</th>
@@ -792,41 +893,83 @@
                                     <tbody>
                                         @forelse($childMarks as $m)
                                             <tr>
-                                                <td class="fw-semibold text-navy">{{ $m->subject->name }}</td>
+                                                <td class="fw-semibold text-navy">{{ $m->subject?->name }}</td>
                                                 <td class="text-center">{{ (int)$m->total_marks }}</td>
                                                 <td class="text-center fw-bold text-primary">{{ $m->obtained_marks }}</td>
                                                 <td class="text-center"><span class="badge bg-success rounded-pill px-2-5">{{ $m->grade }}</span></td>
                                                 <td class="small text-muted">{{ $m->remarks }}</td>
                                             </tr>
                                         @empty
-                                            <tr><td colspan="5" class="text-center py-3 text-muted">No examination records.</td></tr>
+                                            <tr><td colspan="5" class="text-center py-3 text-muted">No examination records yet.</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>
                             </div>
                         </div>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card border rounded-4 shadow-xs bg-white p-4 h-100">
+                                    <h6 class="fw-bold text-navy mb-3"><i class="bi bi-calendar-check text-success me-2"></i>Recent Attendance</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm align-middle mb-0 small">
+                                            <tbody>
+                                                @forelse($childAttendances->take(6) as $ca)
+                                                    <tr>
+                                                        <td>{{ $ca->date?->format('M d') }}</td>
+                                                        <td>{{ $ca->subject?->code }}</td>
+                                                        <td class="text-end">
+                                                            <span class="badge {{ $ca->status === 'present' ? 'bg-success' : ($ca->status === 'leave' ? 'bg-warning text-dark' : 'bg-danger') }} rounded-pill">{{ ucfirst($ca->status) }}</span>
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr><td class="text-muted">No attendance records yet.</td></tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border rounded-4 shadow-xs bg-white p-4 h-100">
+                                    <h6 class="fw-bold text-navy mb-3"><i class="bi bi-clipboard-check text-primary me-2"></i>Assignments Progress</h6>
+                                    @forelse($childAssignments->take(5) as $cas)
+                                        @php $csub = $cas->submissions->first(); @endphp
+                                        <div class="d-flex justify-content-between align-items-center py-1 border-bottom small">
+                                            <span class="text-navy fw-medium">{{ $cas->title }}</span>
+                                            <span class="badge {{ $csub ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-dark' }} rounded-pill">
+                                                {{ $csub ? ($csub->status === 'graded' ? "{$csub->obtained_marks}/{$cas->total_marks}" : 'Submitted') : 'Pending' }}
+                                            </span>
+                                        </div>
+                                    @empty
+                                        <p class="text-muted small mb-0">No assignments yet.</p>
+                                    @endforelse
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            @else
+                <div class="alert alert-info rounded-4 border-0 shadow-xs">No student profile is currently linked to this parent account. Please ask Admin to link your student in the Admin Panel.</div>
             @endif
 
         {{-- =========================================================
-             4. ADMIN PORTAL
+             4. ADMIN PORTAL (/home Summary + Direct Link to /admin)
              ========================================================= --}}
         @else
-            <!-- Admin Top Welcome -->
             <div class="card border-0 rounded-4 shadow-sm overflow-hidden mb-4 bg-navy text-white position-relative">
                 <div class="card-body p-4 p-md-5 position-relative z-1 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
                     <div>
-                        <span class="badge bg-primary rounded-pill px-3 py-1-5 fw-semibold mb-2">Administrator Portal</span>
+                        <span class="badge bg-warning text-dark rounded-pill px-3 py-1-5 fw-bold mb-2">Administrator Portal</span>
                         <h2 class="fw-bold mb-1">Government Polytechnic Institute, Gilgit</h2>
-                        <p class="text-white-50 mb-0">Centralized Academic, Student, Faculty &amp; Department Administration</p>
+                        <p class="text-white-50 mb-0">Centralized Academic, User, Student, Faculty &amp; Department Control Center</p>
                     </div>
                     <div class="d-flex flex-wrap gap-2">
-                        <a href="{{ route('admin.departments.index') }}" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
-                            <i class="bi bi-building-gear me-1"></i> Manage Departments &amp; Reports
+                        <a href="{{ route('admin.panel') }}" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
+                            <i class="bi bi-shield-lock-fill me-1"></i> Open Full Admin Panel
                         </a>
-                        <a href="{{ route('departments.index') }}" class="btn btn-outline-light rounded-pill px-3 py-2 fw-semibold">
-                            <i class="bi bi-grid-fill me-1"></i> Browse Departments
+                        <a href="{{ route('admin.departments.index') }}" class="btn btn-outline-light rounded-pill px-3 py-2 fw-semibold">
+                            <i class="bi bi-building-gear me-1"></i> Dept Reports
                         </a>
                     </div>
                 </div>
@@ -835,66 +978,90 @@
             <!-- Stats Overview Cards -->
             <div class="row g-3 g-lg-4 mb-4">
                 <div class="col-6 col-lg-3">
-                    <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="bg-primary-subtle text-primary rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
-                                <i class="bi bi-people-fill"></i>
-                            </div>
-                            <div>
-                                <h3 class="fw-bold text-navy mb-0 lh-1">{{ $stats['students_count'] ?? 0 }}</h3>
-                                <small class="text-secondary fw-medium">Total Students</small>
+                    <a href="{{ route('admin.panel', ['tab' => 'students']) }}" class="text-decoration-none">
+                        <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary-subtle text-primary rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                                <div>
+                                    <h3 class="fw-bold text-navy mb-0 lh-1">{{ $stats['students_count'] ?? 0 }}</h3>
+                                    <small class="text-secondary fw-medium">Total Students</small>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="bg-success-subtle text-success rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
-                                <i class="bi bi-person-badge-fill"></i>
-                            </div>
-                            <div>
-                                <h3 class="fw-bold text-navy mb-0 lh-1">{{ $stats['teachers_count'] ?? 0 }}</h3>
-                                <small class="text-secondary fw-medium">Faculty Members</small>
+                    <a href="{{ route('admin.panel', ['tab' => 'teachers']) }}" class="text-decoration-none">
+                        <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-success-subtle text-success rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                                    <i class="bi bi-person-badge-fill"></i>
+                                </div>
+                                <div>
+                                    <h3 class="fw-bold text-navy mb-0 lh-1">{{ $stats['teachers_count'] ?? 0 }}</h3>
+                                    <small class="text-secondary fw-medium">Faculty Members</small>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="bg-warning-subtle text-warning rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
-                                <i class="bi bi-building-fill"></i>
-                            </div>
-                            <div>
-                                <h3 class="fw-bold text-navy mb-0 lh-1">{{ $stats['departments_count'] ?? 0 }}</h3>
-                                <small class="text-secondary fw-medium">Departments</small>
+                    <a href="{{ route('admin.panel', ['tab' => 'academics']) }}" class="text-decoration-none">
+                        <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-warning-subtle text-warning rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                                    <i class="bi bi-building-fill"></i>
+                                </div>
+                                <div>
+                                    <h3 class="fw-bold text-navy mb-0 lh-1">{{ $stats['departments_count'] ?? 0 }}</h3>
+                                    <small class="text-secondary fw-medium">Departments</small>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="bg-info-subtle text-info rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
-                                <i class="bi bi-journal-bookmark-fill"></i>
-                            </div>
-                            <div>
-                                <h3 class="fw-bold text-navy mb-0 lh-1">{{ $stats['subjects_count'] ?? 0 }}</h3>
-                                <small class="text-secondary fw-medium">Courses / Subjects</small>
+                    <a href="{{ route('admin.panel', ['tab' => 'users']) }}" class="text-decoration-none">
+                        <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-info-subtle text-info rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                                    <i class="bi bi-person-check-fill"></i>
+                                </div>
+                                <div>
+                                    <h3 class="fw-bold text-navy mb-0 lh-1">{{ $stats['users_count'] ?? 0 }}</h3>
+                                    <small class="text-secondary fw-medium">Active Users</small>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Admin Module Links -->
+            <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
+                <h5 class="fw-bold text-navy mb-3"><i class="bi bi-sliders text-primary me-2"></i>Quick Admin Modules</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('admin.panel', ['tab' => 'users']) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="bi bi-person-plus me-1"></i> Manage Users</a>
+                    <a href="{{ route('admin.panel', ['tab' => 'students']) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="bi bi-mortarboard me-1"></i> Manage Students</a>
+                    <a href="{{ route('admin.panel', ['tab' => 'teachers']) }}" class="btn btn-sm btn-outline-success rounded-pill px-3"><i class="bi bi-person-workspace me-1"></i> Manage Teachers</a>
+                    <a href="{{ route('admin.panel', ['tab' => 'academics']) }}" class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3"><i class="bi bi-book me-1"></i> Depts &amp; Subjects</a>
+                    <a href="{{ route('admin.panel', ['tab' => 'exams']) }}" class="btn btn-sm btn-outline-info text-dark rounded-pill px-3"><i class="bi bi-award me-1"></i> Exams &amp; Marks</a>
+                    <a href="{{ route('admin.panel', ['tab' => 'attendance']) }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3"><i class="bi bi-calendar-check me-1"></i> Attendance</a>
+                    <a href="{{ route('admin.panel', ['tab' => 'assignments']) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="bi bi-clipboard-check me-1"></i> Assignments ({{ $stats['assignments_count'] ?? 0 }})</a>
+                    <a href="{{ route('admin.panel', ['tab' => 'schedule']) }}" class="btn btn-sm btn-outline-danger rounded-pill px-3"><i class="bi bi-megaphone me-1"></i> Timetable &amp; Notices</a>
                 </div>
             </div>
 
             <!-- Departments Table -->
             <div class="card border rounded-4 shadow-xs bg-white mb-4">
-                <div class="card-header bg-white border-0 pt-4 px-4 pb-2">
-                    <h5 class="fw-bold text-navy mb-0">Institute 3-Year DAE Programs</h5>
+                <div class="card-header bg-white border-0 pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold text-navy mb-0">Institute Technologies &amp; Programs</h5>
+                    <a href="{{ route('admin.panel', ['tab' => 'academics']) }}" class="btn btn-sm btn-primary rounded-pill px-3">Edit Programs</a>
                 </div>
                 <div class="card-body px-4">
                     <div class="table-responsive">
@@ -906,7 +1073,7 @@
                                     <th>Enrolled Students</th>
                                     <th>Faculty</th>
                                     <th>Subjects</th>
-                                    <th>Duration</th>
+                                    <th>Explore</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -956,9 +1123,263 @@
     </div>
 </div>
 
+{{-- ==================== STUDENT MODALS ==================== --}}
+@if(Auth::user()->isStudent())
+<div class="modal fade" id="courseOutlineModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 bg-navy text-white">
+                <div>
+                    <span class="badge bg-primary mb-1" id="coCode">CODE</span>
+                    <h5 class="modal-title fw-bold" id="coName">Course Outline</h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <p class="text-secondary small mb-3" id="coDesc"></p>
+                <div class="p-3 rounded-3 bg-light small">
+                    <div class="mb-1"><strong>Credit Hours:</strong> <span id="coCredits"></span></div>
+                    <div class="mb-1"><strong>Marks Distribution:</strong> <span id="coMarks"></span></div>
+                    <div><strong>Instructor(s):</strong> <span id="coTeachers"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="submitAssignmentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 bg-navy text-white">
+                <div>
+                    <small class="text-white-50 d-block" id="saSubject"></small>
+                    <h5 class="modal-title fw-bold" id="saTitle">Submit Assignment</h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="submitAssignmentForm" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Upload Solution File (PDF, ZIP, SQL, DOCX, Image)</label>
+                        <input type="file" name="submission_file" class="form-control form-control-sm">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Submission Notes / Summary</label>
+                        <textarea name="submission_notes" id="saNotes" rows="3" class="form-control form-control-sm" placeholder="Describe your work or paste notes..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Submit Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endif
+
+{{-- ==================== TEACHER MODALS ==================== --}}
+@if(Auth::user()->isTeacher())
+<div class="modal fade" id="teacherAttendanceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 bg-navy text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-calendar-check me-2 text-warning"></i>Mark Daily Attendance</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ route('dashboard.attendance.store') }}" method="POST">
+                @csrf
+                <div class="modal-body p-4">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Subject *</label>
+                        <select name="subject_id" id="taSubjectSelect" class="form-select form-select-sm" required>
+                            @foreach($actionSubjects as $sub)
+                                <option value="{{ $sub->id }}">{{ $sub->code }} - {{ $sub->name }} ({{ $sub->year }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Student *</label>
+                        <select name="student_id" class="form-select form-select-sm" required>
+                            @foreach($studentsInDept as $st)
+                                <option value="{{ $st->id }}">{{ $st->user?->name }} (Roll {{ $st->roll_number }} - {{ $st->year }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Date *</label>
+                            <input type="date" name="date" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Status *</label>
+                            <select name="status" class="form-select form-select-sm" required>
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="leave">Leave</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Remarks</label>
+                        <input type="text" name="remarks" class="form-control form-control-sm" placeholder="Optional">
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Save Attendance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="teacherMarksModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 bg-navy text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-award me-2 text-warning"></i>Record Examination Marks</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ route('dashboard.marks.store') }}" method="POST">
+                @csrf
+                <div class="modal-body p-4">
+                    @if($exams->isNotEmpty())
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Exam</label>
+                        <select name="exam_id" class="form-select form-select-sm">
+                            @foreach($exams as $ex)
+                                <option value="{{ $ex->id }}">{{ $ex->title }} ({{ $ex->year }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @endif
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Subject *</label>
+                        <select name="subject_id" id="tmSubjectSelect" class="form-select form-select-sm" required>
+                            @foreach($actionSubjects as $sub)
+                                <option value="{{ $sub->id }}">{{ $sub->code }} - {{ $sub->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Student *</label>
+                        <select name="student_id" class="form-select form-select-sm" required>
+                            @foreach($studentsInDept as $st)
+                                <option value="{{ $st->id }}">{{ $st->user?->name }} (Roll {{ $st->roll_number }} - {{ $st->year }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Total Marks *</label>
+                            <input type="number" name="total_marks" class="form-control form-control-sm" value="100" min="1" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Obtained Marks *</label>
+                            <input type="number" name="obtained_marks" step="0.5" class="form-control form-control-sm" required>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Remarks</label>
+                        <input type="text" name="remarks" class="form-control form-control-sm" placeholder="Optional">
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold">Save Marks</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="teacherAssignmentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 bg-navy text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-clipboard-plus me-2 text-warning"></i>Publish Assignment</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ route('dashboard.assignments.store') }}" method="POST">
+                @csrf
+                <div class="modal-body p-4">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Subject *</label>
+                        <select name="subject_id" id="tasSubjectSelect" class="form-select form-select-sm" required>
+                            @foreach($actionSubjects as $sub)
+                                <option value="{{ $sub->id }}">{{ $sub->code }} - {{ $sub->name }} ({{ $sub->year }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Title *</label>
+                        <input type="text" name="title" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Instructions</label>
+                        <textarea name="description" rows="2" class="form-control form-control-sm"></textarea>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-7">
+                            <label class="form-label small fw-semibold">Due Date *</label>
+                            <input type="date" name="due_date" class="form-control form-control-sm" value="{{ date('Y-m-d', strtotime('+7 days')) }}" required>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label small fw-semibold">Total Marks *</label>
+                            <input type="number" name="total_marks" class="form-control form-control-sm" value="25" min="1" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="teacherNoticeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 bg-navy text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-megaphone me-2 text-warning"></i>Post Notice</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ route('dashboard.notices.store') }}" method="POST">
+                @csrf
+                <div class="modal-body p-4">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Audience *</label>
+                        <select name="target_audience" class="form-select form-select-sm" required>
+                            <option value="students">Students</option>
+                            <option value="parents">Parents</option>
+                            <option value="all">All</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Title *</label>
+                        <input type="text" name="title" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Message *</label>
+                        <textarea name="content" rows="3" class="form-control form-control-sm" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Post Notice</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endif
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // Automatic Tab Switcher via URL query (?tab=assignments, ?tab=attendance, etc.)
         const urlParams = new URLSearchParams(window.location.search);
         const tab = urlParams.get('tab');
         if (tab) {
@@ -980,6 +1401,62 @@
                 }
             }
         }
+
+        const coEl = document.getElementById('courseOutlineModal');
+        const coModal = coEl ? new bootstrap.Modal(coEl) : null;
+        document.querySelectorAll('.view-syllabus-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.getElementById('coCode').textContent = this.dataset.code || '';
+                document.getElementById('coName').textContent = this.dataset.name || '';
+                document.getElementById('coDesc').textContent = this.dataset.desc || '';
+                document.getElementById('coCredits').textContent = (this.dataset.credits || '') + ' Credit Hours';
+                document.getElementById('coMarks').textContent = this.dataset.marks || '';
+                document.getElementById('coTeachers').textContent = this.dataset.teachers || '';
+                coModal?.show();
+            });
+        });
+
+        const saEl = document.getElementById('submitAssignmentModal');
+        const saModal = saEl ? new bootstrap.Modal(saEl) : null;
+        document.querySelectorAll('.open-submit-modal-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.getElementById('submitAssignmentForm').action = this.dataset.action;
+                document.getElementById('saTitle').textContent = this.dataset.title || 'Submit Assignment';
+                document.getElementById('saSubject').textContent = this.dataset.subject || '';
+                document.getElementById('saNotes').value = this.dataset.notes || '';
+                saModal?.show();
+            });
+        });
+
+        const attModalEl = document.getElementById('teacherAttendanceModal');
+        const attModal = attModalEl ? new bootstrap.Modal(attModalEl) : null;
+        document.querySelectorAll('.teacher-quick-att').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const sel = document.getElementById('taSubjectSelect');
+                if (sel) sel.value = this.dataset.subjectId;
+                attModal?.show();
+            });
+        });
+
+        const markModalEl = document.getElementById('teacherMarksModal');
+        const markModal = markModalEl ? new bootstrap.Modal(markModalEl) : null;
+        document.querySelectorAll('.teacher-quick-mark').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const sel = document.getElementById('tmSubjectSelect');
+                if (sel) sel.value = this.dataset.subjectId;
+                markModal?.show();
+            });
+        });
+
+        const assignModalEl = document.getElementById('teacherAssignmentModal');
+        const assignModal = assignModalEl ? new bootstrap.Modal(assignModalEl) : null;
+        document.querySelectorAll('.teacher-quick-assign').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const sel = document.getElementById('tasSubjectSelect');
+                if (sel) sel.value = this.dataset.subjectId;
+                assignModal?.show();
+            });
+        });
     });
 </script>
 @endsection

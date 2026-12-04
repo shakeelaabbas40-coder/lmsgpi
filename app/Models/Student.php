@@ -44,6 +44,65 @@ class Student extends Model
         return $this->hasMany(Mark::class);
     }
 
+    public function submissions()
+    {
+        return $this->hasMany(AssignmentSubmission::class);
+    }
+
+    /**
+     * Map department codes to concise registration tags (e.g. CIT -> IT, CT -> CV, ET -> ET).
+     */
+    public static function departmentTag(Department $department): string
+    {
+        $code = strtoupper(trim((string) $department->code));
+
+        return match ($code) {
+            'CIT', 'IT' => 'IT',
+            'CT', 'CV', 'CIVIL' => 'CV',
+            'ET', 'EE', 'ELECTRICAL' => 'ET',
+            default => strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $code) ?: 'GEN'),
+        };
+    }
+
+    /**
+     * Generate unique department-based registration number like 2023-gpi-IT0001 or 2023-gpi-CV0001.
+     */
+    public static function generateRegistrationNumber(Department $department, ?string $admissionYear = null, ?string $session = null): string
+    {
+        $year = null;
+        if (!empty($admissionYear) && preg_match('/\d{4}/', $admissionYear, $m)) {
+            $year = $m[0];
+        } elseif (!empty($session) && preg_match('/\d{4}/', $session, $m)) {
+            $year = $m[0];
+        }
+        $year = $year ?: date('Y');
+
+        $tag = static::departmentTag($department);
+        $prefix = "{$year}-gpi-{$tag}";
+
+        $existing = static::whereRaw('LOWER(registration_number) LIKE ?', [strtolower($prefix) . '%'])
+            ->pluck('registration_number');
+
+        $maxSeq = 0;
+        foreach ($existing as $reg) {
+            if (preg_match('/^' . preg_quote($prefix, '/') . '(\d+)$/i', $reg, $matches)) {
+                $num = (int) $matches[1];
+                if ($num > $maxSeq) {
+                    $maxSeq = $num;
+                }
+            }
+        }
+
+        $seq = $maxSeq + 1;
+        do {
+            $candidate = $prefix . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
+            $exists = static::whereRaw('LOWER(registration_number) = ?', [strtolower($candidate)])->exists();
+            $seq++;
+        } while ($exists);
+
+        return $candidate;
+    }
+
     /**
      * Calculate overall attendance percentage for this student
      */

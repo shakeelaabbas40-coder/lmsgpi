@@ -68,8 +68,8 @@ class DatabaseSeeder extends Seeder
         $admin = User::updateOrCreate(
             ['email' => 'admin@gpi.edu.pk'],
             [
-                'name' => 'GPI Administrator',
-                'password' => Hash::make('password'),
+                'name' => 'admin',
+                'password' => Hash::make('admin12345'),
                 'role' => 'admin',
                 'phone' => '05811-922317',
                 'status' => 'active',

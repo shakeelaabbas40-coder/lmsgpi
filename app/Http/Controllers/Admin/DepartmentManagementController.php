@@ -151,37 +151,49 @@ class DepartmentManagementController extends Controller
             'department_id' => 'required|exists:departments,id',
             'year' => 'required|string|max:50',
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'roll_number' => 'required|string|max:20',
+            'email' => 'nullable|email|unique:users,email',
+            'roll_number' => 'nullable|string|max:20',
             'session' => 'nullable|string|max:40',
+            'admission_year' => 'nullable|digits:4',
+            'registration_number' => 'nullable|string|max:60|unique:students,registration_number',
             'password' => 'nullable|string|min:6',
         ]);
 
         $dept = Department::findOrFail($validated['department_id']);
+        $admYear = !empty($validated['admission_year']) ? $validated['admission_year'] : date('Y');
+        $session = !empty($validated['session']) ? $validated['session'] : ($admYear . '-' . ((int) $admYear + ($dept->duration_years ?: 3)));
+        $regNo = !empty($validated['registration_number'])
+            ? trim($validated['registration_number'])
+            : Student::generateRegistrationNumber($dept, $admYear, $session);
+
+        $rollNo = !empty($validated['roll_number'])
+            ? trim($validated['roll_number'])
+            : str_pad((string) (Student::where('department_id', $dept->id)->where('year', $validated['year'])->count() + 1), 2, '0', STR_PAD_LEFT);
+
+        $email = !empty($validated['email'])
+            ? trim($validated['email'])
+            : strtolower($regNo) . '@gpi.edu.pk';
+
+        $plainPassword = !empty($validated['password']) ? $validated['password'] : 'password';
 
         $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => Hash::make($validated['password'] ?: 'password'),
+            'name' => trim($validated['name']),
+            'email' => $email,
+            'password' => Hash::make($plainPassword),
             'role' => 'student',
             'status' => 'active',
         ]);
 
-        $regNo = 'GPI-' . strtoupper($dept->code) . '-' . date('Y') . '-' . str_pad($validated['roll_number'], 3, '0', STR_PAD_LEFT);
-        if (Student::where('registration_number', $regNo)->exists()) {
-            $regNo .= '-' . $user->id;
-        }
-
         Student::create([
             'user_id' => $user->id,
             'department_id' => $dept->id,
-            'roll_number' => $validated['roll_number'],
+            'roll_number' => $rollNo,
             'registration_number' => $regNo,
             'year' => $validated['year'],
-            'session' => $validated['session'] ?: '2024-2026',
+            'session' => $session,
         ]);
 
-        return back()->with('success', "Student '{$user->name}' enrolled into {$dept->code} — {$validated['year']} ({$regNo}).");
+        return back()->with('success', "Student '{$user->name}' enrolled into {$dept->code} — {$validated['year']}. Login Reg No: {$regNo} | Password: {$plainPassword}");
     }
 
     public function assignTeacher(Request $request)

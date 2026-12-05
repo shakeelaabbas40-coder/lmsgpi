@@ -438,7 +438,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // General Faculty Teachers (Qurban, Zamir, Khurram, Arifa Zahra, Khanum, Sulain, Riaz)
+        // General Faculty Teachers (Qurban, Zamir, Khurram Abbas, Arifa Zahra, Khanum, Riaz)
         $teacherUserQurban = User::updateOrCreate(
             ['email' => 'qurban@gpi.edu.pk'],
             [
@@ -595,26 +595,6 @@ class DatabaseSeeder extends Seeder
                 'subjects_text' => 'PHY-132 (Applied Physics – CIT 1st), PHY-222 (Applied Physics – ET 2nd), PHY-122 (Applied Physics – CT 1st)',
                 'schedule_text' => 'Computer-1st (PHY-132) • Electrical-2nd (PHY-222) • Civil-1st (PHY-122)',
                 'photo_path' => 'images/faculty/khanum_avatar.jpg',
-            ]
-        );
-
-        $teacherUserSulain = User::updateOrCreate(
-            ['email' => 'sulain@gpi.edu.pk'],
-            [
-                'name' => 'Sulain',
-                'password' => Hash::make('password'),
-                'role' => 'teacher',
-                'phone' => '0344-3344556',
-                'status' => 'active',
-            ]
-        );
-        $teacherSulain = Teacher::updateOrCreate(
-            ['user_id' => $teacherUserSulain->id],
-            [
-                'department_id' => $genDept->id,
-                'employee_id' => 'GPI-GEN-406',
-                'designation' => 'Instructor (General Education & Humanities)',
-                'qualification' => 'MA / M.Sc General Studies',
             ]
         );
 

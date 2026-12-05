@@ -23,197 +23,187 @@
         @endif
 
         {{-- =========================================================
-             1. STUDENT PORTAL (100% Dynamic)
+             1. STUDENT PORTAL (GPI LMS + lms.docx Aligned)
              ========================================================= --}}
         @if (Auth::user()->isStudent())
-            <div class="card border-0 rounded-4 shadow-sm overflow-hidden mb-4 bg-navy text-white position-relative">
-                <div class="card-body p-4 p-md-5 position-relative z-1">
-                    <div class="row align-items-center g-3">
-                        <div class="col-md-8">
-                            <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="bg-primary text-white rounded-circle fs-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 60px; height: 60px;">
-                                    <i class="bi bi-mortarboard-fill"></i>
-                                </div>
-                                <div>
-                                    <span class="badge bg-primary rounded-pill px-3 py-1 small fw-semibold mb-1">
-                                        Student Portal &bull; {{ $student->year ?? 'DAE Student' }}
-                                    </span>
-                                    <h2 class="fw-bold mb-0 text-white">{{ Auth::user()->name }}</h2>
-                                    <small class="text-white-50">Registration No: <strong>{{ $student->registration_number ?? 'Not Assigned' }}</strong></small>
-                                </div>
+            @php $stuAttPct = $student ? $student->attendancePercentage() : 100; @endphp
+            <div class="row g-4 align-items-start">
+                <!-- Left GPI Navy Sidebar -->
+                <div class="col-lg-3">
+                    <aside class="gpi-student-sidebar p-3 sticky-lg-top" style="top: 84px;">
+                        <div class="d-flex align-items-center gap-3 p-2 pb-3 mb-3 border-bottom border-white border-opacity-10">
+                            <div class="rounded-circle bg-white text-primary fw-bold d-flex align-items-center justify-content-center flex-shrink-0 shadow-sm" style="width: 46px; height: 46px;">
+                                <i class="bi bi-mortarboard-fill fs-5"></i>
                             </div>
-                            <div class="d-flex flex-wrap gap-2 gap-md-4 text-white-50 small">
-                                <div><i class="bi bi-person-badge text-primary me-1"></i> Roll No: <strong class="text-white">{{ $student->roll_number ?? 'N/A' }}</strong></div>
-                                <div><i class="bi bi-building text-primary me-1"></i> Department: <strong class="text-white">{{ $student->department->name ?? 'Unassigned' }}</strong></div>
-                                <div><i class="bi bi-calendar3 text-primary me-1"></i> Session: <strong class="text-white">{{ $student->session ?? date('Y') }}</strong></div>
+                            <div class="min-w-0">
+                                <div class="fw-bold text-white text-truncate">{{ Auth::user()->name }}</div>
+                                <small class="text-white-50 d-block text-truncate">{{ $student->registration_number ?? 'DAE Student' }}</small>
                             </div>
                         </div>
-                        <div class="col-md-4 text-md-end">
-                            @if($primaryMentor)
-                                <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center d-inline-block mb-2">
-                                    <small class="text-white-50 d-block mb-1">Department Faculty Mentor</small>
-                                    <strong class="text-white d-block">{{ $primaryMentor->user?->name }}</strong>
-                                    @if($secondaryMentor)
-                                        <small class="text-primary-light">Co-Mentor: {{ $secondaryMentor->user?->name }}</small>
+
+                        <nav class="d-flex flex-column gap-1" id="studentSideNav" role="tablist">
+                            <button type="button" class="student-side-link active" id="student-overview-tab" data-bs-toggle="pill" data-bs-target="#student-overview" role="tab">
+                                <i class="bi bi-house-door-fill"></i> Dashboard
+                            </button>
+                            <button type="button" class="student-side-link" id="student-courses-tab" data-bs-toggle="pill" data-bs-target="#student-courses" role="tab">
+                                <i class="bi bi-book-half"></i> Active Courses ({{ $subjects->count() }})
+                            </button>
+                            <button type="button" class="student-side-link" id="student-attendance-tab" data-bs-toggle="pill" data-bs-target="#student-attendance" role="tab">
+                                <i class="bi bi-calendar-check-fill"></i> Attendance ({{ $stuAttPct }}%)
+                            </button>
+                            <button type="button" class="student-side-link" id="student-assignments-tab" data-bs-toggle="pill" data-bs-target="#student-assignments" role="tab">
+                                <i class="bi bi-clipboard-check-fill"></i> Assignments ({{ $assignments->count() }})
+                            </button>
+                            <button type="button" class="student-side-link" id="student-timetable-tab" data-bs-toggle="pill" data-bs-target="#student-timetable" role="tab">
+                                <i class="bi bi-calendar3-week-fill"></i> Timetable
+                            </button>
+                            <button type="button" class="student-side-link" id="student-results-tab" data-bs-toggle="pill" data-bs-target="#student-results" role="tab">
+                                <i class="bi bi-award-fill"></i> Exam Results
+                            </button>
+                            <a href="{{ route('portal.admit') }}" class="student-side-link">
+                                <i class="bi bi-person-vcard-fill"></i> Print Admit Card
+                            </a>
+                            <button type="button" class="student-side-link" id="student-notices-tab" data-bs-toggle="pill" data-bs-target="#student-notices" role="tab">
+                                <i class="bi bi-megaphone-fill"></i> Noticeboard ({{ $notices->count() }})
+                            </button>
+                            <a href="{{ route('portal.challan') }}" class="student-side-link">
+                                <i class="bi bi-receipt-cutoff"></i> Generate Fee Challan
+                            </a>
+                            <button type="button" class="student-side-link" id="student-profile-tab" data-bs-toggle="pill" data-bs-target="#student-profile" role="tab">
+                                <i class="bi bi-person-circle"></i> Profile
+                            </button>
+                            <hr class="border-white border-opacity-10 my-2">
+                            <a href="{{ route('logout') }}" class="student-side-link side-logout"
+                               onclick="event.preventDefault(); document.getElementById('student-portal-logout-form').submit();">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a>
+                        </nav>
+                        <form id="student-portal-logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
+                    </aside>
+                </div>
+
+                <!-- Right Main Portal Area -->
+                <div class="col-lg-9">
+                    <!-- Compact Student Identity Header -->
+                    <div class="card border-0 rounded-4 shadow-sm overflow-hidden mb-4 text-white" style="background: linear-gradient(135deg, #0b1f3a 0%, #10315c 60%, #15437c 100%);">
+                        <div class="card-body p-4">
+                            <div class="row align-items-center g-3">
+                                <div class="col-md-8">
+                                    <span class="badge bg-primary rounded-pill px-3 py-1 small fw-semibold mb-2">
+                                        Learning Management System &bull; {{ $student->year ?? 'DAE Student' }}
+                                    </span>
+                                    <h3 class="fw-bold mb-1 text-white">{{ Auth::user()->name }}</h3>
+                                    <div class="d-flex flex-wrap gap-2 gap-md-3 text-white-50 small">
+                                        <span><i class="bi bi-upc-scan text-info me-1"></i> Reg No: <strong class="text-white">{{ $student->registration_number ?? 'Not Assigned' }}</strong></span>
+                                        <span><i class="bi bi-person-badge text-info me-1"></i> Roll No: <strong class="text-white">{{ $student->roll_number ?? 'N/A' }}</strong></span>
+                                        <span><i class="bi bi-building text-info me-1"></i> {{ $student->department->name ?? 'Unassigned' }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    @if($student && $student->department)
+                                        <a href="{{ route('departments.year', [$student->department->code, \Illuminate\Support\Str::slug($student->year)]) }}" class="btn btn-light btn-sm text-primary rounded-pill px-3 fw-bold shadow-xs">
+                                            <i class="bi bi-building me-1"></i> {{ $student->department->code }} {{ $student->year }} Portal
+                                        </a>
                                     @endif
                                 </div>
-                            @endif
-                            @if($student && $student->department)
-                                <div>
-                                    <a href="{{ route('departments.year', [$student->department->code, \Illuminate\Support\Str::slug($student->year)]) }}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold shadow-sm">
-                                        <i class="bi bi-building me-1"></i> Open {{ $student->department->code }} {{ $student->year }} Portal
-                                    </a>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Student Navigation Pills / Tabs -->
-            <ul class="nav nav-pills custom-portal-tabs mb-4 gap-2 flex-nowrap overflow-x-auto pb-2" id="studentTabs" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active rounded-pill px-4 py-2 fw-semibold" id="student-overview-tab" data-bs-toggle="pill" data-bs-target="#student-overview" type="button" role="tab">
-                        <i class="bi bi-grid-fill me-1-5"></i> Dashboard Overview
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-4 py-2 fw-semibold" id="student-courses-tab" data-bs-toggle="pill" data-bs-target="#student-courses" type="button" role="tab">
-                        <i class="bi bi-book-half me-1-5"></i> My Courses ({{ $subjects->count() }})
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-4 py-2 fw-semibold" id="student-assignments-tab" data-bs-toggle="pill" data-bs-target="#student-assignments" type="button" role="tab">
-                        <i class="bi bi-clipboard-check-fill me-1-5"></i> Assignments ({{ $assignments->count() }})
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-4 py-2 fw-semibold" id="student-attendance-tab" data-bs-toggle="pill" data-bs-target="#student-attendance" type="button" role="tab">
-                        <i class="bi bi-calendar-check-fill me-1-5"></i> Attendance Report
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-4 py-2 fw-semibold" id="student-results-tab" data-bs-toggle="pill" data-bs-target="#student-results" type="button" role="tab">
-                        <i class="bi bi-award-fill me-1-5"></i> Examination Results
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link rounded-pill px-4 py-2 fw-semibold" id="student-notices-tab" data-bs-toggle="pill" data-bs-target="#student-notices" type="button" role="tab">
-                        <i class="bi bi-bell-fill me-1-5"></i> College Notices ({{ $notices->count() }})
-                    </button>
-                </li>
-            </ul>
-
-            <div class="tab-content" id="studentTabsContent">
-                <!-- TAB 1: OVERVIEW -->
-                <div class="tab-pane fade show active" id="student-overview" role="tabpanel">
-                    <div class="row g-3 g-lg-4 mb-4">
-                        <div class="col-6 col-lg-3">
-                            <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-success-subtle text-success rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
-                                        <i class="bi bi-check2-circle"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="fw-bold text-navy mb-0 lh-1">{{ $student ? $student->attendancePercentage() : 100 }}%</h3>
-                                        <small class="text-secondary fw-medium">Attendance Rate</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-6 col-lg-3">
-                            <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-primary-subtle text-primary rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
-                                        <i class="bi bi-book"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="fw-bold text-navy mb-0 lh-1">{{ $subjects->count() }}</h3>
-                                        <small class="text-secondary fw-medium">Enrolled Subjects</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-6 col-lg-3">
-                            <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-warning-subtle text-warning rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
-                                        <i class="bi bi-trophy-fill"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="fw-bold text-navy mb-0 lh-1">{{ $termStanding }}</h3>
-                                        <small class="text-secondary fw-medium">Term Standing {{ $marksPct > 0 ? "({$marksPct}%)" : '' }}</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-6 col-lg-3">
-                            <div class="card border rounded-4 p-3 bg-white shadow-xs transition-hover">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-info-subtle text-info rounded-3 p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
-                                        <i class="bi bi-bell-fill"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="fw-bold text-navy mb-0 lh-1">{{ $notices->count() }}</h3>
-                                        <small class="text-secondary fw-medium">Active Notices</small>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="row g-4 mb-4">
-                        <div class="col-lg-7">
-                            <div class="card border rounded-4 shadow-xs bg-white p-4 h-100">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h5 class="fw-bold text-navy mb-0">DAE {{ $student->year ?? '' }} Subjects</h5>
-                                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('student-courses-tab').click()">View Details</button>
-                                </div>
-                                <div class="list-group list-group-flush">
-                                    @forelse($subjects as $sub)
-                                        <div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
-                                            <div class="d-flex align-items-center gap-3">
-                                                <div class="badge bg-primary-subtle text-primary p-2 fs-6 rounded-3">{{ $sub->code }}</div>
-                                                <div>
-                                                    <h6 class="fw-bold text-navy mb-0">{{ $sub->name }}</h6>
-                                                    <small class="text-muted">{{ $sub->credit_hours }} Credit Hours &bull; Theory: {{ $sub->theory_marks }} | Practical: {{ $sub->practical_marks }}</small>
-                                                </div>
-                                            </div>
-                                            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1-5">Enrolled</span>
-                                        </div>
-                                    @empty
-                                        <p class="text-muted small mb-0">No subjects assigned to your class yet.</p>
-                                    @endforelse
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-5">
-                            @php $stuAttPct = $student ? $student->attendancePercentage() : 100; @endphp
-                            <div class="card border rounded-4 shadow-xs bg-white p-4 h-100">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h5 class="fw-bold text-navy mb-0">Attendance Status</h5>
-                                    <span class="badge {{ $stuAttPct >= 75 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }} rounded-pill px-3 py-1">
-                                        {{ $stuAttPct >= 75 ? 'Satisfactory' : 'Below 75%' }}
-                                    </span>
-                                </div>
-                                <div class="text-center py-3">
-                                    <div class="display-4 fw-bolder text-primary mb-1">{{ $stuAttPct }}%</div>
-                                    <p class="text-secondary small mb-3">Attendance requirement is 75% for DAE Board Exams</p>
-                                    <div class="progress rounded-pill mb-4" style="height: 10px;">
-                                        <div class="progress-bar {{ $stuAttPct >= 75 ? 'bg-success' : 'bg-danger' }} rounded-pill" role="progressbar" style="width: {{ $stuAttPct }}%"></div>
+                    <div class="tab-content" id="studentTabsContent">
+                        <!-- TAB 1: DASHBOARD TILES (Clean GPI Color Grid matching lms.docx) -->
+                        <div class="tab-pane fade show active" id="student-overview" role="tabpanel">
+                            <div class="card border-0 rounded-4 shadow-sm bg-white p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                    <div>
+                                        <h5 class="fw-bold text-navy mb-0">Student Quick Access Portal</h5>
+                                        <small class="text-secondary">Select any module below to manage your academics</small>
                                     </div>
-                                    <button class="btn btn-primary rounded-pill w-100 py-2 fw-semibold" onclick="document.getElementById('student-attendance-tab').click()">
-                                        <i class="bi bi-calendar3 me-1"></i> View Attendance Sheet
-                                    </button>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge {{ $stuAttPct >= 75 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }} rounded-pill px-3 py-2">
+                                            Attendance: {{ $stuAttPct }}%
+                                        </span>
+                                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
+                                            Standing: {{ $termStanding }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
+                                    <div class="col">
+                                        <button type="button" class="gpi-tile-btn gpi-tile-cobalt" onclick="openStudentTab('student-courses-tab')">
+                                            <i class="bi bi-book-half gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Active Courses</span>
+                                            <span class="gpi-tile-meta">{{ $subjects->count() }} Enrolled Subjects</span>
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button type="button" class="gpi-tile-btn gpi-tile-emerald" onclick="openStudentTab('student-attendance-tab')">
+                                            <i class="bi bi-calendar2-check-fill gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Attendance</span>
+                                            <span class="gpi-tile-meta">{{ $stuAttPct }}% (75% Required)</span>
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button type="button" class="gpi-tile-btn gpi-tile-sky" onclick="openStudentTab('student-assignments-tab')">
+                                            <i class="bi bi-clipboard2-check-fill gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Assignments</span>
+                                            <span class="gpi-tile-meta">{{ $assignments->count() }} Active Tasks</span>
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button type="button" class="gpi-tile-btn gpi-tile-amber" onclick="openStudentTab('student-results-tab')">
+                                            <i class="bi bi-award-fill gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Exam Results</span>
+                                            <span class="gpi-tile-meta">{{ $marksPct > 0 ? "Grade {$termStanding} ({$marksPct}%)" : 'Transcript & Grades' }}</span>
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button type="button" class="gpi-tile-btn gpi-tile-navy" onclick="openStudentTab('student-timetable-tab')">
+                                            <i class="bi bi-calendar3-week-fill gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Timetable</span>
+                                            <span class="gpi-tile-meta">Class Schedule</span>
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <a href="{{ route('portal.admit') }}" class="gpi-tile-btn gpi-tile-teal">
+                                            <i class="bi bi-person-vcard-fill gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Print Admit Card</span>
+                                            <span class="gpi-tile-meta">Exam Roll No Slip</span>
+                                        </a>
+                                    </div>
+                                    <div class="col">
+                                        <button type="button" class="gpi-tile-btn gpi-tile-indigo" onclick="openStudentTab('student-notices-tab')">
+                                            <i class="bi bi-megaphone-fill gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Noticeboard</span>
+                                            <span class="gpi-tile-meta">{{ $notices->count() }} Announcements</span>
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <a href="{{ route('portal.challan') }}" class="gpi-tile-btn gpi-tile-royal">
+                                            <i class="bi bi-receipt-cutoff gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Generate Fee Challan</span>
+                                            <span class="gpi-tile-meta">Online Fee Voucher</span>
+                                        </a>
+                                    </div>
+                                    <div class="col">
+                                        <button type="button" class="gpi-tile-btn gpi-tile-slate" onclick="openStudentTab('student-profile-tab')">
+                                            <i class="bi bi-person-circle gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Profile</span>
+                                            <span class="gpi-tile-meta">Student &amp; Mentor Info</span>
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <a href="{{ route('logout') }}" class="gpi-tile-btn gpi-tile-crimson"
+                                           onclick="event.preventDefault(); document.getElementById('student-portal-logout-form').submit();">
+                                            <i class="bi bi-box-arrow-right gpi-tile-icon"></i>
+                                            <span class="gpi-tile-label">Logout</span>
+                                            <span class="gpi-tile-meta">End Session</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
                 <!-- TAB 2: MY COURSES -->
                 <div class="tab-pane fade" id="student-courses" role="tabpanel">
@@ -460,7 +450,12 @@
                 <!-- TAB 6: NOTICES -->
                 <div class="tab-pane fade" id="student-notices" role="tabpanel">
                     <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
-                        <h5 class="fw-bold text-navy mb-3">Academic Notices &amp; Announcements</h5>
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <h5 class="fw-bold text-navy mb-0">Academic Notices &amp; Announcements</h5>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="openStudentTab('student-overview-tab')">
+                                <i class="bi bi-grid-fill me-1"></i> Dashboard
+                            </button>
+                        </div>
                         <div class="d-flex flex-column gap-3">
                             @forelse($notices as $n)
                                 <div class="p-4 rounded-4 bg-light border-start border-primary border-4 shadow-2xs">
@@ -476,7 +471,88 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- TAB 7: TIMETABLE (lms.docx Module 9) -->
+                <div class="tab-pane fade" id="student-timetable" role="tabpanel">
+                    <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Class-Wise Weekly Timetable</h5>
+                                <small class="text-secondary">Government Polytechnic Institute, Gilgit &bull; Official Schedule</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="openStudentTab('student-overview-tab')">
+                                <i class="bi bi-grid-fill me-1"></i> Dashboard
+                            </button>
+                        </div>
+                        @include('sections.timetable-content')
+                    </div>
+                </div>
+
+                <!-- TAB 8: STUDENT PROFILE (lms.docx Module 1 & 2) -->
+                <div class="tab-pane fade" id="student-profile" role="tabpanel">
+                    <div class="card border rounded-4 shadow-xs bg-white p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Student Profile &amp; Academic Record</h5>
+                                <small class="text-secondary">Official GPI LMS Enrollment Information</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="openStudentTab('student-overview-tab')">
+                                <i class="bi bi-grid-fill me-1"></i> Dashboard
+                            </button>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <small class="text-muted d-block">Full Name</small>
+                                    <strong class="text-navy fs-6">{{ Auth::user()->name }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <small class="text-muted d-block">Registration Number</small>
+                                    <strong class="text-primary fs-6">{{ $student->registration_number ?? 'Not Assigned' }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <small class="text-muted d-block">Roll Number</small>
+                                    <strong class="text-navy">{{ $student->roll_number ?? 'N/A' }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <small class="text-muted d-block">Department / Technology</small>
+                                    <strong class="text-navy">{{ $student->department->name ?? 'Unassigned' }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <small class="text-muted d-block">Academic Year &amp; Session</small>
+                                    <strong class="text-navy">{{ $student->year ?? 'DAE' }} ({{ $student->session ?? date('Y') }})</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <small class="text-muted d-block">Email &amp; Contact</small>
+                                    <strong class="text-navy d-block">{{ Auth::user()->email }}</strong>
+                                    <small class="text-secondary">{{ Auth::user()->phone ?? 'No phone on record' }}</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <small class="text-muted d-block">Department Faculty Mentor</small>
+                                    <strong class="text-navy d-block">{{ $primaryMentor->user?->name ?? 'Department Faculty' }}</strong>
+                                    @if($secondaryMentor)
+                                        <small class="text-secondary">Co-Mentor: {{ $secondaryMentor->user?->name }}</small>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </div>
+    </div>
 
         {{-- =========================================================
              2. TEACHER PORTAL (100% Dynamic Actions)
@@ -1379,6 +1455,16 @@
 @endif
 
 <script>
+    function openStudentTab(tabId) {
+        const btn = document.getElementById(tabId);
+        if (btn && window.bootstrap && bootstrap.Tab) {
+            bootstrap.Tab.getOrCreateInstance(btn).show();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (btn) {
+            btn.click();
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         const urlParams = new URLSearchParams(window.location.search);
         const tab = urlParams.get('tab');
@@ -1391,14 +1477,12 @@
                 'attendance': 'student-attendance-tab',
                 'results': 'student-results-tab',
                 'result': 'student-results-tab',
-                'notices': 'student-notices-tab'
+                'timetable': 'student-timetable-tab',
+                'notices': 'student-notices-tab',
+                'profile': 'student-profile-tab'
             };
             if (tabMap[tab]) {
-                const targetBtn = document.getElementById(tabMap[tab]);
-                if (targetBtn) {
-                    targetBtn.click();
-                    targetBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
+                openStudentTab(tabMap[tab]);
             }
         }
 

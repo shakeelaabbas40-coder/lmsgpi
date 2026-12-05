@@ -1167,3 +1167,119 @@ footer[id],
     border: 1.5px solid #10315c;
     padding-inline: 1rem;
 }
+
+/* ========================================================
+   GPI Student Portal Shell (Sidebar + LMS Color Tiles)
+   ======================================================== */
+.gpi-student-sidebar {
+    background: linear-gradient(180deg, #0b1f3a 0%, #10315c 58%, #15437c 100%);
+    color: #ffffff;
+    border-radius: 1.15rem;
+    box-shadow: 0 14px 32px rgba(11, 31, 58, 0.22);
+}
+
+[data-bs-theme="dark"] .gpi-student-sidebar {
+    background: linear-gradient(180deg, #07111f 0%, #0b1b33 100%);
+    border: 1px solid #1e3557;
+}
+
+.gpi-student-sidebar .student-side-link {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    padding: 0.68rem 0.95rem;
+    border-radius: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.gpi-student-sidebar .student-side-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.gpi-student-sidebar .student-side-link.active {
+    background: linear-gradient(90deg, #0d6efd 0%, #2563eb 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(13, 110, 253, 0.34);
+}
+
+.gpi-student-sidebar .student-side-link.side-logout:hover {
+    background: rgba(220, 38, 38, 0.25);
+    color: #fecaca;
+}
+
+.gpi-tile-btn {
+    border: 0;
+    width: 100%;
+    min-height: 158px;
+    border-radius: 1rem;
+    padding: 1.45rem 1rem;
+    color: #ffffff !important;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(11, 31, 58, 0.14);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+}
+
+.gpi-tile-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55%);
+    pointer-events: none;
+}
+
+.gpi-tile-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 34px rgba(11, 31, 58, 0.24);
+    filter: brightness(1.05);
+    color: #ffffff !important;
+}
+
+.gpi-tile-btn .gpi-tile-icon {
+    font-size: 2.35rem;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+}
+
+.gpi-tile-btn .gpi-tile-label {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.2rem;
+}
+
+.gpi-tile-btn .gpi-tile-meta {
+    font-size: 0.74rem;
+    font-weight: 500;
+    opacity: 0.88;
+}
+
+/* GPI LMS Harmonized Color Combination Tiles */
+.gpi-tile-royal   { background: linear-gradient(135deg, #0d6efd 0%, #1d4ed8 100%); }
+.gpi-tile-emerald { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+.gpi-tile-sky     { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); }
+.gpi-tile-amber   { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+.gpi-tile-navy    { background: linear-gradient(135deg, #0c2340 0%, #15437c 100%); }
+.gpi-tile-teal    { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+.gpi-tile-indigo  { background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); }
+.gpi-tile-cobalt  { background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%); }
+.gpi-tile-slate   { background: linear-gradient(135deg, #334155 0%, #1e293b 100%); }
+.gpi-tile-crimson { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }

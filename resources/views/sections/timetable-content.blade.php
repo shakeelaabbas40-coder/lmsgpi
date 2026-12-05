@@ -1327,7 +1327,7 @@
                             <span class="fw-bold text-navy"><i class="bi bi-person-workspace text-primary me-2"></i>Batool Zehra</span>
                             <small class="text-muted d-block">IT Faculty (CIT) &bull; Web &amp; ICT Instructor</small>
                         </div>
-                        <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-GEN-406</span>
+                        <span class="badge bg-primary rounded-pill px-3 py-1">Employee ID: GPI-CIT-104</span>
                     </div>
                     <div class="p-3">
                         <div class="row g-3 mb-3">

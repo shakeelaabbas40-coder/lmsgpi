@@ -680,7 +680,7 @@
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-et overflow-hidden p-0 border border-2 border-warning shadow-sm bg-white">
-                                    <img src="{{ asset('images/faculty/iqbal_avatar.jpg') }}?v=2" alt="Iqbal Haider" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
+                                    <img src="{{ asset('images/faculty/iqbal_avatar.jpg') }}?v=3" alt="Iqbal Haider" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <h5 class="fw-bold text-navy mb-0 mt-1">Iqbal Haider</h5>
@@ -712,7 +712,7 @@
                                         data-office="Electrical Engineering Technology Lab"
                                         data-subjects="CIT-124 (Basic Electronics), ET-273 (Measurements &amp; Instrumentation), ET-345 (Transmission, Distribution &amp; Protection)"
                                         data-schedule="CIT 1st Year &amp; Electrical 2nd &amp; 3rd Year (Mon-Sat)"
-                                        data-photo="{{ asset('images/faculty/iqbal.jpg') }}?v=2"
+                                        data-photo="{{ asset('images/faculty/iqbal.jpg') }}?v=3"
                                         data-initials="IH"
                                         data-color="avatar-et">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
@@ -1234,50 +1234,6 @@
                                         data-schedule="Computer-1st (PHY-132) &bull; Electrical-2nd (PHY-222) &bull; Civil-1st (PHY-122)"
                                         data-photo="{{ asset('images/faculty/khanum_avatar.jpg') }}?v=1"
                                         data-initials="KH"
-                                        data-color="avatar-gen">
-                                    View Profile <i class="bi bi-arrow-right ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 21. Sulain -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Sulain" data-subject="General Education Islamiat Pakistan Studies Humanities">
-                        <div class="faculty-card p-4 shadow-xs">
-                            <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-gen">
-                                    SU
-                                </div>
-                                <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Sulain</h5>
-                                    <small class="text-secondary d-block">Instructor (General Education &amp; Humanities)</small>
-                                </div>
-                            </div>
-                            <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-indigo me-1"></i> <strong>Qualification:</strong> MA / M.Sc General Studies</div>
-                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-indigo me-1"></i> <strong>Employee ID:</strong> GPI-GEN-406</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-indigo me-1"></i> <strong>Office:</strong> General Studies Block</div>
-                            </div>
-                            <div class="mb-3">
-                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
-                                <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">Islamiat &amp; Pak Studies</span>
-                                    <span class="badge-subject">General Education</span>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                                <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
-                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Sulain"
-                                        data-dept="General Faculty (General Education &amp; Humanities)"
-                                        data-role="Instructor (General Education &amp; Humanities)"
-                                        data-qual="MA / M.Sc General Studies"
-                                        data-emp="GPI-GEN-406"
-                                        data-email="sulain@gpi.edu.pk"
-                                        data-office="General Studies Block"
-                                        data-subjects="Islamiat, Pakistan Studies &amp; General Education"
-                                        data-schedule="Mon-Sat: General Education Lectures across 1st-3rd Year DAE"
-                                        data-initials="SU"
                                         data-color="avatar-gen">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>

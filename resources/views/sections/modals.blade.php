@@ -1105,10 +1105,10 @@ document.addEventListener('DOMContentLoaded', function () {
                                 <div class="card h-100 border rounded-4 p-3 bg-white shadow-2xs">
                                     <div class="d-flex align-items-center gap-3 mb-2">
                                         <div class="rounded-circle overflow-hidden border border-2 border-primary flex-shrink-0" style="width: 48px; height: 48px;">
-                                            <img src="{{ asset('images/faculty/tasnia_avatar.jpg') }}?v=1" alt="Tasnia" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
+                                            <img src="{{ asset('images/faculty/tasnia_avatar.jpg') }}?v=1" alt="Syeda Tasnia Zahra" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                         </div>
                                         <div>
-                                            <h6 class="fw-bold text-navy mb-0">Tasnia</h6>
+                                            <h6 class="fw-bold text-navy mb-0">Syeda Tasnia Zahra</h6>
                                             <small class="text-muted">BS Information Technology</small>
                                         </div>
                                     </div>
@@ -1219,7 +1219,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                         <td><span class="badge bg-primary text-white fw-bold">CIT-324</span></td>
                                         <td class="fw-semibold text-navy">Relational Database Management Systems</td>
                                         <td>CIT &bull; 3rd Year</td>
-                                        <td>Inzamam &bull; Tasnia</td>
+                                        <td>Inzamam &bull; Syeda Tasnia Zahra</td>
                                         <td>5 Periods / Week</td>
                                         <td>Database Lab &bull; Room 4</td>
                                     </tr>
@@ -1227,7 +1227,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                         <td><span class="badge bg-primary text-white fw-bold">CIT-334</span></td>
                                         <td class="fw-semibold text-navy">Data Communication &amp; Computer Networks</td>
                                         <td>CIT &bull; 3rd Year</td>
-                                        <td>Arifa Riaz</td>
+                                        <td>Arifa Zahra</td>
                                         <td>5 Periods / Week</td>
                                         <td>Cisco Networking Lab</td>
                                     </tr>

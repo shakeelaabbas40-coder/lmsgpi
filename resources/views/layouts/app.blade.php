@@ -35,14 +35,14 @@
 <body class="gpi-body d-flex flex-column min-vh-100">
     <div id="app" class="d-flex flex-column flex-grow-1">
         <!-- Branded Header / Navbar -->
-        <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-xs py-2 gpi-navbar sticky-top">
+        <nav class="navbar navbar-expand-md navbar-dark gpi-blue-navbar sticky-top py-2 shadow-sm">
             <div class="container-xl">
                 <!-- Brand Logo & Title -->
-                <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
-                    <img src="{{ asset('images/logo.png') }}" alt="GPI Logo" class="brand-logo rounded-circle shadow-sm" width="44" height="44">
-                    <div class="brand-text-wrapper ms-3 ps-3 border-start">
-                        <span class="d-block brand-title fw-bold text-navy lh-1">GPI LMS</span>
-                        <small class="d-block brand-subtitle text-muted mt-1">Government Polytechnic Institute, Gilgit</small>
+                <a class="navbar-brand d-flex align-items-center gap-2 text-white" href="{{ url('/') }}">
+                    <img src="{{ asset('images/logo.png') }}" alt="GPI Logo" class="rounded-circle bg-white p-1 shadow-sm" width="44" height="44">
+                    <div>
+                        <span class="d-block fw-bold lh-1 fs-5 text-white">GPI LMS</span>
+                        <small class="d-none d-sm-block text-white-50" style="font-size: 0.7rem;">Government Polytechnic Institute, Gilgit</small>
                     </div>
                 </a>
 
@@ -52,11 +52,23 @@
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav me-auto ms-lg-3">
+                    <ul class="navbar-nav me-auto ms-lg-3 gap-1">
                         <li class="nav-item">
-                            <a class="nav-link text-secondary fw-medium d-inline-flex align-items-center" href="{{ url('/') }}">
-                                <i class="bi bi-arrow-left me-1"></i> Back to Website
+                            <a class="nav-link" href="{{ url('/') }}">
+                                <i class="bi bi-arrow-left me-1"></i> Home
                             </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('departments.index') }}">Departments</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('faculty') }}">Faculty</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('portal.challan') }}">Online Challan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('portal.contact') }}">Contact</a>
                         </li>
                     </ul>
 
@@ -64,8 +76,8 @@
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
                         <!-- Theme Toggle Button -->
                         <li class="nav-item">
-                            <button type="button" class="btn btn-outline-light text-dark rounded-circle theme-toggle-btn d-flex align-items-center justify-content-center p-0" id="themeToggleBtn" title="Toggle theme" style="width: 38px; height: 38px;">
-                                <i class="bi bi-sun text-secondary fs-5" id="themeIcon"></i>
+                            <button type="button" class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center p-0 shadow-xs" id="themeToggleBtn" title="Toggle theme" style="width: 36px; height: 36px;">
+                                <i class="bi bi-sun text-secondary fs-6" id="themeIcon"></i>
                             </button>
                         </li>
 
@@ -73,22 +85,22 @@
                         @guest
                             @if (Route::has('login'))
                                 <li class="nav-item">
-                                    <a class="btn btn-primary rounded-pill px-3 py-1-5 fw-semibold d-inline-flex align-items-center shadow-sm" href="{{ route('login') }}">
+                                    <a class="btn btn-light btn-sm text-primary rounded-pill px-3 py-1-5 fw-bold d-inline-flex align-items-center shadow-xs" href="{{ route('login') }}">
                                         <i class="bi bi-box-arrow-in-right me-1"></i> {{ __('Login') }}
                                     </a>
                                 </li>
                             @endif
 
-                                @if (Route::has('register'))
+                            @if (Route::has('register'))
                                 <li class="nav-item">
-                                    <a class="btn btn-outline-primary rounded-pill px-3 py-1-5 fw-semibold d-inline-flex align-items-center" href="{{ route('register') }}">
+                                    <a class="btn btn-outline-light btn-sm rounded-pill px-3 py-1-5 fw-semibold d-inline-flex align-items-center" href="{{ route('register') }}">
                                         <i class="bi bi-person-plus me-1"></i> {{ __('Register') }}
                                     </a>
                                 </li>
                             @endif
                         @else
                             <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="btn btn-outline-secondary rounded-pill px-3 py-1-5 fw-semibold dropdown-toggle d-inline-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                <a id="navbarDropdown" class="btn btn-light btn-sm text-primary rounded-pill px-3 py-1-5 fw-bold dropdown-toggle d-inline-flex align-items-center shadow-xs" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                                     <i class="bi bi-person-circle me-2 text-primary"></i> {{ Auth::user()->name }}
                                 </a>
 

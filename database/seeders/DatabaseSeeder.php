@@ -79,7 +79,7 @@ class DatabaseSeeder extends Seeder
         $principalUser = User::updateOrCreate(
             ['email' => 'principal@gpi.edu.pk'],
             [
-                'name' => 'Engr. Syed Shabiaull Hassan',
+                'name' => 'Engr. Syed Shabi Hassan',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
                 'phone' => '05811-922317',
@@ -146,7 +146,7 @@ class DatabaseSeeder extends Seeder
         $teacherUserTasnia = User::updateOrCreate(
             ['email' => 'tasnia@gpi.edu.pk'],
             [
-                'name' => 'Tasnia',
+                'name' => 'Syeda Tasnia Zahra',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-2233441',
@@ -213,7 +213,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Electrical Technology Teachers (ONLY 5: Hassaan Ahmed, Adnan, Hadi, Iqbal, Saqlain)
+        // Electrical Technology Teachers (ONLY 5: Hassaan Ahmed, Adnan, Abdul Hadi, Iqbal Haider, Saqlain)
         $teacherUser2 = User::updateOrCreate(
             ['email' => 'hassaan.et@gpi.edu.pk'],
             [
@@ -264,7 +264,7 @@ class DatabaseSeeder extends Seeder
         $teacherUserHadi = User::updateOrCreate(
             ['email' => 'hadi@gpi.edu.pk'],
             [
-                'name' => 'Hadi',
+                'name' => 'Abdul Hadi',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-1122339',
@@ -276,8 +276,15 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $etDept->id,
                 'employee_id' => 'GPI-ET-203',
-                'designation' => 'Instructor (Circuits & Instrumentation)',
+                'designation' => 'Instructor in Electrical Engineering Technology',
                 'qualification' => 'B.Tech Electrical / Electronics',
+                'specialization' => 'Telecommunication, Industrial Electronics, Basic Electronics & Microprocessor',
+                'office' => 'Electrical Engineering Technology Lab',
+                'bio' => 'Instructor in Electrical Engineering Technology at GPI Gilgit teaching ET-303 Telecommunication, ET-373 Industrial Electronics, ET-283 Basic Electronics, and CIT-343 Microprocessor.',
+                'skills' => 'Telecommunication, Industrial Electronics, Basic Electronics, Microprocessor Systems',
+                'subjects_text' => 'ET-303 Telecommunication, ET-373 Industrial Electronics, ET-283 Basic Electronics, CIT-343 Microprocessor',
+                'schedule_text' => 'Electrical & CIT Classes (Mon–Sat)',
+                'photo_path' => 'images/faculty/hadi.jpg',
             ]
         );
 
@@ -383,11 +390,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Remaining Electrical Teachers (Iqbal & Saqlain)
+        // Remaining Electrical Teachers (Iqbal Haider & Saqlain)
         $teacherUserIqbal = User::updateOrCreate(
             ['email' => 'iqbal@gpi.edu.pk'],
             [
-                'name' => 'Iqbal',
+                'name' => 'Iqbal Haider',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0344-8877665',
@@ -398,9 +405,16 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $teacherUserIqbal->id],
             [
                 'department_id' => $etDept->id,
-                'employee_id' => 'GPI-ET-204',
-                'designation' => 'Senior Instructor (Electrical Engineering)',
+                'employee_id' => 'GPI-CT-109',
+                'designation' => 'Instructor in Electrical Engineering Technology',
                 'qualification' => 'B.Sc Electrical Engineering',
+                'specialization' => 'Basic Electronics, Measurements & Instrumentation, Transmission, Distribution & Protection',
+                'office' => 'Electrical Engineering Technology Lab',
+                'bio' => 'Instructor in Electrical Engineering Technology at GPI Gilgit teaching CIT-124 Basic Electronics, ET-273 Measurements and Instrumentation, and ET-345 Transmission, Distribution and Protection.',
+                'skills' => 'Basic Electronics, Measurements & Instrumentation, Power Transmission, Distribution & Protection',
+                'subjects_text' => 'CIT-124 Basic Electronics, ET-273 Measurements & Instrumentation, ET-345 Transmission, Distribution & Protection',
+                'schedule_text' => 'CIT 1st Year & Electrical 2nd & 3rd Year (Mon–Sat)',
+                'photo_path' => 'images/faculty/iqbal.jpg',
             ]
         );
 
@@ -424,7 +438,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // General Faculty Teachers (ONLY 6: Qurban, Zamir, Khurram, Arifa Riaz, Khanum, Sulain)
+        // General Faculty Teachers (Qurban, Zamir, Khurram, Arifa Zahra, Khanum, Sulain, Riaz)
         $teacherUserQurban = User::updateOrCreate(
             ['email' => 'qurban@gpi.edu.pk'],
             [
@@ -492,7 +506,7 @@ class DatabaseSeeder extends Seeder
         $teacherUserKhurram = User::updateOrCreate(
             ['email' => 'khurram@gpi.edu.pk'],
             [
-                'name' => 'Khurram',
+                'name' => 'Khurram Abbas',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-3344552',
@@ -502,17 +516,24 @@ class DatabaseSeeder extends Seeder
         $teacherKhurram = Teacher::updateOrCreate(
             ['user_id' => $teacherUserKhurram->id],
             [
-                'department_id' => $genDept->id,
+                'department_id' => $ctDept->id,
                 'employee_id' => 'GPI-GEN-403',
-                'designation' => 'Senior Instructor (General & Management)',
-                'qualification' => 'MBA / M.Sc Management',
+                'designation' => 'Instructor (English)',
+                'qualification' => 'MA / BS English',
+                'specialization' => 'English (R-26), Gen (221) & Technical Communication',
+                'office' => 'Civil Engineering Technology Block',
+                'bio' => 'Instructor in English in Civil Engineering Technology at GPI Gilgit teaching English (R-26), Gen (221), ENG-112, and Technical Communication.',
+                'skills' => 'English (R-26), Gen (221), ENG-112 Technical English, Communication Skills',
+                'subjects_text' => 'English (R-26), Gen (221), ENG-112, MGT-211',
+                'schedule_text' => 'Civil 1st & 2nd Year, CIT & Electrical Classes (Mon–Sat)',
+                'photo_path' => 'images/faculty/khurram.jpg',
             ]
         );
 
         $teacherUserArifa = User::updateOrCreate(
             ['email' => 'arifa@gpi.edu.pk'],
             [
-                'name' => 'Arifa Riaz',
+                'name' => 'Arifa Zahra',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-5566774',
@@ -526,6 +547,29 @@ class DatabaseSeeder extends Seeder
                 'employee_id' => 'GPI-GEN-404',
                 'designation' => 'Instructor (General Computing & Mathematics)',
                 'qualification' => 'MS Information Security',
+            ]
+        );
+
+        $teacherUserRiaz = User::updateOrCreate(
+            ['email' => 'riaz@gpi.edu.pk'],
+            [
+                'name' => 'Riaz',
+                'password' => Hash::make('password'),
+                'role' => 'teacher',
+                'phone' => '0345-7788991',
+                'status' => 'active',
+            ]
+        );
+        $teacherRiaz = Teacher::updateOrCreate(
+            ['user_id' => $teacherUserRiaz->id],
+            [
+                'department_id' => $genDept->id,
+                'employee_id' => 'GPI-GEN-408',
+                'designation' => 'Instructor in Computer Hardware Architecture & General Computing',
+                'qualification' => 'BS Computer Science / Hardware',
+                'office' => 'Hardware & Repair Lab, Ground Floor',
+                'subjects_text' => 'CIT-235 (Hardware), TTQ-111, GEN-111, GEN-301',
+                'schedule_text' => 'CIT 1st, CIT 2nd & Civil 3rd Year (Mon-Sat)',
             ]
         );
 

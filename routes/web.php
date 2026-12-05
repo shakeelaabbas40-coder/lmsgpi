@@ -7,12 +7,22 @@ use App\Http\Controllers\DashboardActionController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FacultyCertificationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PortalServiceController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Public Portal Services (Challan, Admit Card, Complaints, Contact, Tutorials, Policies)
+Route::get('/contact', [PortalServiceController::class, 'contact'])->name('portal.contact');
+Route::get('/tutorials', [PortalServiceController::class, 'tutorials'])->name('portal.tutorials');
+Route::get('/policies', [PortalServiceController::class, 'policies'])->name('portal.policies');
+Route::get('/challan', [PortalServiceController::class, 'challan'])->name('portal.challan');
+Route::get('/admit-card', [PortalServiceController::class, 'admitCard'])->name('portal.admit');
+Route::get('/complaints', [PortalServiceController::class, 'complaints'])->name('portal.complaints');
+Route::post('/complaints', [PortalServiceController::class, 'storeComplaint'])->name('portal.complaints.store');
 
 // Campus / LMS Hero Video Upload & Management
 Route::post('/campus-video', [CampusVideoController::class, 'upload'])->name('campus.video.upload');
@@ -88,6 +98,10 @@ Route::prefix('admin')
         Route::delete('/timetables/{timetable}', [AdminPanelController::class, 'destroyTimetable'])->name('timetables.destroy');
         Route::post('/notices/{notice}/pin', [AdminPanelController::class, 'toggleNoticePin'])->name('notices.pin');
         Route::delete('/notices/{notice}', [AdminPanelController::class, 'destroyNotice'])->name('notices.destroy');
+
+        // Student Complaints Management
+        Route::put('/complaints/{complaint}', [AdminPanelController::class, 'updateComplaint'])->name('complaints.update');
+        Route::delete('/complaints/{complaint}', [AdminPanelController::class, 'destroyComplaint'])->name('complaints.destroy');
     });
 
 // =========================================================

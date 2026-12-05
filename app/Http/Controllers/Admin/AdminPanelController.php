@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Assignment;
 use App\Models\AssignmentSubmission;
 use App\Models\Attendance;
+use App\Models\Complaint;
 use App\Models\Department;
 use App\Models\Exam;
 use App\Models\Mark;
@@ -87,6 +88,8 @@ class AdminPanelController extends Controller
             ->latest('id')
             ->get();
 
+        $complaints = Complaint::with('department')->latest('id')->get();
+
         $attTotal = Attendance::count();
         $attPresent = Attendance::whereIn('status', ['present', 'leave'])->count();
 
@@ -101,6 +104,7 @@ class AdminPanelController extends Controller
             'assignments_count' => $assignments->count(),
             'submissions_count' => AssignmentSubmission::count(),
             'notices_count' => $notices->count(),
+            'complaints_count' => $complaints->count(),
             'attendance_rate' => $attTotal > 0 ? round(($attPresent / $attTotal) * 100, 1) : 100.0,
         ];
 
@@ -134,6 +138,7 @@ class AdminPanelController extends Controller
             'submissions',
             'timetables',
             'notices',
+            'complaints',
             'activeTab',
             'deptRegInfo'
         ));
@@ -707,5 +712,31 @@ class AdminPanelController extends Controller
         $notice->delete();
 
         return $this->backToTab('schedule', 'Notice deleted.');
+    }
+
+    // ==================== COMPLAINTS MANAGEMENT ====================
+
+    public function updateComplaint(Request $request, Complaint $complaint)
+    {
+        $validated = $request->validate([
+            'status' => 'required|in:pending,in_review,resolved',
+            'admin_reply' => 'nullable|string|max:2000',
+        ]);
+
+        $complaint->update([
+            'status' => $validated['status'],
+            'admin_reply' => $validated['admin_reply'] ?? $complaint->admin_reply,
+            'resolved_at' => $validated['status'] === 'resolved' ? now() : null,
+        ]);
+
+        return $this->backToTab('complaints', "Complaint {$complaint->tracking_code} updated.");
+    }
+
+    public function destroyComplaint(Complaint $complaint)
+    {
+        $code = $complaint->tracking_code;
+        $complaint->delete();
+
+        return $this->backToTab('complaints', "Complaint {$code} deleted.");
     }
 }

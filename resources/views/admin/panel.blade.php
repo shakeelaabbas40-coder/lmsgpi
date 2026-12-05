@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="py-4 py-lg-5 bg-light-subtle flex-grow-1">
+<div class="py-4 py-lg-5 gpi-portal-canvas flex-grow-1">
     <div class="container-xl">
 
         @if(session('success'))
@@ -84,6 +84,7 @@
                     ['id' => 'attendance', 'icon' => 'bi-calendar-check-fill', 'label' => 'Attendance'],
                     ['id' => 'assignments', 'icon' => 'bi-clipboard-check-fill', 'label' => 'Assignments'],
                     ['id' => 'schedule', 'icon' => 'bi-megaphone-fill', 'label' => 'Timetable & Notices'],
+                    ['id' => 'complaints', 'icon' => 'bi-chat-square-text-fill', 'label' => 'Complaints (' . ($stats['complaints_count'] ?? 0) . ')'],
                 ];
             @endphp
             @foreach($tabs as $t)
@@ -1268,6 +1269,66 @@
                                 </table>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- ==================== 10. STUDENT COMPLAINTS ==================== --}}
+            <div class="tab-pane fade {{ $activeTab === 'complaints' ? 'show active' : '' }}" id="pane-complaints" role="tabpanel">
+                <div class="card border rounded-4 p-4 bg-white shadow-xs">
+                    <h5 class="fw-bold text-navy mb-3"><i class="bi bi-chat-square-text-fill text-danger me-2"></i>Student Complaints &amp; Tracking Desk ({{ $complaints->count() }})</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tracking ID</th>
+                                    <th>Student</th>
+                                    <th>Category &amp; Issue</th>
+                                    <th>Status &amp; Reply</th>
+                                    <th class="text-end">Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($complaints as $cmp)
+                                    <tr>
+                                        <td class="fw-bold text-primary">{{ $cmp->tracking_code }}</td>
+                                        <td>
+                                            <strong class="text-navy d-block">{{ $cmp->student_name }}</strong>
+                                            <small class="text-muted">{{ $cmp->registration_number ?: 'N/A' }} &bull; {{ $cmp->department?->code ?? 'General' }}</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary-subtle text-secondary mb-1">{{ $cmp->category }}</span>
+                                            <strong class="d-block text-navy">{{ $cmp->subject }}</strong>
+                                            <small class="text-muted">{{ $cmp->message }}</small>
+                                        </td>
+                                        <td>
+                                            <form action="{{ route('admin.complaints.update', $cmp->id) }}" method="POST" class="d-flex flex-column gap-1">
+                                                @csrf
+                                                @method('PUT')
+                                                <div class="d-flex gap-1">
+                                                    <select name="status" class="form-select form-select-sm" style="width: 120px;">
+                                                        <option value="pending" {{ $cmp->status === 'pending' ? 'selected' : '' }}>Pending</option>
+                                                        <option value="in_review" {{ $cmp->status === 'in_review' ? 'selected' : '' }}>In Review</option>
+                                                        <option value="resolved" {{ $cmp->status === 'resolved' ? 'selected' : '' }}>Resolved</option>
+                                                    </select>
+                                                    <button type="submit" class="btn btn-sm btn-success rounded-pill px-3">Update</button>
+                                                </div>
+                                                <input type="text" name="admin_reply" class="form-control form-control-sm" value="{{ $cmp->admin_reply }}" placeholder="Reply to student...">
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <form action="{{ route('admin.complaints.destroy', $cmp->id) }}" method="POST" onsubmit="return confirm('Delete complaint?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2"><i class="bi bi-trash"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="5" class="text-center text-muted py-4">No complaints submitted yet.</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>

@@ -270,15 +270,15 @@
                     {{-- ----------------------------------------------------
                          EXECUTIVE LEADERSHIP & PRINCIPAL
                          ---------------------------------------------------- --}}
-                    <!-- Principal: Engr. Syed Shabi ull Hassan -->
-                    <div class="col-12 faculty-item" data-dept="leadership" data-name="Engr. Syed shabi ull Hassan Principal Head of Institute" data-subject="Institutional Leadership Governance Quality DAE Academic Head">
+                    <!-- Principal: Engr. Syed Shabi Hassan -->
+                    <div class="col-12 faculty-item" data-dept="leadership" data-name="Engr. Syed Shabi Hassan Principal Head of Institute" data-subject="Institutional Leadership Governance Quality DAE Academic Head">
                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative" style="background: linear-gradient(135deg, #0b1a30 0%, #172554 100%);">
                             <div class="card-body p-4 p-md-5 text-white position-relative">
                                 <div class="row align-items-center g-4">
                                     <div class="col-md-auto text-center text-md-start">
                                         <div class="position-relative d-inline-block">
                                             <div class="rounded-4 p-1 bg-white bg-opacity-20 shadow-lg border border-2 border-warning overflow-hidden" style="width: 140px; height: 140px;">
-                                                <img src="{{ asset('images/faculty/principal.jpg') }}?v=2" alt="Engr. Syed Shabiaull Hassan" class="w-100 h-100 object-fit-cover rounded-3" style="object-position: center top;">
+                                                <img src="{{ asset('images/faculty/principal.jpg') }}?v=2" alt="Engr. Syed Shabi Hassan" class="w-100 h-100 object-fit-cover rounded-3" style="object-position: center top;">
                                             </div>
                                             <span class="badge bg-warning text-dark position-absolute bottom-0 start-50 translate-middle-x rounded-pill px-2.5 py-1 small fw-bold shadow-sm text-nowrap">
                                                 <i class="bi bi-star-fill me-1"></i> Principal
@@ -293,7 +293,7 @@
                                             <span class="badge bg-warning-subtle text-warning border border-warning rounded-pill px-3 py-1 small fw-bold">Executive Leadership</span>
                                             <span class="badge bg-white bg-opacity-10 text-white-50 rounded-pill px-2.5 py-1 small">GPI-PRIN-001</span>
                                         </div>
-                                        <h3 class="fw-extrabold text-white mb-1">Engr. Syed Shabiaull Hassan</h3>
+                                        <h3 class="fw-extrabold text-white mb-1">Engr. Syed Shabi Hassan</h3>
                                         <p class="text-white-50 mb-3 fs-6">
                                             Principal &bull; Government Polytechnic Institute, Gilgit (Directorate of Technical Education, GB)
                                         </p>
@@ -314,7 +314,7 @@
                                         <div class="d-flex flex-wrap align-items-center gap-2">
                                             <button type="button" 
                                                     class="btn btn-warning rounded-pill px-4 py-2 fw-bold text-dark shadow-sm view-profile-btn"
-                                                    data-name="Engr. Syed Shabiaull Hassan"
+                                                    data-name="Engr. Syed Shabi Hassan"
                                                     data-dept="Executive Leadership"
                                                     data-role="Principal / Head of Institute"
                                                     data-qual="Engineering &amp; Institutional Management"
@@ -441,15 +441,15 @@
                         </div>
                     </div>
 
-                    <!-- 3. Tasnia -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="cit" data-name="Tasnia" data-subject="CIT-114 CIT-322 Comp-122 CIT-212 Computer Programming Applications BS Information Technology">
+                    <!-- 3. Syeda Tasnia Zahra -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="cit" data-name="Syeda Tasnia Zahra" data-subject="CIT-114 CIT-322 Comp-122 CIT-212 Computer Programming Applications BS Information Technology">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-cit overflow-hidden p-0 border border-2 border-primary shadow-sm">
-                                    <img src="{{ asset('images/faculty/tasnia_avatar.jpg') }}?v=1" alt="Tasnia" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
+                                    <img src="{{ asset('images/faculty/tasnia_avatar.jpg') }}?v=1" alt="Syeda Tasnia Zahra" class="w-100 h-100 object-fit-cover" style="object-position: center top;">
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Tasnia</h5>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Syeda Tasnia Zahra</h5>
                                     <small class="text-secondary d-block">Instructor in Computing</small>
                                 </div>
                             </div>
@@ -468,7 +468,7 @@
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Tasnia"
+                                        data-name="Syeda Tasnia Zahra"
                                         data-dept="Computer Information Technology (CIT)"
                                         data-role="Instructor in Computing &amp; Programming"
                                         data-qual="BS Information Technology"
@@ -628,44 +628,46 @@
                         </div>
                     </div>
 
-                    <!-- 7. Hadi -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="et" data-name="Hadi" data-subject="ET-121 ET-263 ET-353 Drawing Utilization Telecom">
+                    <!-- 7. Abdul Hadi -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="et" data-name="Abdul Hadi" data-subject="ET-303 ET-373 ET-283 CIT-343 Telecommunication Industrial Electronics Basic Electronics Microprocessor">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-et">
-                                    HA
+                                <div class="teacher-avatar-box avatar-et overflow-hidden p-0 border border-2 border-warning shadow-sm bg-white">
+                                    <img src="{{ asset('images/faculty/hadi_avatar.jpg') }}?v=1" alt="Abdul Hadi" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Hadi</h5>
-                                    <small class="text-secondary d-block">Instructor (Circuits &amp; Wiring)</small>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Abdul Hadi</h5>
+                                    <small class="text-secondary d-block">Instructor (Electrical Engineering Technology)</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-warning me-1"></i> <strong>Qualification:</strong> B.Tech Electrical Technology</div>
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-warning me-1"></i> <strong>Qualification:</strong> B.Tech Electrical / Electronics</div>
                                 <div class="text-muted mb-1"><i class="bi bi-person-badge text-warning me-1"></i> <strong>Employee ID:</strong> GPI-ET-203</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-warning me-1"></i> <strong>Office:</strong> Electrical Drawing Hall</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-warning me-1"></i> <strong>Office:</strong> Electrical Engineering Technology Lab</div>
                             </div>
                             <div class="mb-3">
                                 <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">ET-121: Basic Wiring</span>
-                                    <span class="badge-subject">ET-263: Utilization</span>
-                                    <span class="badge-subject">ET-353: Telecom &amp; HV</span>
+                                    <span class="badge-subject">ET-303: Telecommunication</span>
+                                    <span class="badge-subject">ET-373: Industrial Electronics</span>
+                                    <span class="badge-subject">ET-283: Basic Electronics</span>
+                                    <span class="badge-subject">CIT-343: Microprocessor</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Hadi"
-                                        data-dept="Electrical Technology (ET)"
-                                        data-role="Instructor in Electrical Circuits, Wiring &amp; Utilization"
+                                        data-name="Abdul Hadi"
+                                        data-dept="Electrical Engineering Technology (ET)"
+                                        data-role="Instructor in Electrical Engineering Technology"
                                         data-qual="B.Tech Electrical / Electronics"
                                         data-emp="GPI-ET-203"
                                         data-email="hadi@gpi.edu.pk"
-                                        data-office="Wiring Lab &amp; Drafting Hall"
-                                        data-subjects="ET-121 (Basic Electrical Drawing &amp; Wiring), ET-263 (Utilization of Electrical Energy), ET-353 (Telecommunication &amp; High Voltage)"
-                                        data-schedule="Electrical-1st: Mon-Sat (Per 2) &bull; Electrical-2nd: Mon-Sat (Per 5) &bull; Electrical-3rd: Mon-Sat (Per 3)"
-                                        data-initials="HA"
+                                        data-office="Electrical Engineering Technology Lab"
+                                        data-subjects="ET-303 (Telecommunication), ET-373 (Industrial Electronics), ET-283 (Basic Electronics), CIT-343 (Microprocessor)"
+                                        data-schedule="Electrical &amp; CIT Classes (Mon-Sat)"
+                                        data-photo="{{ asset('images/faculty/hadi.jpg') }}?v=1"
+                                        data-initials="AH"
                                         data-color="avatar-et">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -673,43 +675,45 @@
                         </div>
                     </div>
 
-                    <!-- 8. Iqbal -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="et" data-name="Iqbal" data-subject="ET-213 ET-242 Power Engineering Electrical Mathematics">
+                    <!-- 8. Iqbal Haider -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="et" data-name="Iqbal Haider" data-subject="CIT-124 ET-273 ET-345 Basic Electronics Measurements Instrumentation Transmission Distribution Protection">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-et">
-                                    IQ
+                                <div class="teacher-avatar-box avatar-et overflow-hidden p-0 border border-2 border-warning shadow-sm bg-white">
+                                    <img src="{{ asset('images/faculty/iqbal_avatar.jpg') }}?v=2" alt="Iqbal Haider" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Iqbal</h5>
-                                    <small class="text-secondary d-block">Senior Instructor (Electrical Engineering)</small>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Iqbal Haider</h5>
+                                    <small class="text-secondary d-block">Instructor (Electrical Engineering Technology)</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
                                 <div class="text-muted mb-1"><i class="bi bi-mortarboard text-warning me-1"></i> <strong>Qualification:</strong> B.Sc Electrical Engineering</div>
-                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-warning me-1"></i> <strong>Employee ID:</strong> GPI-ET-204</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-warning me-1"></i> <strong>Office:</strong> Electrical Block Room 1</div>
+                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-warning me-1"></i> <strong>Employee ID:</strong> GPI-CT-109</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-warning me-1"></i> <strong>Office:</strong> Electrical Engineering Technology Lab</div>
                             </div>
                             <div class="mb-3">
                                 <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">ET-213: AC Machines</span>
-                                    <span class="badge-subject">ET-242: Instruments</span>
+                                    <span class="badge-subject">CIT-124: Basic Electronics</span>
+                                    <span class="badge-subject">ET-273: Measurements &amp; Instrumentation</span>
+                                    <span class="badge-subject">ET-345: Transmission, Distribution &amp; Protection</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Iqbal"
-                                        data-dept="Electrical Technology (ET)"
-                                        data-role="Senior Instructor (Electrical Engineering)"
+                                        data-name="Iqbal Haider"
+                                        data-dept="Electrical Engineering Technology (ET)"
+                                        data-role="Instructor in Electrical Engineering Technology"
                                         data-qual="B.Sc Electrical Engineering"
-                                        data-emp="GPI-ET-204"
+                                        data-emp="GPI-CT-109"
                                         data-email="iqbal@gpi.edu.pk"
-                                        data-office="Electrical Block Room 1"
-                                        data-subjects="ET-213 (AC Machines &amp; Power Transformers), ET-242 (Electrical Instruments)"
-                                        data-schedule="Electrical 2nd &amp; 3rd Year"
-                                        data-initials="IQ"
+                                        data-office="Electrical Engineering Technology Lab"
+                                        data-subjects="CIT-124 (Basic Electronics), ET-273 (Measurements &amp; Instrumentation), ET-345 (Transmission, Distribution &amp; Protection)"
+                                        data-schedule="CIT 1st Year &amp; Electrical 2nd &amp; 3rd Year (Mon-Sat)"
+                                        data-photo="{{ asset('images/faculty/iqbal.jpg') }}?v=2"
+                                        data-initials="IH"
                                         data-color="avatar-et">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -1001,6 +1005,52 @@
                         </div>
                     </div>
 
+                    <!-- 15. Khurram Abbas -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="ct" data-name="Khurram Abbas" data-subject="English R-26 Gen 221 ENG-112 Gen-111 Mgt-211 Gen-311 Civil Engineering Technology">
+                        <div class="faculty-card p-4 shadow-xs">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="teacher-avatar-box avatar-ct overflow-hidden p-0 border border-2 border-success shadow-sm bg-white">
+                                    <img src="{{ asset('images/faculty/khurram_avatar.jpg') }}?v=1" alt="Khurram Abbas" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Khurram Abbas</h5>
+                                    <small class="text-secondary d-block">Instructor (English)</small>
+                                </div>
+                            </div>
+                            <div class="mb-3 small">
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-success me-1"></i> <strong>Qualification:</strong> MA / BS English</div>
+                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-success me-1"></i> <strong>Employee ID:</strong> GPI-GEN-403</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-success me-1"></i> <strong>Office:</strong> Civil Engineering Technology Block</div>
+                            </div>
+                            <div class="mb-3">
+                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="badge-subject">English (R-26)</span>
+                                    <span class="badge-subject">Gen (221)</span>
+                                    <span class="badge-subject">ENG-112 / MGT-211</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
+                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold view-profile-btn"
+                                        data-name="Khurram Abbas"
+                                        data-dept="Civil Engineering Technology (CT)"
+                                        data-role="Instructor (English)"
+                                        data-qual="MA / BS English"
+                                        data-emp="GPI-GEN-403"
+                                        data-email="khurram@gpi.edu.pk"
+                                        data-office="Civil Engineering Technology Block"
+                                        data-subjects="English (R-26), Gen (221), ENG-112 (Technical English), MGT-211"
+                                        data-schedule="Civil 1st &amp; 2nd Year, CIT &amp; Electrical Classes (Mon-Sat)"
+                                        data-photo="{{ asset('images/faculty/khurram.jpg') }}?v=1"
+                                        data-initials="KA"
+                                        data-color="avatar-ct">
+                                    View Profile <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
 
                     {{-- ----------------------------------------------------
                          D. GENERAL TEACHERS & APPLIED SCIENCES (6)
@@ -1098,60 +1148,16 @@
                         </div>
                     </div>
 
-                    <!-- 18. Khurram -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Khurram" data-subject="Gen-111 Mgt-211 Gen-311 Mgt-331 Eng-112 Islamiat Management">
-                        <div class="faculty-card p-4 shadow-xs">
-                            <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-gen">
-                                    KH
-                                </div>
-                                <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Khurram</h5>
-                                    <small class="text-secondary d-block">Senior Instructor (General Studies &amp; Mgt)</small>
-                                </div>
-                            </div>
-                            <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-indigo me-1"></i> <strong>Qualification:</strong> MBA / M.Sc Management</div>
-                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-indigo me-1"></i> <strong>Employee ID:</strong> GPI-GEN-403</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-indigo me-1"></i> <strong>Office:</strong> Management Block Room 4</div>
-                            </div>
-                            <div class="mb-3">
-                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
-                                <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">ENG-112 (CIT 1st)</span>
-                                    <span class="badge-subject">Mgt-211 / MGM-221</span>
-                                    <span class="badge-subject">Gen-311 / Mgt-331</span>
-                                </div>
-                            </div>
-                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                                <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
-                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Khurram"
-                                        data-dept="General Faculty (General Studies &amp; Management)"
-                                        data-role="Senior Instructor (General Studies &amp; Industrial Management)"
-                                        data-qual="MBA / M.Sc Management Sciences"
-                                        data-emp="GPI-GEN-403"
-                                        data-email="khurram@gpi.edu.pk"
-                                        data-office="Management Block Room 4, 1st Floor"
-                                        data-subjects="ENG-112 (Technical English), Gen-111 (Islamiat &amp; Pak Studies), Mgt-211 (Industrial Management), Gen-311 (Human Relations)"
-                                        data-schedule="Computer-1st: Mon, Tue, Wed, Thu &bull; Computer-2nd: Mon-Sat (Per 5) &bull; Computer-3rd: Mon-Sat (Per 4) &bull; Electrical &amp; Civil Classes"
-                                        data-initials="KH"
-                                        data-color="avatar-gen">
-                                    View Profile <i class="bi bi-arrow-right ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
 
-                    <!-- 19. Arifa Riaz -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Arifa Riaz" data-subject="Math-123 CIT-244 CIT-334 Graphic Design Networks Office Automation">
+                    <!-- 19. Arifa Zahra -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Arifa Zahra" data-subject="Math-123 CIT-244 CIT-334 Graphic Design Networks Office Automation">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-gen">
-                                    AR
+                                    AZ
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Arifa Riaz</h5>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Arifa Zahra</h5>
                                     <small class="text-secondary d-block">Instructor (General Computing &amp; Math)</small>
                                 </div>
                             </div>
@@ -1171,7 +1177,7 @@
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Arifa Riaz"
+                                        data-name="Arifa Zahra"
                                         data-dept="General Faculty (Applied Mathematics &amp; Computing)"
                                         data-role="Instructor (General Computing &amp; Mathematics)"
                                         data-qual="MS Information Security"
@@ -1180,7 +1186,7 @@
                                         data-office="General Block Room 2"
                                         data-subjects="Math-123 (Applied Mathematics), CIT-244 (Graphic Design &amp; Office Automation), CIT-334 (Data Comm &amp; Networks)"
                                         data-schedule="General &amp; Applied Sessions across 1st-3rd Year DAE"
-                                        data-initials="AR"
+                                        data-initials="AZ"
                                         data-color="avatar-gen">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -1272,6 +1278,51 @@
                                         data-subjects="Islamiat, Pakistan Studies &amp; General Education"
                                         data-schedule="Mon-Sat: General Education Lectures across 1st-3rd Year DAE"
                                         data-initials="SU"
+                                        data-color="avatar-gen">
+                                    View Profile <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 22. Sir Riaz -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Riaz Sir Riaz" data-subject="CIT-235 Hardware TTQ-111 GEN-111 GEN-301 Computer Hardware Architecture">
+                        <div class="faculty-card p-4 shadow-xs">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="teacher-avatar-box avatar-gen">
+                                    RZ
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Riaz</h5>
+                                    <small class="text-secondary d-block">Instructor (Hardware &amp; General Computing)</small>
+                                </div>
+                            </div>
+                            <div class="mb-3 small">
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-indigo me-1"></i> <strong>Qualification:</strong> BS Computer Science / Hardware</div>
+                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-indigo me-1"></i> <strong>Employee ID:</strong> GPI-GEN-408</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-indigo me-1"></i> <strong>Office:</strong> Hardware &amp; Repair Lab, Ground Floor</div>
+                            </div>
+                            <div class="mb-3">
+                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="badge-subject">CIT-235: Hardware</span>
+                                    <span class="badge-subject">TTQ-111</span>
+                                    <span class="badge-subject">GEN-111 / GEN-301</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
+                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold view-profile-btn"
+                                        data-name="Riaz"
+                                        data-dept="General Faculty (Hardware &amp; General Computing)"
+                                        data-role="Instructor in Computer Hardware Architecture &amp; General Computing"
+                                        data-qual="BS Computer Science / Hardware"
+                                        data-emp="GPI-GEN-408"
+                                        data-email="riaz@gpi.edu.pk"
+                                        data-office="Hardware &amp; Repair Lab, Ground Floor"
+                                        data-subjects="CIT-235 (Hardware), TTQ-111, GEN-111, GEN-301"
+                                        data-schedule="CIT 1st, CIT 2nd &amp; Civil 3rd Year (Mon-Sat)"
+                                        data-initials="RZ"
                                         data-color="avatar-gen">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>

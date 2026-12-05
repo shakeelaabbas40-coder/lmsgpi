@@ -1,212 +1,168 @@
 <!-- ========================================================
-     Section 4: Main Dashboard Service Cards (12 Clickable Cards)
-     4-Column Desktop Responsive Grid
+     Main Learning Management System Portal Hub
+     Refined Frosted-Glass Module Tiles over Real GPI Campus Aerial Photo
      ======================================================== -->
-<section id="services" class="py-5 bg-light-subtle position-relative overflow-hidden" style="background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);">
-    <div class="container-xl py-3 position-relative z-1">
-        <!-- Section Header -->
-        <div class="text-center mb-5">
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1-5 rounded-pill bg-primary-subtle text-primary small fw-bold mb-2 shadow-2xs">
-                <i class="bi bi-grid-3x3-gap-fill"></i> Centralized Academic Services
+<section id="services" class="gpi-portal-canvas py-5 flex-grow-1 d-flex align-items-center">
+    <div class="container-xl py-2 position-relative z-1">
+
+        <!-- Centered Frosted Glass Header -->
+        <div class="text-center mb-4 mb-lg-5">
+            <div class="portal-hero-glass mx-auto">
+                <h1 class="fw-bold text-navy h2 h1-lg mb-1">Learning Management System</h1>
+                <p class="text-secondary small mb-3">
+                    Access your academic portal, courses, and student services &mdash; <strong>Government Polytechnic Institute, Gilgit</strong>
+                </p>
+                <div class="d-flex justify-content-center flex-wrap gap-2">
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold shadow-xs" data-bs-toggle="modal" data-bs-target="#videoModal">
+                        <i class="bi bi-play-circle-fill me-1"></i> Campus Showcase Video
+                    </button>
+                    <a href="{{ route('portal.contact') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                        <i class="bi bi-info-circle me-1"></i> Access Guide &amp; Contact
+                    </a>
+                    @auth
+                        <a href="{{ Auth::user()->isAdmin() ? route('admin.panel') : route('home') }}" class="btn btn-success btn-sm rounded-pill px-3 fw-semibold shadow-xs">
+                            <i class="bi bi-speedometer2 me-1"></i> Open My Portal
+                        </a>
+                    @endauth
+                </div>
             </div>
-            <div class="d-flex align-items-center justify-content-center gap-3 mb-2">
-                <span class="section-divider-line d-none d-sm-block"></span>
-                <h2 class="fw-bold text-navy section-title mb-0">Main Academic Services &amp; Portals</h2>
-                <span class="section-divider-line d-none d-sm-block"></span>
-            </div>
-            <p class="text-secondary fs-6 mb-0" style="max-width: 600px; margin: 0 auto;">
-                Quickly access all student, faculty, and administrative portals, examination dates, attendance logs, and college resources.
-            </p>
         </div>
 
-        <!-- 8 Main Academic Services & Portal Cards Grid (Responsive: 4 columns on desktop) -->
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-            
-            <!-- Card 1: Student Login -->
+        <!-- 12 GPI LMS Module Cards (3 Rows x 4 Columns) -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+            <!-- 1. Faculty Login -->
             <div class="col">
-                <a href="{{ Auth::check() ? route('home') : '#' }}" 
-                   class="card service-card h-100 shadow-xs" 
-                   @if(!Auth::check()) data-bs-toggle="modal" data-bs-target="#studentPortalModal" data-sp-tab="sp-courses" @endif>
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="service-icon-box">
-                            <i class="bi bi-mortarboard-fill fs-4"></i>
-                        </div>
-                        <span class="badge bg-primary text-white rounded-pill px-2-5 py-1 small fw-semibold">Student Portal</span>
+                <a href="{{ Auth::check() && Auth::user()->isTeacher() ? route('home') : route('login') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                        <i class="bi bi-person-badge-fill"></i>
                     </div>
-                    <h5 class="fw-bold text-navy mb-1">Student Login</h5>
-                    <p class="text-secondary small mb-3">Courses, Assignments, Attendance &amp; Results.</p>
-                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">Open Student Hub</span>
-                        <div class="service-arrow-btn">
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
-                    </div>
+                    <h5 class="portal-tile-title">Faculty Login</h5>
+                    <p class="portal-tile-sub">Attendance, Marks &amp; Profile</p>
                 </a>
             </div>
 
-            <!-- Card 2: Teacher Login -->
+            <!-- 2. Student Login -->
             <div class="col">
-                <a href="{{ Auth::check() && Auth::user()->isTeacher() ? route('home') : '#teacher-portal' }}" 
-                   class="card service-card h-100 shadow-xs" 
-                   @if(!Auth::check() || !Auth::user()->isTeacher()) data-bs-toggle="modal" data-bs-target="#teacherPortalModal" @endif>
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="service-icon-box">
-                            <i class="bi bi-person-workspace fs-4"></i>
-                        </div>
-                        <span class="badge bg-success-subtle text-success rounded-pill px-2-5 py-1 small fw-semibold">Faculty Portal</span>
+                <a href="{{ Auth::check() && Auth::user()->isStudent() ? route('home') : route('login') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
+                        <i class="bi bi-mortarboard-fill"></i>
                     </div>
-                    <h5 class="fw-bold text-navy mb-1">Teacher Login</h5>
-                    <p class="text-secondary small mb-3">Faculty Profiles, Attendance &amp; Classes.</p>
-                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">Open Teacher Hub</span>
-                        <div class="service-arrow-btn">
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
-                    </div>
+                    <h5 class="portal-tile-title">Student Login</h5>
+                    <p class="portal-tile-sub">Sign in with Reg No (2023-gpi-...)</p>
                 </a>
             </div>
 
-            <!-- Card 3: Parent Portal -->
+            <!-- 3. Print Admit Card -->
             <div class="col">
-                <a href="{{ route('login') }}" class="card service-card h-100 shadow-xs">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="service-icon-box">
-                            <i class="bi bi-people-fill fs-4"></i>
-                        </div>
-                        <span class="badge bg-warning-subtle text-dark rounded-pill px-2-5 py-1 small fw-semibold">Parent</span>
+                <a href="{{ route('portal.admit') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #6366f1, #4338ca);">
+                        <i class="bi bi-card-heading"></i>
                     </div>
-                    <h5 class="fw-bold text-navy mb-1">Parent Portal</h5>
-                    <p class="text-secondary small mb-3">Track your child's progress.</p>
-                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">Open Portal</span>
-                        <div class="service-arrow-btn">
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
-                    </div>
+                    <h5 class="portal-tile-title">Print Admit Card</h5>
+                    <p class="portal-tile-sub">Fetch Exam Slip by Reg No</p>
                 </a>
             </div>
 
-            <!-- Card 4: Student Support -->
+            <!-- 4. Admin Panel -->
             <div class="col">
-                <a href="#support" class="card service-card h-100 shadow-xs" data-bs-toggle="modal" data-bs-target="#supportModal">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="service-icon-box">
-                            <i class="bi bi-headset fs-4"></i>
-                        </div>
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2-5 py-1 small fw-semibold">24/7 Help</span>
+                <a href="{{ Auth::check() && Auth::user()->isAdmin() ? route('admin.panel') : route('login') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #0f172a, #1e3a8a);">
+                        <i class="bi bi-shield-lock-fill"></i>
                     </div>
-                    <h5 class="fw-bold text-navy mb-1">Student Support</h5>
-                    <p class="text-secondary small mb-3">Get help whenever you need.</p>
-                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">Get Support</span>
-                        <div class="service-arrow-btn">
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
-                    </div>
+                    <h5 class="portal-tile-title">Admin Control Panel</h5>
+                    <p class="portal-tile-sub">Depts, Students, Faculty &amp; Exams</p>
                 </a>
             </div>
 
-            <!-- Card 5: Notices -->
+            <!-- 5. Generate Fee Challan -->
             <div class="col">
-                <a href="#features" class="card service-card h-100 shadow-xs" data-bs-toggle="modal" data-bs-target="#noticesModal">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="service-icon-box">
-                            <i class="bi bi-bell-fill fs-4"></i>
-                        </div>
-                        <span class="badge bg-danger-subtle text-danger rounded-pill px-2-5 py-1 small fw-semibold">Announcements</span>
+                <a href="{{ route('portal.challan') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #d97706, #b45309);">
+                        <i class="bi bi-receipt-cutoff"></i>
                     </div>
-                    <h5 class="fw-bold text-navy mb-1">Notices</h5>
-                    <p class="text-secondary small mb-3">Stay updated with latest news.</p>
-                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">Read Notices</span>
-                        <div class="service-arrow-btn">
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
-                    </div>
+                    <h5 class="portal-tile-title">Generate Fee Challan</h5>
+                    <p class="portal-tile-sub">Admission, Semester &amp; Exam Fees</p>
                 </a>
             </div>
 
-            <!-- Card 6: Timetable -->
+            <!-- 6. Parent Portal -->
             <div class="col">
-                <a href="#timetable" class="card service-card h-100 shadow-xs" data-bs-toggle="modal" data-bs-target="#timetableModal">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="service-icon-box">
-                            <i class="bi bi-clock-history fs-4"></i>
-                        </div>
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2-5 py-1 small fw-semibold">Weekly</span>
+                <a href="{{ Auth::check() && Auth::user()->isParent() ? route('home') : route('login') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #0d9488, #0f766e);">
+                        <i class="bi bi-people-fill"></i>
                     </div>
-                    <h5 class="fw-bold text-navy mb-1">Timetable</h5>
-                    <p class="text-secondary small mb-3">View class timetable.</p>
-                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">Open Schedule</span>
-                        <div class="service-arrow-btn">
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
-                    </div>
+                    <h5 class="portal-tile-title">Parent Portal</h5>
+                    <p class="portal-tile-sub">Monitor Child Progress</p>
                 </a>
             </div>
 
-            <!-- Card 7: Date Sheet -->
+            <!-- 7. Student Complaint -->
             <div class="col">
-                <a href="#datesheet" class="card service-card h-100 shadow-xs" data-bs-toggle="modal" data-bs-target="#dateSheetModal">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="service-icon-box">
-                            <i class="bi bi-file-earmark-text-fill fs-4"></i>
-                        </div>
-                        <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2-5 py-1 small fw-semibold">Exams 2026</span>
+                <a href="{{ route('portal.complaints') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #e11d48, #be123c);">
+                        <i class="bi bi-journal-text"></i>
                     </div>
-                    <h5 class="fw-bold text-navy mb-1">Date Sheet</h5>
-                    <p class="text-secondary small mb-3">Check examination dates.</p>
-                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">View Dates</span>
-                        <div class="service-arrow-btn">
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
-                    </div>
+                    <h5 class="portal-tile-title">Student Complaint</h5>
+                    <p class="portal-tile-sub">Submit Academic / LMS Issue</p>
                 </a>
             </div>
 
-            <!-- Card 8: Events -->
+            <!-- 8. Track Complaint -->
             <div class="col">
-                <a href="#events" class="card service-card h-100 shadow-xs" data-bs-toggle="modal" data-bs-target="#eventsModal">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="service-icon-box">
-                            <i class="bi bi-calendar-event-fill fs-4"></i>
-                        </div>
-                        <span class="badge bg-success-subtle text-success rounded-pill px-2-5 py-1 small fw-semibold">Campus</span>
+                <a href="{{ route('portal.complaints') }}#track-complaint" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #0891b2, #0e7490);">
+                        <i class="bi bi-search"></i>
                     </div>
-                    <h5 class="fw-bold text-navy mb-1">Events</h5>
-                    <p class="text-secondary small mb-3">Explore upcoming events.</p>
-                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small fw-semibold text-primary">See Calendar</span>
-                        <div class="service-arrow-btn">
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
+                    <h5 class="portal-tile-title">Track Complaint</h5>
+                    <p class="portal-tile-sub">Check Resolution via Code</p>
+                </a>
+            </div>
+
+            <!-- 9. Departments (CIT, ET, CT) -->
+            <div class="col">
+                <a href="{{ route('departments.index') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #059669, #047857);">
+                        <i class="bi bi-building-fill"></i>
                     </div>
+                    <h5 class="portal-tile-title">Departments &amp; Courses</h5>
+                    <p class="portal-tile-sub">CIT, Electrical &amp; Civil (1st–3rd Yr)</p>
+                </a>
+            </div>
+
+            <!-- 10. Faculty Directory -->
+            <div class="col">
+                <a href="{{ route('faculty') }}" class="portal-tile-card">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #4f46e5, #3730a3);">
+                        <i class="bi bi-person-lines-fill"></i>
+                    </div>
+                    <h5 class="portal-tile-title">Faculty Directory</h5>
+                    <p class="portal-tile-sub">Profiles, Subjects &amp; Credentials</p>
+                </a>
+            </div>
+
+            <!-- 11. Timetable & Date Sheet -->
+            <div class="col">
+                <a href="#timetable" class="portal-tile-card" data-bs-toggle="modal" data-bs-target="#timetableModal">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #0284c7, #1d4ed8);">
+                        <i class="bi bi-calendar3-week-fill"></i>
+                    </div>
+                    <h5 class="portal-tile-title">Class Timetable</h5>
+                    <p class="portal-tile-sub">Weekly Class Schedules</p>
+                </a>
+            </div>
+
+            <!-- 12. Official Notices -->
+            <div class="col">
+                <a href="#notices" class="portal-tile-card" data-bs-toggle="modal" data-bs-target="#noticesModal">
+                    <div class="portal-tile-icon" style="background: linear-gradient(135deg, #ea580c, #c2410c);">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+                    <h5 class="portal-tile-title">College Notices</h5>
+                    <p class="portal-tile-sub">Live Circulars &amp; Date Sheet</p>
                 </a>
             </div>
 
         </div>
     </div>
 </section>
-
-<!-- Automatic Tab Switcher for Student Portal Modal -->
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const studentModal = document.getElementById('studentPortalModal');
-        if (studentModal) {
-            studentModal.addEventListener('show.bs.modal', function (event) {
-                const triggerBtn = event.relatedTarget;
-                if (triggerBtn) {
-                    const tabId = triggerBtn.getAttribute('data-sp-tab');
-                    if (tabId) {
-                        const targetTabBtn = document.getElementById(tabId + '-tab');
-                        if (targetTabBtn) {
-                            targetTabBtn.click();
-                        }
-                    }
-                }
-            });
-        }
-    });
-</script>

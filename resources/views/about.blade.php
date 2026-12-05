@@ -292,11 +292,11 @@
                         <div class="col-lg-3 text-center">
                             <div class="d-inline-block position-relative mb-2">
                                 <div class="rounded-circle p-1 bg-white shadow border border-3 border-primary overflow-hidden mx-auto" style="width: 150px; height: 150px;">
-                                    <img src="{{ asset('images/principal.jpg') }}?v=2" alt="Engr. Syed Shabiaull Hassan - Principal GPI Gilgit" class="w-100 h-100 object-fit-cover rounded-circle" style="object-position: center top;">
+                                    <img src="{{ asset('images/principal.jpg') }}?v=2" alt="Engr. Syed Shabi Hassan - Principal GPI Gilgit" class="w-100 h-100 object-fit-cover rounded-circle" style="object-position: center top;">
                                 </div>
                                 <span class="badge bg-primary text-white position-absolute bottom-0 start-50 translate-middle-x rounded-pill px-3 py-1 small fw-bold shadow-sm">Principal</span>
                             </div>
-                            <h5 class="fw-bold text-navy mt-2 mb-0">Engr. Syed Shabiaull Hassan</h5>
+                            <h5 class="fw-bold text-navy mt-2 mb-0">Engr. Syed Shabi Hassan</h5>
                             <span class="badge bg-primary-subtle text-primary rounded-pill px-2-5 py-0-5 small fw-semibold mt-1">Head of Institute</span>
                             <p class="text-secondary small mt-1 mb-0">Government Polytechnic Institute, Gilgit</p>
                         </div>

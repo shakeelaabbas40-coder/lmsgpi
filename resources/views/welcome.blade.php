@@ -30,30 +30,15 @@
     <script>(function(){document.documentElement.setAttribute('data-bs-theme',localStorage.getItem('gpi-theme')||'light');})();</script>
     <link rel="stylesheet" href="{{ asset('css/gpi.css') }}?v={{ filemtime(public_path('css/gpi.css')) }}">
 </head>
-<body class="gpi-body">
+<body class="gpi-body d-flex flex-column min-vh-100">
 
     {{-- Top Navbar / Header Section --}}
     @include('sections.navbar')
 
     {{-- Main Content Sections --}}
-    <main>
-        {{-- Hero Section --}}
-        @include('sections.hero')
-
-        {{-- Main Dashboard Service Cards (12 Cards Grid) --}}
+    <main class="flex-grow-1 d-flex flex-column">
+        {{-- Main Portal Hub over Real GPI Campus Photo (Nothing below before footer) --}}
         @include('sections.services')
-
-        {{-- Our Departments Section --}}
-        @include('sections.departments')
-
-        {{-- Learning Features Section --}}
-        @include('sections.features')
-
-        {{-- Why Choose GPI LMS? & Statistics Section --}}
-        @include('sections.why-choose')
-
-        {{-- Testimonial / Quote Banner Section --}}
-        @include('sections.quote')
     </main>
 
     {{-- Footer Section --}}

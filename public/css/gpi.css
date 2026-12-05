@@ -1012,3 +1012,158 @@ footer[id],
     border-top-color: var(--gpi-border);
     color: var(--gpi-text-secondary);
 }
+
+
+/* ========================================================
+   Real GPI Campus Background & Refined Frosted-Glass Theme
+   ======================================================== */
+.gpi-portal-canvas {
+    background: linear-gradient(180deg, rgba(11, 31, 58, 0.22) 0%, rgba(248, 250, 252, 0.26) 45%, rgba(11, 31, 58, 0.28) 100%),
+                url('../images/gpi-campus-real-bg.jpg') center center / cover fixed no-repeat;
+    position: relative;
+}
+
+[data-bs-theme="dark"] .gpi-portal-canvas {
+    background: linear-gradient(180deg, rgba(7, 17, 32, 0.56) 0%, rgba(10, 24, 46, 0.68) 100%),
+                url('../images/gpi-campus-real-bg.jpg') center center / cover fixed no-repeat;
+}
+
+.gpi-blue-navbar {
+    background: linear-gradient(90deg, #0b1f3a 0%, #10315c 58%, #15437c 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-bs-theme="dark"] .gpi-blue-navbar {
+    background: linear-gradient(90deg, #07111f 0%, #0b1a30 100%) !important;
+    border-bottom: 1px solid #1e3557 !important;
+}
+
+.gpi-blue-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-weight: 500;
+    border-radius: 50rem;
+    padding: 0.42rem 0.9rem !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gpi-blue-navbar .nav-link:hover,
+.gpi-blue-navbar .nav-link.nav-pill-active {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    box-shadow: none;
+}
+
+.portal-hero-glass {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 1.25rem;
+    padding: 1.45rem 2rem;
+    display: inline-block;
+    box-shadow: 0 12px 32px rgba(11, 31, 58, 0.12);
+}
+
+[data-bs-theme="dark"] .portal-hero-glass {
+    background: rgba(11, 26, 48, 0.82);
+    border-color: rgba(59, 130, 246, 0.28);
+}
+
+.portal-tile-card {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 1rem;
+    padding: 1.85rem 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 174px;
+    box-shadow: 0 8px 26px rgba(11, 31, 58, 0.11);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.portal-tile-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 16px 34px rgba(13, 110, 253, 0.18);
+    border-color: #60a5fa;
+}
+
+[data-bs-theme="dark"] .portal-tile-card {
+    background: rgba(13, 28, 50, 0.84);
+    border-color: rgba(59, 130, 246, 0.24);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+[data-bs-theme="dark"] .portal-tile-card:hover {
+    background: rgba(17, 36, 64, 0.95);
+    border-color: #3b82f6;
+}
+
+.portal-tile-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 0.95rem;
+    box-shadow: 0 8px 18px rgba(11, 31, 58, 0.18);
+}
+
+.portal-tile-title {
+    font-size: 1.03rem;
+    font-weight: 700;
+    color: var(--gpi-heading);
+    margin-bottom: 0.22rem;
+}
+
+.portal-tile-sub {
+    font-size: 0.78rem;
+    color: var(--gpi-text-secondary);
+    margin-bottom: 0;
+}
+
+.kiu-login-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 1.15rem;
+    box-shadow: 0 20px 46px rgba(11, 26, 48, 0.22);
+    max-width: 440px;
+    width: 100%;
+}
+
+[data-bs-theme="dark"] .kiu-login-card {
+    background: rgba(13, 28, 50, 0.9);
+    border-color: rgba(59, 130, 246, 0.28);
+}
+
+.kiu-pill-input {
+    border-radius: 50rem !important;
+    padding: 0.68rem 1.1rem;
+    border: 1.5px solid #2563eb;
+}
+
+.kiu-pill-input-group .form-control {
+    border-radius: 50rem 0 0 50rem !important;
+    padding: 0.68rem 1.1rem;
+    border: 1.5px solid #cbd5e1;
+    border-right: 0;
+}
+
+.kiu-pill-input-group .btn {
+    border-radius: 0 50rem 50rem 0 !important;
+    background-color: #10315c;
+    color: #ffffff;
+    border: 1.5px solid #10315c;
+    padding-inline: 1rem;
+}

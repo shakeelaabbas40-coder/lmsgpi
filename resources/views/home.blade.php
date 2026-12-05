@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="py-4 py-lg-5 bg-light-subtle flex-grow-1">
+<div class="py-4 py-lg-5 gpi-portal-canvas flex-grow-1">
     <div class="container-xl">
 
         @if(session('success'))

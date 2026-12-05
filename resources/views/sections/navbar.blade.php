@@ -1,11 +1,11 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-2 border-bottom shadow-xs gpi-navbar">
+<nav class="navbar navbar-expand-lg navbar-dark gpi-blue-navbar sticky-top py-2 shadow-sm">
     <div class="container-xl">
         <!-- Brand Logo & Name -->
-        <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
-            <img src="{{ asset('images/logo.png') }}" alt="GPI Logo" class="brand-logo rounded-circle shadow-sm" width="50" height="50">
-            <div class="brand-text-wrapper ms-3 ps-3 border-start">
-                <span class="d-block brand-title fw-bold text-navy lh-1">GPI LMS</span>
-                <small class="d-block brand-subtitle text-muted mt-1">Government Polytechnic Institute, Gilgit</small>
+        <a class="navbar-brand d-flex align-items-center gap-2 text-white" href="{{ url('/') }}">
+            <img src="{{ asset('images/logo.png') }}" alt="GPI Logo" class="rounded-circle bg-white p-1 shadow-sm" width="44" height="44">
+            <div>
+                <span class="d-block fw-bold lh-1 fs-5 text-white">GPI LMS</span>
+                <small class="d-none d-sm-block text-white-50" style="font-size: 0.7rem;">Government Polytechnic Institute, Gilgit</small>
             </div>
         </a>
 
@@ -16,19 +16,13 @@
 
         <!-- Navigation Links & Actions -->
         <div class="collapse navbar-collapse" id="gpiNavMenu">
-            <!-- Center Menu Links -->
-            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-lg-2">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('/') ? 'nav-pill-active text-white' : 'text-dark' }} px-3 py-1-5 fw-semibold d-inline-flex align-items-center" href="{{ url('/') }}">
-                        <i class="bi bi-house-door-fill me-1-5"></i> Home
-                    </a>
+                    <a class="nav-link {{ request()->is('/') ? 'nav-pill-active' : '' }}" href="{{ url('/') }}">Home</a>
                 </li>
-                <li class="nav-item dropdown d-flex align-items-center">
-                    <a class="nav-link {{ request()->routeIs('departments.*') || request()->routeIs('department.*') ? 'nav-pill-active text-white' : 'text-dark' }} fw-medium px-2-5 d-inline-flex align-items-center" href="{{ route('departments.index') }}">
-                        <i class="bi bi-mortarboard-fill me-1-5 {{ request()->routeIs('departments.*') || request()->routeIs('department.*') ? '' : 'text-primary' }}"></i> Departments
-                    </a>
-                    <a class="nav-link dropdown-toggle dropdown-toggle-split px-1 text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle Departments submenu">
-                        <span class="visually-hidden">Toggle Departments</span>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {{ request()->routeIs('departments.*') || request()->routeIs('department.*') ? 'nav-pill-active' : '' }}" href="{{ route('departments.index') }}" data-bs-toggle="dropdown" aria-expanded="false">
+                        Departments
                     </a>
                     <ul class="dropdown-menu border-0 shadow-sm rounded-3 py-2">
                         <li><a class="dropdown-item py-2 fw-semibold" href="{{ route('departments.index') }}"><i class="bi bi-grid-fill me-2 text-primary"></i>All Departments</a></li>
@@ -36,54 +30,39 @@
                         <li><a class="dropdown-item py-2" href="{{ route('departments.show', 'CIT') }}"><i class="bi bi-laptop me-2 text-primary"></i>Computer Information Tech (CIT)</a></li>
                         <li><a class="dropdown-item py-2" href="{{ route('departments.show', 'ET') }}"><i class="bi bi-lightning-charge me-2 text-warning"></i>Electrical Technology</a></li>
                         <li><a class="dropdown-item py-2" href="{{ route('departments.show', 'CT') }}"><i class="bi bi-buildings me-2 text-success"></i>Civil Technology</a></li>
-                        @auth
-                            @if(Auth::user()->isAdmin())
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item py-2 text-primary fw-semibold" href="{{ route('admin.departments.index') }}"><i class="bi bi-gear-fill me-2"></i>Manage Departments</a></li>
-                            @endif
-                        @endauth
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="{{ url('/') }}#departments">
-                        <i class="bi bi-book-half me-1-5 text-primary"></i> Courses
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('faculty') ? 'nav-pill-active' : '' }}" href="{{ route('faculty') }}">Faculty</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="{{ url('/') }}#features">
-                        <i class="bi bi-bell-fill me-1-5 text-primary"></i> Notices
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('portal.tutorials') ? 'nav-pill-active' : '' }}" href="{{ route('portal.tutorials') }}">Tutorials</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('faculty') ? 'nav-pill-active text-white' : 'text-dark' }} fw-medium px-2-5 d-inline-flex align-items-center" href="{{ route('faculty') }}">
-                        <i class="bi bi-people-fill me-1-5 {{ request()->routeIs('faculty') ? '' : 'text-primary' }}"></i> Faculty
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('portal.policies') ? 'nav-pill-active' : '' }}" href="{{ route('portal.policies') }}">Policies</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('about') ? 'nav-pill-active text-white' : 'text-dark' }} fw-medium px-2-5 d-inline-flex align-items-center" href="{{ route('about') }}">
-                        <i class="bi bi-info-circle-fill me-1-5 {{ request()->routeIs('about') ? '' : 'text-primary' }}"></i> About
-                    </a>
+                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#faqsModal">FAQs</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark fw-medium px-2-5 d-inline-flex align-items-center" href="{{ url('/') }}#contact">
-                        <i class="bi bi-envelope-fill me-1-5 text-primary"></i> Contact
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('portal.challan') ? 'nav-pill-active' : '' }}" href="{{ route('portal.challan') }}">Online Challan</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('portal.contact') ? 'nav-pill-active' : '' }}" href="{{ route('portal.contact') }}">Contact</a>
                 </li>
             </ul>
 
-            <!-- Right Actions (Theme Toggle & Login Button) -->
-            <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
-                <!-- Theme Toggle Button -->
-                <button type="button" class="btn btn-outline-light text-dark rounded-circle theme-toggle-btn d-flex align-items-center justify-content-center p-0" id="themeToggleBtn" title="Toggle theme" style="width: 38px; height: 38px;">
-                    <i class="bi bi-sun text-secondary fs-5" id="themeIcon"></i>
+            <!-- Right Actions (Theme Toggle & Auth) -->
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                <button type="button" class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center p-0 shadow-xs" id="themeToggleBtn" title="Toggle theme" style="width: 36px; height: 36px;">
+                    <i class="bi bi-sun text-secondary fs-6" id="themeIcon"></i>
                 </button>
 
-                <!-- Auth Buttons -->
                 @if (Route::has('login'))
                     @auth
                         <div class="dropdown">
-                            <a class="btn btn-primary rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center shadow-sm dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                                <i class="bi bi-person-fill me-2"></i> {{ Auth::user()->name }}
+                            <a class="btn btn-light btn-sm text-primary rounded-pill px-3 py-1-5 fw-bold d-inline-flex align-items-center shadow-xs dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle me-1-5"></i> {{ Auth::user()->name }}
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-3 py-2">
                                 <li>
@@ -113,8 +92,8 @@
                             </ul>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center shadow-sm btn-login">
-                            <i class="bi bi-person-fill me-2"></i> Login <i class="bi bi-arrow-right ms-2"></i>
+                        <a href="{{ route('login') }}" class="btn btn-light btn-sm text-primary rounded-pill px-3 py-1-5 fw-bold d-inline-flex align-items-center shadow-xs">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Login
                         </a>
                     @endauth
                 @endif

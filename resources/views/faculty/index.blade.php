@@ -584,43 +584,46 @@
                         </div>
                     </div>
 
-                    <!-- 6. Adnan -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="et" data-name="Adnan" data-subject="ET-121 Power Lab Comp-122 Electrical">
+                    <!-- 6. Adnan Hussain -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="et" data-name="Adnan Hussain" data-subject="ET-203 DC Machines Batteries ET-253 Utilization of EE ET-326 AC Machines ET-332 Power Plant Energy Conservation Electrical Technology">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-et">
-                                    AD
+                                <div class="teacher-avatar-box avatar-et overflow-hidden p-0 border border-2 border-warning shadow-sm bg-white">
+                                    <img src="{{ asset('images/faculty/adnan_avatar.jpg') }}?v=1" alt="Adnan Hussain" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Adnan</h5>
-                                    <small class="text-secondary d-block">Instructor (Electrical Power &amp; Lab)</small>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Adnan Hussain</h5>
+                                    <small class="text-secondary d-block">Instructor (Electrical Technology)</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
                                 <div class="text-muted mb-1"><i class="bi bi-mortarboard text-warning me-1"></i> <strong>Qualification:</strong> B.Tech Electrical Engineering</div>
                                 <div class="text-muted mb-1"><i class="bi bi-person-badge text-warning me-1"></i> <strong>Employee ID:</strong> GPI-ET-202</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-warning me-1"></i> <strong>Office:</strong> Electrical Workshop Hall 2</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-warning me-1"></i> <strong>Office:</strong> Electrical Block Building</div>
                             </div>
                             <div class="mb-3">
                                 <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">ET-115: Electrical Lab</span>
-                                    <span class="badge-subject">ET-213: AC Machines</span>
+                                    <span class="badge-subject">ET-203: DC Machines &amp; Batteries</span>
+                                    <span class="badge-subject">ET-253: Utilization of EE</span>
+                                    <span class="badge-subject">ET-326: AC Machines</span>
+                                    <span class="badge-subject">ET-332: Power Plant &amp; Energy</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Adnan"
+                                        data-name="Adnan Hussain"
                                         data-dept="Electrical Technology (ET)"
-                                        data-role="Instructor (Electrical Power &amp; Lab)"
+                                        data-role="Instructor Electrical Technology"
                                         data-qual="B.Tech Electrical Engineering"
                                         data-emp="GPI-ET-202"
                                         data-email="adnan@gpi.edu.pk"
-                                        data-office="Electrical Workshop Hall 2"
-                                        data-subjects="ET-115 (Principles of Electrical Lab), ET-213 (AC Machines Lab)"
-                                        data-schedule="Electrical 1st &amp; 2nd Year Lab Sessions"
-                                        data-initials="AD"
+                                        data-office="Electrical Block Building"
+                                        data-subjects="DC Machines &amp; Batteries (ET-203, ET 2nd Year), Utilization of EE (ET-253), AC Machines (ET-326, 3rd Year), Power Plant &amp; Energy Conservation (ET-332, 3rd Year)"
+                                        data-schedule="Electrical 2nd &amp; 3rd Year (Mon-Sat)"
+                                        data-photo="{{ asset('images/faculty/adnan.jpg') }}?v=1"
+                                        data-initials="AH"
                                         data-color="avatar-et">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>

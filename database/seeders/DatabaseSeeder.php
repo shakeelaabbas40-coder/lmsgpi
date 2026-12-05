@@ -213,7 +213,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Electrical Technology Teachers (ONLY 5: Hassaan Ahmed, Adnan, Abdul Hadi, Iqbal Haider, Saqlain)
+        // Electrical Technology Teachers (ONLY 5: Hassaan Ahmed, Adnan Hussain, Abdul Hadi, Iqbal Haider, Saqlain)
         $teacherUser2 = User::updateOrCreate(
             ['email' => 'hassaan.et@gpi.edu.pk'],
             [
@@ -244,7 +244,7 @@ class DatabaseSeeder extends Seeder
         $teacherUserAdnan = User::updateOrCreate(
             ['email' => 'adnan@gpi.edu.pk'],
             [
-                'name' => 'Adnan',
+                'name' => 'Adnan Hussain',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-5544332',
@@ -256,8 +256,15 @@ class DatabaseSeeder extends Seeder
             [
                 'department_id' => $etDept->id,
                 'employee_id' => 'GPI-ET-202',
-                'designation' => 'Instructor (Electrical Power & Lab)',
+                'designation' => 'Instructor Electrical Technology',
                 'qualification' => 'B.Tech Electrical Engineering',
+                'specialization' => 'DC Machines & Batteries, Utilization of EE, AC Machines, Power Plant & Energy Conservation',
+                'office' => 'Electrical Block Building',
+                'bio' => 'Instructor Electrical Technology at GPI Gilgit teaching ET-203 DC Machines and Batteries, ET-253 Utilization of EE, ET-326 AC Machines, and ET-332 Power Plant and Energy Conservation.',
+                'skills' => 'DC Machines & Batteries, Utilization of Electrical Energy, AC Machines, Power Plant & Energy Conservation',
+                'subjects_text' => 'DC Machines & Batteries (ET-203, ET 2nd Year), Utilization of EE (ET-253), AC Machines (ET-326, 3rd Year), Power Plant & Energy Conservation (ET-332, 3rd Year)',
+                'schedule_text' => 'Electrical 2nd & 3rd Year (Mon–Sat)',
+                'photo_path' => 'images/faculty/adnan.jpg',
             ]
         );
 

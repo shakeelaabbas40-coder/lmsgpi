@@ -419,7 +419,7 @@
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
                                     <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Arifa Zahra</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-203</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-203</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-252</strong><span class="text-secondary small">Saqlain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">GEN-211</strong><span class="text-secondary small">Riaz Ahmad</span></td>
                                     <td><strong class="text-warning-emphasis d-block">MGM-221</strong><span class="text-secondary small">Qurban</span></td>
@@ -443,7 +443,7 @@
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
                                     <td><strong class="text-warning-emphasis d-block">MATH-233</strong><span class="text-secondary small">Arifa Zahra</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Abdul Hadi</span></td>
                                     <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Khanum</span></td>
                                     <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Khanum</span></td>
@@ -451,8 +451,8 @@
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
                                     <td><strong class="text-warning-emphasis d-block">ET-261</strong><span class="text-secondary small">Syeda Tasnia Zahra</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-203</strong><span class="text-secondary small">Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-203</strong><span class="text-secondary small">Adnan Hussain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
                                 </tr>
@@ -460,7 +460,7 @@
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
                                     <td><strong class="text-warning-emphasis d-block">ET-282</strong><span class="text-secondary small">Hassaan</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-283</strong><span class="text-secondary small">Abdul Hadi</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-253</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">PHY-222</strong><span class="text-secondary small">Khanum</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-273</strong><span class="text-secondary small">Iqbal Haider</span></td>
                                 </tr>
@@ -495,23 +495,23 @@
                             <tbody>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">MONDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Abdul Hadi</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Abdul Hadi</span></td>
                                     <td><strong class="text-warning-emphasis d-block">MGM-311</strong><span class="text-secondary small">Qurban</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">TUESDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan Hussain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-332</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-363</strong><span class="text-secondary small">Saqlain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">MGM-321</strong><span class="text-secondary small">Qurban</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Abdul Hadi</span></td>
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">WEDNESDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal Haider</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-303</strong><span class="text-secondary small">Abdul Hadi</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal Haider</span></td>
@@ -519,7 +519,7 @@
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">THURSDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Abdul Hadi</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal Haider</span></td>
                                     <td><strong class="text-warning-emphasis d-block">LIBRARY</strong><span class="text-secondary small">Manzar Hussain</span></td>
@@ -527,7 +527,7 @@
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">FRIDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal Haider</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-363</strong><span class="text-secondary small">Saqlain</span></td>
                                     <td class="bg-light-subtle"><span class="badge bg-secondary-subtle text-secondary px-3 py-1">HALF DAY</span></td>
@@ -535,8 +535,8 @@
                                 </tr>
                                 <tr>
                                     <td class="fw-bold text-navy bg-light">SATURDAY</td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
-                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan Hussain</span></td>
+                                    <td><strong class="text-warning-emphasis d-block">ET-326</strong><span class="text-secondary small">Adnan Hussain</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-373</strong><span class="text-secondary small">Abdul Hadi</span></td>
                                     <td><strong class="text-warning-emphasis d-block">ET-345</strong><span class="text-secondary small">Iqbal Haider</span></td>
                                     <td><strong class="text-warning-emphasis d-block">GEN-311</strong><span class="text-secondary small">Riaz Ahmad</span></td>

@@ -1235,7 +1235,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                         <td><span class="badge bg-warning text-dark fw-bold">ET-115</span></td>
                                         <td class="fw-semibold text-navy">Principles of Electrical Engineering</td>
                                         <td>Electrical &bull; 1st Year</td>
-                                        <td>Hassaan Ahmed &bull; Adnan</td>
+                                        <td>Hassaan Ahmed &bull; Adnan Hussain</td>
                                         <td>6 Periods / Week</td>
                                         <td>Electrical Workshop Hall 1</td>
                                     </tr>

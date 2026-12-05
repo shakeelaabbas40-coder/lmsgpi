@@ -1246,7 +1246,7 @@
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="teacher-avatar-box avatar-gen overflow-hidden p-0 border border-2 border-primary shadow-sm bg-white">
-                                    <img src="{{ asset('images/faculty/riaz_avatar.jpg') }}?v=1" alt="Riaz Ahmad" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
+                                    <img src="{{ asset('images/faculty/riaz_avatar.jpg') }}?v=2" alt="Riaz Ahmad" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
                                 </div>
                                 <div>
                                     <h5 class="fw-bold text-navy mb-0 mt-1">Riaz Ahmad</h5>
@@ -1278,7 +1278,7 @@
                                         data-office="General Studies Block"
                                         data-subjects="GEN-111 (Islamiyat), TTQ-111 (Tarjuma-tul-Quran) — All Technologies"
                                         data-schedule="All Technologies: CIT, Electrical &amp; Civil (Mon-Sat)"
-                                        data-photo="{{ asset('images/faculty/riaz.jpg') }}?v=1"
+                                        data-photo="{{ asset('images/faculty/riaz.jpg') }}?v=2"
                                         data-initials="RA"
                                         data-color="avatar-gen">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>

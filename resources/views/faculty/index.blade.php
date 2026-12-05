@@ -1241,44 +1241,45 @@
                         </div>
                     </div>
 
-                    <!-- 22. Sir Riaz -->
-                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Riaz Sir Riaz" data-subject="CIT-235 Hardware TTQ-111 GEN-111 GEN-301 Computer Hardware Architecture">
+                    <!-- 21. Sir Riaz Ahmad -->
+                    <div class="col-md-6 col-lg-4 faculty-item" data-dept="gen" data-name="Riaz Ahmad Sir Riaz" data-subject="GEN-111 TTQ-111 CIT-235 GEN-301 Islamiyat Tarjuma-tul-Quran All Technologies">
                         <div class="faculty-card p-4 shadow-xs">
                             <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="teacher-avatar-box avatar-gen">
-                                    RZ
+                                <div class="teacher-avatar-box avatar-gen overflow-hidden p-0 border border-2 border-primary shadow-sm bg-white">
+                                    <img src="{{ asset('images/faculty/riaz_avatar.jpg') }}?v=1" alt="Riaz Ahmad" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center top;">
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold text-navy mb-0 mt-1">Riaz</h5>
-                                    <small class="text-secondary d-block">Instructor (Hardware &amp; General Computing)</small>
+                                    <h5 class="fw-bold text-navy mb-0 mt-1">Riaz Ahmad</h5>
+                                    <small class="text-secondary d-block">Instructor (Islamiyat)</small>
                                 </div>
                             </div>
                             <div class="mb-3 small">
-                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-indigo me-1"></i> <strong>Qualification:</strong> BS Computer Science / Hardware</div>
-                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-indigo me-1"></i> <strong>Employee ID:</strong> GPI-GEN-408</div>
-                                <div class="text-muted"><i class="bi bi-geo-alt text-indigo me-1"></i> <strong>Office:</strong> Hardware &amp; Repair Lab, Ground Floor</div>
+                                <div class="text-muted mb-1"><i class="bi bi-mortarboard text-indigo me-1"></i> <strong>Qualification:</strong> MA Islamiyat / General Studies</div>
+                                <div class="text-muted mb-1"><i class="bi bi-person-badge text-indigo me-1"></i> <strong>Employee ID:</strong> GPI-GEN-111</div>
+                                <div class="text-muted"><i class="bi bi-geo-alt text-indigo me-1"></i> <strong>Office:</strong> General Studies Block (All Technologies)</div>
                             </div>
                             <div class="mb-3">
-                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (Timetable):</small>
+                                <small class="fw-bold text-navy d-block mb-1">Assigned Subjects (All Technologies):</small>
                                 <div class="d-flex flex-wrap gap-1">
-                                    <span class="badge-subject">CIT-235: Hardware</span>
-                                    <span class="badge-subject">TTQ-111</span>
-                                    <span class="badge-subject">GEN-111 / GEN-301</span>
+                                    <span class="badge-subject">GEN-111: Islamiyat</span>
+                                    <span class="badge-subject">TTQ-111: Tarjuma-tul-Quran</span>
+                                    <span class="badge-subject">All Technologies</span>
                                 </div>
                             </div>
                             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                 <small class="text-success fw-semibold"><i class="bi bi-circle-fill fs-6 me-1"></i> Active Faculty</small>
                                 <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold view-profile-btn"
-                                        data-name="Riaz"
-                                        data-dept="General Faculty (Hardware &amp; General Computing)"
-                                        data-role="Instructor in Computer Hardware Architecture &amp; General Computing"
-                                        data-qual="BS Computer Science / Hardware"
-                                        data-emp="GPI-GEN-408"
+                                        data-name="Riaz Ahmad"
+                                        data-dept="General Faculty (Islamiyat &amp; General Studies — All Technologies)"
+                                        data-role="Instructor (Islamiyat)"
+                                        data-qual="MA Islamiyat / General Studies"
+                                        data-emp="GPI-GEN-111"
                                         data-email="riaz@gpi.edu.pk"
-                                        data-office="Hardware &amp; Repair Lab, Ground Floor"
-                                        data-subjects="CIT-235 (Hardware), TTQ-111, GEN-111, GEN-301"
-                                        data-schedule="CIT 1st, CIT 2nd &amp; Civil 3rd Year (Mon-Sat)"
-                                        data-initials="RZ"
+                                        data-office="General Studies Block"
+                                        data-subjects="GEN-111 (Islamiyat), TTQ-111 (Tarjuma-tul-Quran) — All Technologies"
+                                        data-schedule="All Technologies: CIT, Electrical &amp; Civil (Mon-Sat)"
+                                        data-photo="{{ asset('images/faculty/riaz.jpg') }}?v=1"
+                                        data-initials="RA"
                                         data-color="avatar-gen">
                                     View Profile <i class="bi bi-arrow-right ms-1"></i>
                                 </button>

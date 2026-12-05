@@ -438,7 +438,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // General Faculty Teachers (Qurban, Zamir, Khurram Abbas, Arifa Zahra, Khanum, Riaz)
+        // General Faculty Teachers (Qurban, Zamir, Khurram Abbas, Arifa Zahra, Khanum, Riaz Ahmad)
         $teacherUserQurban = User::updateOrCreate(
             ['email' => 'qurban@gpi.edu.pk'],
             [
@@ -553,7 +553,7 @@ class DatabaseSeeder extends Seeder
         $teacherUserRiaz = User::updateOrCreate(
             ['email' => 'riaz@gpi.edu.pk'],
             [
-                'name' => 'Riaz',
+                'name' => 'Riaz Ahmad',
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
                 'phone' => '0345-7788991',
@@ -564,12 +564,16 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $teacherUserRiaz->id],
             [
                 'department_id' => $genDept->id,
-                'employee_id' => 'GPI-GEN-408',
-                'designation' => 'Instructor in Computer Hardware Architecture & General Computing',
-                'qualification' => 'BS Computer Science / Hardware',
-                'office' => 'Hardware & Repair Lab, Ground Floor',
-                'subjects_text' => 'CIT-235 (Hardware), TTQ-111, GEN-111, GEN-301',
-                'schedule_text' => 'CIT 1st, CIT 2nd & Civil 3rd Year (Mon-Sat)',
+                'employee_id' => 'GPI-GEN-111',
+                'designation' => 'Instructor (Islamiyat)',
+                'qualification' => 'MA Islamiyat / General Studies',
+                'specialization' => 'Islamiyat, Tarjuma-tul-Quran & General Studies (All Technologies)',
+                'office' => 'General Studies Block',
+                'bio' => 'Instructor in Islamiyat at GPI Gilgit teaching GEN-111 and TTQ-111 across All Technologies.',
+                'skills' => 'GEN-111 Islamiyat, TTQ-111 Tarjuma-tul-Quran, Islamic & General Studies',
+                'subjects_text' => 'GEN-111, TTQ-111 (All Technologies)',
+                'schedule_text' => 'All Technologies: CIT, Electrical & Civil (Mon-Sat)',
+                'photo_path' => 'images/faculty/riaz.jpg',
             ]
         );
 
